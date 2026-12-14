@@ -1,0 +1,140 @@
+---
+title: Run many sites on one server
+description: How do I host several sites on one server, and add a site?
+type: how-to
+reader: operator
+sources:
+  [
+    C-OPS-02,
+    C-OPS-12,
+    C-TENANCY-01,
+    C-TENANCY-02,
+    C-TENANCY-03,
+    C-TENANCY-05,
+    C-TENANCY-06,
+    C-TENANCY-07,
+    C-TENANCY-08,
+    C-TENANCY-14,
+    C-EXTEND-27,
+    OPS FTD,
+    TENANCY FTD,
+  ]
+needs: [shell with sudo, multi-site or dedicated install, provisioning secret]
+checked: 2026-12-13, branch four
+sidebar:
+  badge: Multi-site only
+---
+
+**For:** the operator of a server that holds more than one site.
+**Needs:** a production install. A multi-site install (`--multi`) for many sites in one Go server, or several dedicated installs (`--dedicated`).
+
+## Choose: multi-site or dedicated
+
+|                                     | Multi-site (`--multi`)                              | Dedicated (`--dedicated <site-id>`)                           |
+| ----------------------------------- | --------------------------------------------------- | ------------------------------------------------------------- |
+| Processes                           | One Go server and one Astro server serve every site | Each site has its own Go server and Astro server              |
+| Ports                               | One pair: Go 10000, Astro 20000                     | One pair per site, from Go 10001 and Astro 20001              |
+| How a site is picked                | By the hostname of the request                      | One site per stack; its site id inside the stack is `default` |
+| How a site is added                 | The provisioning call (below)                       | Run the installer again with a new site id                    |
+| Extend (code, assets, CSS, rebuild) | Off. Every Extend route answers 403                 | On                                                            |
+| Max sites                           | `MAX_TENANTS`, set to 100 by the installer          | One per install                                               |
+
+Every site, in both modes, has its own config folder and its own database. See [One server, many sites](/how-it-works/tenancy/).
+
+## How a site is picked by hostname
+
+On a multi-site install the Astro server works out the site from the `Host` header:
+
+1. It tries fixed patterns: `<id>.freewebpress.com`, `<id>.tractstack.com` and `<id>.sandbox.<platform>.com`.
+2. Otherwise it asks the Go server (`GET /api/v1/resolve-domain?host=`). Answers are cached: found hosts for 5 minutes, unknown hosts for 30 seconds.
+3. An unknown host gets the site `default`.
+
+The Go server accepts a site id only if it is in the site registry, `config/t8k/tenants.json`.
+
+nginx serves `/media/` and `/custom/` files from the folder named by the first part of the hostname (`shop` for `shop.example.com`), else from `default`. So name each site's subdomain the same as its site id.
+
+## Add a site with the provisioning call
+
+1. **Set the provisioning secret.** Put `PROVISIONING_SECRET=<a long random value>` in the Go server's `.env` at `/home/t8k/sites/default/src/tractstack-go/.env`. If `/home/t8k/src/tractstack-saas/.env` existed at install time, the installer already copied its secret. Then restart the Go server:
+
+   ```bash
+   sudo systemctl restart tractstack-go@default
+   ```
+
+   Without the secret, a multi-site server sets up no site but `default`.
+
+2. **Send the call** to the Go server's port:
+
+   ```bash
+   curl -X POST https://example.com:10000/api/v1/setup/initialize \
+     -H 'Content-Type: application/json' \
+     -H 'X-Provisioning-Secret: <your secret>' \
+     -d '{"tenantId":"shop","domain":"shop.example.com","adminEmail":"owner@example.com","adminPassword":"<at least 8 characters>"}'
+   ```
+
+   | Field                                  | What it is                                                                             |
+   | -------------------------------------- | -------------------------------------------------------------------------------------- |
+   | `tenantId`                             | The site id: 3 to 12 lowercase letters, digits or `-`. `t8k` and `sysop` are reserved. |
+   | `domain`                               | The site's hostname. Needed for every site but `default`.                              |
+   | `adminEmail`                           | The main admin's email. Required.                                                      |
+   | `adminPassword` or `adminPasswordHash` | The main admin's password, or its bcrypt hash.                                         |
+   | `tursoDatabaseURL`, `tursoAuthToken`   | Optional. Put the site's database on Turso instead of a local SQLite file.             |
+   | `aaiApiKey`                            | Optional. The site's AssemblyAI key.                                                   |
+   | `hydrationToken`                       | Optional. A lowercase UUID that names a suitcase (below).                              |
+
+3. **Read the answer.** A refusal answers 400, 403 or 409 with a plain reason, and writes nothing. Reasons include a bad or reserved id, an existing site, a domain another site owns, and a full server.
+
+## Check it worked
+
+Open `https://shop.example.com/`. The new site shows its starter home page, `hello`. The email and password you sent belong to the site's main admin.
+
+## The site cap
+
+`MAX_TENANTS` in the Go `.env` sets the number of sites. `0` means no limit. The installer sets 100 on `--multi`. Every site whose status is not `inactive` counts. When the server is full, a new site is refused with 409 "This server has no room for another tenant".
+
+To see the room left:
+
+```bash
+curl https://example.com:10000/api/v1/tenant/capacity
+```
+
+The answer has `available`, `currentTenants`, `maxTenants` and `availableSlots`. This route needs no login, so anyone can read the site count. It exists only on multi-site installs.
+
+`MAX_SESSIONS_PER_TENANT` (1000 by default) caps the live update streams (SSE) each site can hold.
+
+## When one site fails
+
+At start, each site runs its start-up steps: load its settings, create missing tables and indexes, repair broken content links, and make sure the main admin exists. The server waits up to 15 seconds for each. A site whose steps fail, or take longer, is set aside:
+
+- Its requests get 503 with a `Retry-After` header.
+- It is retried on demand, after 30 seconds, then after double the wait each time, up to 10 minutes.
+- The other sites keep serving.
+
+The list of sites set aside is printed at start and logged. StoryKeep does not show it. See [Troubleshoot](/guides/operate/troubleshoot/).
+
+## The suitcase: one page to start with
+
+A new site can arrive with one page already built. This needs a hub service that is not part of Tract Stack's two code repositories.
+
+1. The hub stores the page as `/home/t8k/suitcases/<hydrationToken>.json` and passes `hydrationToken` in the provisioning call.
+2. The first time an admin opens **Branding** on the new site, StoryKeep fetches the suitcase from the hub's local agent at `127.0.0.1:8081` (10-second timeout).
+3. The wizard shows "Preparing installation..." and "Unpacking suitcase content". The page replaces the starter `hello` page and becomes the home page. The normal save dialog opens.
+4. After the save, the token is cleared.
+
+If the hub agent is not running, the wizard is skipped without a message.
+
+:::note[Not yet]
+
+- No API call removes a site. See [Remove a site](/guides/operate/uninstall/) for what the uninstaller does.
+- Extend is off on a multi-site install. Sites there get the shared set of code hooks only.
+- A suitcase holds exactly one page. It is not a whole-site export.
+- The hub that sends provisioning calls and packs suitcases is outside the Tract Stack repositories. Its use is not documented here.
+  :::
+
+## Related
+
+- [Install modes](/reference/install-modes/)
+- [HTTP API](/reference/http-api/)
+- [Server settings](/reference/server-settings/)
+- [Limits](/reference/limits/)
+- [One server, many sites](/how-it-works/tenancy/)

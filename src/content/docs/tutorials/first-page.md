@@ -1,0 +1,171 @@
+---
+title: Your first page
+description: Can I make a real page with this?
+type: tutorial
+reader: site owner
+sources:
+  - C-STORYKEEP-02
+  - C-STORYKEEP-03
+  - C-STORYKEEP-05
+  - C-STORYKEEP-09
+  - C-EDITOR-01
+  - C-EDITOR-03
+  - C-EDITOR-08
+  - C-EDITOR-12
+  - C-EDITOR-13
+  - C-EDITOR-17
+  - C-EDITOR-19
+  - C-EDITOR-22
+  - C-EDITOR-23
+  - Fix A1 (built, not smoke-tested)
+needs: A Tract Stack site you can sign in to as the main admin. No outside service. All install modes.
+checked: 2026-12-13, branch four, not yet walked on a running site
+draft: true
+sidebar:
+  order: 1
+---
+
+**For:** site owners. **Needs:** a Tract Stack site and its main admin sign-in. No outside service.
+
+## What you will make
+
+A home page with three sections, a page title, a description for search results, and a menu with one link.
+
+## Before you start
+
+- You have a new Tract Stack site. Nobody has saved its **Branding** yet.
+- You have the main admin's username and password. On a new site the main admin's username is `admin`.
+- You know the address the site will use, such as `https://example.com`.
+
+If you do not have a site yet, do [Install a development copy](/tutorials/install-dev-copy/) first.
+
+## Steps
+
+### 1. Sign in
+
+Open your site's address followed by `/storykeep/login`. Type `admin` in **Username** and your password in **Password**. Click **Sign in**.
+
+You should see "Welcome to your StoryKeep: Complete your site's branding configuration to get started."
+
+### 2. Save Branding once
+
+Fill in **Site URL**, **Site Slogan**, **Footer Text**, **Admin Email** and **Admin Email Name**. The slogan and the footer text can each be up to 142 characters. Click **Save Brand Config**.
+
+You should see StoryKeep with a card called **Setup Progress** at the top. Under **Next step:** it says "Make your first page!" and shows a **Get Crafting** button.
+
+StoryKeep, the back office of your site, stays closed until this first save. After it, every tab opens.
+
+### 3. Open your home page in the editor
+
+Click **Get Crafting**.
+
+You should see the page editor with a **Page Title** dialog in front of it.
+
+A new site already has an empty home page at the address `hello`. **Get Crafting** opens it. If you click the dark area around the dialog, you go back to StoryKeep.
+
+### 4. Give the page a title
+
+Type `Short lessons on writing clear web pages` in the box. A title needs at least 5 characters. Between 35 and 60 characters the panel says "Perfect title length!". The box takes at most 70 characters. Click **Save**.
+
+You should see a panel for designing the first section of the page, with a card called **Design Library**.
+
+A page is a list of sections. On screen a section is called a **Pane**. The rest of this page says "pane".
+
+### 5. Add a pane from the design library
+
+Click **Design Library**. Choose **One column hero**.
+
+You should see **Customize Design**, with "Selected: One column hero" and the option **Use Original** chosen.
+
+Click **Use Original Content**.
+
+You should see a pane with a heading and a paragraph of sample text on your page.
+
+### 6. Write your own heading and paragraph
+
+The editor starts in **Write** mode ("Click to edit text"). Click the heading in the pane. Type your own heading. Press Enter.
+
+You should see your heading in place of the sample text, and a **Save** button in the editor's header.
+
+Click the paragraph under it. Type a sentence or two about your site. Press Enter.
+
+You should see your paragraph in the pane.
+
+Enter keeps your text. Escape throws away what you typed in that block.
+
+### 7. Add a second pane
+
+Below the first pane, click **Insert Pane here**. Click **+ Design New**. Click **Design Library** and choose **Two column hero**. Click **Use Original Content**.
+
+You should see a second pane under the first one.
+
+### 8. Add a third pane
+
+Below the second pane, click **Insert Pane here**. Click **+ Design New**. Click **Design Library** and choose **Boxed Light Hero**. Click **Use Original Content**.
+
+You should see three panes on the page.
+
+### 9. Describe the page for search results
+
+In the bar above the first pane, click **SEO Ready?**.
+
+You should see the **Page SEO** panel.
+
+Type one sentence about the page in **Page Description**. Click **Apply Changes**.
+
+You should see the panel close.
+
+### 10. Save the page
+
+Click **Save** in the editor's header.
+
+You should see a progress window. When it ends, the **Save** button is gone, because nothing is unsaved.
+
+:::caution[Not yet]
+A save is live at once. There is no draft state and no way to schedule it. Undo keeps 500 steps for the editing session and clears when you save. It cannot be changed. See [Limits](/reference/limits/).
+:::
+
+### 11. Make a menu
+
+Open your site's address followed by `/storykeep`. In **Setup Progress**, the next step reads "A menu helps visitors navigate. Let's create one now." Click **Create a Menu**.
+
+You should see the **Create Menu** form.
+
+Type `Main menu` in **Menu Title**. Click **Add Link**. Type `Home` in **Link Name**. Under **Link Action**, set **Action Type** to **Navigation**, then set **Navigation Target** to **Home Page**. Tick **Featured link**. Click **Save Menu**.
+
+You should see "Main menu" in the list of menus.
+
+### 12. Attach the menu to the page
+
+Open `/storykeep` again. In **Setup Progress**, click **Add Menu to Home Page**.
+
+You should see the editor with the **Menu Configuration** panel open.
+
+Click **Select a menu...** and choose **Main menu**.
+
+You should see **Has Menu** in the bar above the first pane.
+
+Click **Save**.
+
+You should see the **Save** button disappear again.
+
+### 13. View the page
+
+Click **Visit Page** (the globe icon) in the editor's header.
+
+You should see your home page at the site's address. On a wide window the header shows the **Home** link. Your three panes follow. The footer lists the **Home** link too.
+
+## What you made
+
+- A page (**Story Fragment** in Manage Content) that is the site's home page.
+- Three panes on that page. Two came from the design library as they were. One holds your own heading and paragraph.
+- A page title and a **Page Description**.
+- A menu, which is its own item in StoryKeep. You attached it to the page.
+
+New in Tract Stack 4 (`astro-tractstack` 2.13.0): because **Site URL** is set, the page's HTML carries WebSite and WebPage structured data. The WebPage entry uses the page title and the **Page Description** you wrote. See [Set the site address, language and structured data](/guides/site/site-url-language-and-structured-data/).
+
+To understand what a pane is and why a page is built from them, read [A page is a list of panes](/how-it-works/panes/).
+
+## Next
+
+[Your first adaptive page](/tutorials/first-adaptive-page/)
