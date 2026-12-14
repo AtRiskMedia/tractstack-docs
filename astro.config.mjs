@@ -2,6 +2,8 @@ import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
 import tailwindcss from "@tailwindcss/vite";
 
+const isProductionBuild = process.argv.includes("build");
+
 // https://astro.build/config
 export default defineConfig({
   site: "https://tractstack.org",
@@ -10,8 +12,8 @@ export default defineConfig({
   },
   integrations: [
     starlight({
-      title: "Tract Stack | Build recipes + docs",
-      description: "free web press by At Risk Media",
+      title: "Tract Stack docs",
+      description: "Docs for Tract Stack, the agentic web press.",
       logo: {
         light: "./src/assets/tractstack.svg",
         dark: "./src/assets/tractstack-dark.svg",
@@ -67,149 +69,162 @@ export default defineConfig({
       ],
       sidebar: [
         {
-          label: "Getting Started",
+          label: "Start here",
           items: [
-            {
-              label: "Getting Started",
-              link: "/",
-            },
-            {
-              label: "What is TractStack?",
-              link: "/getting-started/what-is-tractstack/",
-            },
-            { label: "Quick Start", link: "/getting-started/quick-start/" },
-            {
-              label: "Core Concepts Overview",
-              link: "/getting-started/core-concepts-overview/",
-            },
-            {
-              label: "License & Pricing",
-              link: "/getting-started/license-pricing/",
-            },
+            { label: "Tract Stack docs", link: "/" },
+            { slug: "start/what-is-tract-stack" },
+            { slug: "start/choose-your-path" },
+            { slug: "start/glossary" },
+          ],
+        },
+        // The tutorials are marked `draft: true` until each is walked on a
+        // running site. Starlight leaves draft pages out of production
+        // builds, so the group is shown only outside `astro build`.
+        ...(isProductionBuild
+          ? []
+          : [
+              {
+                label: "Tutorials",
+                items: [
+                  { slug: "tutorials/first-page" },
+                  { slug: "tutorials/first-adaptive-page" },
+                  { slug: "tutorials/video-to-page" },
+                  { slug: "tutorials/install-dev-copy" },
+                  { slug: "tutorials/first-code-hook" },
+                ],
+              },
+            ]),
+        {
+          label: "Build pages",
+          items: [
+            { slug: "guides/pages/create-a-page" },
+            { slug: "guides/pages/add-and-arrange-panes" },
+            { slug: "guides/pages/write-and-style" },
+            { slug: "guides/pages/images" },
+            { slug: "guides/pages/design-library" },
+            { slug: "guides/pages/design-with-ai" },
+            { slug: "guides/pages/search-and-share-details" },
+            { slug: "guides/pages/menus" },
+            { slug: "guides/pages/context-pages" },
+            { slug: "guides/pages/lists-search-and-featured" },
+            { slug: "guides/extend/content-types" },
           ],
         },
         {
-          label: "Installation",
+          label: "Talks and video",
           items: [
-            { label: "Prerequisites", link: "/installation/prerequisites/" },
-            {
-              label: "Development Setup",
-              link: "/installation/development-setup/",
-            },
-            {
-              label: "Production Deployment",
-              link: "/installation/production-deployment/",
-            },
-            {
-              label: "SSL Configuration",
-              link: "/installation/ssl-configuration/",
-            },
+            { slug: "guides/video/connect-bunny-and-assemblyai" },
+            { slug: "guides/video/upload-and-transcribe" },
+            { slug: "guides/video/correct-and-mark-moments" },
+            { slug: "guides/video/create-and-update-a-video-page" },
+            { slug: "guides/video/page-recipes" },
+            { slug: "guides/video/youtube-channel" },
           ],
         },
         {
-          label: "Configuration",
+          label: "Store and bookings",
           items: [
-            { label: "Initial Setup", link: "/configuration/initial-setup/" },
-            {
-              label: "Environment Variables",
-              link: "/configuration/environment-variables/",
-            },
-            {
-              label: "Database Options",
-              link: "/configuration/database-options/",
-            },
-            { label: "Domain & DNS", link: "/configuration/domain-dns/" },
+            { slug: "guides/commerce/connect-shopify" },
+            { slug: "guides/commerce/products-and-cart" },
+            { slug: "guides/commerce/bookings" },
+            { slug: "guides/commerce/orders-refunds-cancellations" },
+            { slug: "guides/commerce/email" },
           ],
         },
         {
-          label: "User Guide",
+          label: "Questions and answers",
           items: [
-            {
-              label: "StoryKeep Dashboard",
-              link: "/user-guide/storykeep-dashboard/",
-            },
-            { label: "Analytics", link: "/user-guide/analytics/" },
-            {
-              label: "Content Management",
-              link: "/user-guide/content-management/",
-            },
-            { label: "Branding", link: "/user-guide/branding/" },
-            { label: "User Roles", link: "/user-guide/user-roles/" },
+            { slug: "guides/adaptive/ask-a-question" },
+            { slug: "guides/adaptive/show-or-hide-a-pane" },
+            { slug: "guides/adaptive/buttons-and-actions" },
+            { slug: "guides/adaptive/impressions" },
+            { slug: "guides/adaptive/read-analytics" },
+            { slug: "guides/adaptive/visitor-profiles-and-leads" },
           ],
         },
         {
-          label: "Creating Content",
+          label: "Site settings",
           items: [
-            {
-              label: "Story Fragments",
-              link: "/creating-content/story-fragments/",
-            },
-            {
-              label: "Context Pages",
-              link: "/creating-content/context-pages/",
-            },
-            {
-              label: "Menus & Navigation",
-              link: "/creating-content/menus-navigation/",
-            },
+            { slug: "guides/site/brand-and-theme" },
+            { slug: "guides/site/site-url-language-and-structured-data" },
+            { slug: "guides/site/features-and-services" },
+            { slug: "guides/site/staff-accounts" },
+            { slug: "guides/site/google-analytics" },
           ],
         },
         {
-          label: "Magic Paths",
+          label: "Extend your site",
+          collapsed: true,
           items: [
-            {
-              label: "Belief System Overview",
-              link: "/magic-paths/belief-system-overview/",
-            },
-            { label: "Widget Types", link: "/magic-paths/widget-types/" },
-            {
-              label: "Visibility Rules",
-              link: "/magic-paths/visibility-rules/",
-            },
+            { slug: "guides/extend/show-resources-with-a-hook" },
+            { slug: "guides/extend/collection-routes" },
+            { slug: "guides/extend/css-assets-header" },
+            { slug: "guides/extend/rebuild-and-roll-back" },
+            { slug: "guides/extend/work-with-an-ai-agent" },
+            { slug: "guides/extend/read-content-over-the-api" },
+            { slug: "agents" },
           ],
         },
         {
-          label: "Advanced Features",
+          label: "Run a server",
+          collapsed: true,
           items: [
-            {
-              label: "Custom Code Hooks",
-              link: "/advanced-features/custom-code-hooks/",
-            },
-            {
-              label: "Impressions System",
-              link: "/advanced-features/impressions-system/",
-            },
-            {
-              label: "Analytics & Tracking",
-              link: "/advanced-features/analytics-tracking/",
-            },
+            { slug: "guides/operate/install-production" },
+            { slug: "guides/operate/certificates-and-dns" },
+            { slug: "guides/operate/multi-site-and-provisioning" },
+            { slug: "guides/operate/upgrade" },
+            { slug: "guides/operate/back-up-and-restore" },
+            { slug: "guides/operate/monitor" },
+            { slug: "guides/operate/troubleshoot" },
+            { slug: "guides/operate/uninstall" },
+            { slug: "guides/operate/sandbox" },
           ],
         },
         {
-          label: "Integrations",
+          label: "How it works",
+          collapsed: true,
           items: [
-            {
-              label: "Google Analytics",
-              link: "/integrations/google-analytics/",
-            },
-            { label: "Assembly AI", link: "/integrations/assembly-ai/" },
-            { label: "Resend Email", link: "/integrations/resend-email/" },
-            { label: "Bunny CDN", link: "/integrations/bunny-cdn/" },
+            { slug: "how-it-works/panes" },
+            { slug: "how-it-works/visitor-answers" },
+            { slug: "how-it-works/what-the-server-remembers" },
+            { slug: "how-it-works/caches" },
+            { slug: "how-it-works/styles" },
+            { slug: "how-it-works/ai-content" },
+            { slug: "how-it-works/measurement" },
+            { slug: "how-it-works/outside-services" },
+            { slug: "how-it-works/build-system" },
+            { slug: "how-it-works/tenancy" },
+            { slug: "how-it-works/testing-and-audit" },
           ],
         },
         {
-          label: "Operations",
+          label: "Reference",
+          collapsed: true,
           items: [
-            {
-              label: "Service Management",
-              link: "/operations/service-management/",
-            },
-            { label: "Build System", link: "/operations/build-system/" },
-            {
-              label: "Monitoring & Logs",
-              link: "/operations/monitoring-logs/",
-            },
-            { label: "Troubleshooting", link: "/operations/troubleshooting/" },
+            { slug: "reference/install-modes" },
+            { slug: "reference/commands" },
+            { slug: "reference/server-settings" },
+            { slug: "reference/site-settings" },
+            { slug: "reference/files-and-folders" },
+            { slug: "reference/routes" },
+            { slug: "reference/http-api" },
+            { slug: "reference/events" },
+            { slug: "reference/beliefs-and-rules" },
+            { slug: "reference/actions" },
+            { slug: "reference/widgets" },
+            { slug: "reference/code-hooks" },
+            { slug: "reference/extend" },
+            { slug: "reference/resources" },
+            { slug: "reference/page-recipes" },
+            { slug: "reference/email-templates" },
+            { slug: "reference/cookies-and-storage" },
+            { slug: "reference/database-tables" },
+            { slug: "reference/roles" },
+            { slug: "reference/storykeep-screens" },
+            { slug: "reference/limits" },
+            { slug: "reference/defaults" },
+            { slug: "reference/licence" },
+            { slug: "reference/release-notes" },
           ],
         },
       ],
