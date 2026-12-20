@@ -23,7 +23,7 @@ sources:
     C-MODEL-18,
   ]
 needs: none
-checked: 2026-12-13, branch four
+checked: 2026-12-20, branch installer
 ---
 
 This page lists every fixed number in Tract Stack, by area. Where a server setting changes a number, the setting is named. "Fixed" means no setting changes it.
@@ -199,20 +199,20 @@ This page lists every fixed number in Tract Stack, by area. Where a server setti
 
 ## Server
 
-| Limit                              | Number                                                | At the limit | Setting                                                              |
-| ---------------------------------- | ----------------------------------------------------- | ------------ | -------------------------------------------------------------------- |
-| Sites on one server                | No limit (100 on a multi-site install)                |              | `MAX_TENANTS` (0 = no limit)                                         |
-| Database connections               | 40 open, 10 idle                                      |              | `DB_MAX_OPEN_CONNS`, `DB_MAX_IDLE_CONNS`                             |
-| Query deadline                     | 15 s                                                  |              | Fixed                                                                |
-| Server timeouts                    | Read 30 s, write 120 s, idle 120 s                    |              | `SERVER_READ_TIMEOUT`, `SERVER_WRITE_TIMEOUT`, `SERVER_IDLE_TIMEOUT` |
-| Content cache                      | 24 hours                                              |              | `CONTENT_CACHE_TTL_HOURS`                                            |
-| Pane HTML cache                    | 1 hour                                                |              | `HTML_CHUNK_TTL_HOURS`                                               |
-| Site start wait                    | 15 s, then back-off from 30 s to 10 minutes           |              | Fixed                                                                |
-| Shutdown                           | 30 s plus 10 s                                        |              | Fixed                                                                |
-| Site id                            | 3 to 12 characters, `a-z 0-9 -`; not `t8k` or `sysop` | Refused      | Fixed                                                                |
-| `sitemap.xml` and `llms.txt` cache | 1 hour                                                |              | Fixed                                                                |
-| `/media/` browser cache            | 30 days                                               |              | Installer nginx config                                               |
-| Outage page retries                | Every 30 s, 240 times                                 |              | Fixed                                                                |
+| Limit                              | Number                                                                                            | At the limit | Setting                                                              |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------- | ------------ | -------------------------------------------------------------------- |
+| Sites on one server                | No limit (100 on a multi-site install)                                                            |              | `MAX_TENANTS` (0 = no limit)                                         |
+| Database connections               | 40 open, 10 idle                                                                                  |              | `DB_MAX_OPEN_CONNS`, `DB_MAX_IDLE_CONNS`                             |
+| Query deadline                     | 15 s                                                                                              |              | Fixed                                                                |
+| Server timeouts                    | Read 30 s, write 120 s, idle 120 s                                                                |              | `SERVER_READ_TIMEOUT`, `SERVER_WRITE_TIMEOUT`, `SERVER_IDLE_TIMEOUT` |
+| Content cache                      | 24 hours                                                                                          |              | `CONTENT_CACHE_TTL_HOURS`                                            |
+| Pane HTML cache                    | 1 hour                                                                                            |              | `HTML_CHUNK_TTL_HOURS`                                               |
+| Site start wait                    | 15 s, then back-off from 30 s to 10 minutes                                                       |              | Fixed                                                                |
+| Shutdown                           | 30 s plus 10 s                                                                                    |              | Fixed                                                                |
+| Site id                            | 3 to 12 characters, `a-z 0-9`, with `-` only between the first and the last; not `t8k` or `sysop` | Refused      | Fixed                                                                |
+| `sitemap.xml` and `llms.txt` cache | 1 hour                                                                                            |              | Fixed                                                                |
+| `/media/` browser cache            | 30 days                                                                                           |              | Installer nginx config                                               |
+| Outage page retries                | Every 30 s, 240 times                                                                             |              | Fixed                                                                |
 
 ## Related
 

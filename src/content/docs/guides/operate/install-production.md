@@ -21,63 +21,63 @@ sources:
     TENANCY FTD,
   ]
 needs:
-  [shell with sudo, Linux with systemd, a domain, Cloudflare API token file]
-checked: 2026-12-13, branch four
+  [
+    shell with sudo,
+    Debian with systemd 257 or newer,
+    a domain,
+    Cloudflare API token file,
+  ]
+checked: 2026-12-20, branch installer
 sidebar:
   badge: Production only
 ---
 
 **For:** the person with a server and sudo.
-**Needs:** a Linux server with systemd, a domain whose DNS is at Cloudflare, and a Cloudflare API token file. Production install modes only.
+**Needs:** a Debian server (Debian 13 has what is needed), a domain whose DNS is at Cloudflare, and a Cloudflare API token file. Production install modes only.
 
 :::caution[Known problems in this release]
-Read these before you start. Each one was found by reading the Tract Stack 4 code: the installer (`t8k-install.sh`) and, for the last one, the setup route.
+Read these before you start.
 
-- **A first production install on a clean server is still unverified.** Tract Stack 4 fixed the stop at `log: command not found` in the step that creates the `t8k` user. But the next step runs `usermod -aG t8k www-data` without `sudo`, so when the installer runs as a sudo user rather than root it may stop there. The installer has not been run end to end on a clean server.
-- **A stopped install leaves its lock file.** The file is `/tmp/t8k-install.lock`. The next run refuses with "Another TractStack installation is already running". When you are sure no installer is running, delete the file by hand.
-- **Without the Cloudflare secrets file, the certificate is manual.** Fixed in Tract Stack 4: if `/root/.secrets/acme/cloudflare.ini` is missing or has no `dns_cloudflare_api_token` line, the installer prints "SSL issuance will use manual challenge" and goes on to the manual DNS TXT challenge. This works only in an interactive run; with `--non-interactive` it still exits there. Create the file first (step 2) to avoid it.
-- **The installer installs the newest code, not a fixed version.** It clones the latest `tractstack-go` and adds `astro-tractstack@latest`.
-- **Until you claim the site, anyone who can reach it can claim it.** Do step 6 as soon as the installer finishes.
+- **A complete production install on a clean server has not been verified yet.** Each step of the installer is tested with the system's commands replaced; the installer as a whole has not been run end to end.
+- **The installer installs the newest code, not a fixed version.** It clones the latest `tractstack-go` and installs the latest `astro-tractstack`. The Astro version is the one that release of `astro-tractstack` names.
   :::
 
 ## Before you start
 
-The installer checks for these and stops if one is missing:
+The installer checks the server before it changes anything. It reports everything it finds missing in one list, and stops with nothing created. It checks:
 
-- Go 1.25 or newer
-- `node`, `npm`, `pnpm` and `git`
-- `python3` with the `bs4` (Beautiful Soup) module
-- `socat`
+- **The system is Debian.** Ubuntu, and any system that declares itself Debian-like, goes on with the line "Note: This installer has been tested and designed for Debian." Any other system is refused for a production install; a quick install works anywhere.
+- **systemd 257 or newer.** Each site runs in a box that needs it. Debian 13 has it.
+- **Go 1.26.10 or newer**, and a C compiler (`cc` or `gcc`). The SQLite driver and the image library are built with cgo.
+- **Node 22.23.4 or newer**, with `npm`, `pnpm` and `git`.
+- **`node`, `pnpm` and `python3` outside any home folder.** A site's servers and builds see nothing under `/home`, `/root` or `/run/user`. A Node installed only for one user (for example with nvm) is refused; install it system-wide.
+- **`python3` with the `bs4` (Beautiful Soup) module**, `curl`, `tar`, `openssl` and `crontab` (the `cron` package).
+- **`nginx` at `/usr/sbin/nginx`**, and `systemctl`.
+- **A certificate can be had:** the Cloudflare secrets file holds an API token (step 2).
+- **The domain is a hostname:** lowercase letters, digits, `-` and `.`.
+- **The site does not exist yet.** The installer never installs over an existing site.
+- **The domain reaches this server on the Go port** (step 3).
 
-For a production install it also needs `nginx` at `/usr/sbin/nginx`, `pm2` and `systemctl`.
-
-The installer does **not** check these, and the site needs them:
-
-- **Node 22.23.4 or newer.** The `astro-tractstack` package needs it.
-- **Go 1.26.10 or newer.** This is the version `tractstack-go`'s `go.mod` names. The installer's own check accepts 1.25.
-- **A C compiler.** The SQLite driver and the image library are built with cgo. Without a C compiler the server builds, but the database fails when the server runs.
-- **Node, pnpm and pm2 in a system path.** Builds run with the path `/usr/local/go/bin:/usr/bin:/usr/local/bin:/bin`. A Node installed only for one user (for example with nvm) is not found, and builds fail.
-- **An open port for the Go server.** Visitors' browsers talk to the Go server directly, over HTTPS, on its own port (10000 for the first site). The installer opens no firewall ports. Open the Go port and ports 80 and 443 yourself.
-
-macOS and Alpine cannot complete a production install, because they have no systemd.
+After it has created the `t8k` user, the installer checks once more that `t8k` can run `go`, `node`, `pnpm`, `npm`, `git` and `python3`, and import `bs4`. If not, it stops there; only the user, its `.profile` and its sudo rights exist then, and none of them blocks the next run.
 
 ## Steps
 
 1. **Choose a mode.** See [Install modes](/reference/install-modes/) for the full comparison.
    - `--prod`: one site on this server. The site id is `default`.
    - `--multi`: many sites from one Go server. The first site id is `default`. See [Run many sites on one server](/guides/operate/multi-site-and-provisioning/).
-   - `--dedicated <site-id>`: a separate single-site stack with its own ports. The site id is 3 to 12 lowercase letters, digits or `-`, and cannot be `default`.
+   - `--dedicated <site-id>`: a separate single-site stack with its own ports. The site id is 3 to 12 characters: lowercase letters and digits, with `-` only between the first and the last. It cannot be `default`.
 
-2. **Create the Cloudflare secrets file** as root at `/root/.secrets/acme/cloudflare.ini`. It needs two lines:
+2. **Create the Cloudflare secrets file** as root at `/root/.secrets/acme/cloudflare.ini`. The token line is enough:
 
    ```ini
    dns_cloudflare_api_token = <your token>
-   dns_cloudflare_account_id = <your account id>
    ```
 
-   Both lines are needed. With only the token line, the scripted certificate step is skipped. See [Set up DNS and certificates](/guides/operate/certificates-and-dns/).
+   A `dns_cloudflare_account_id = <your account id>` line is used when it is there. Without a token in this file the installer stops before it changes anything: there is no manual way round it. See [Set up DNS and certificates](/guides/operate/certificates-and-dns/).
 
-3. **Point the domain at the server.** On a multi-site server, the subdomains must point there too.
+3. **Point the domain at the server, and open its ports.** Visitors' browsers talk to the Go server directly, over HTTPS, on its own port (10000 for the first site). Open that port and ports 80 and 443; the installer opens no firewall ports. On a multi-site server, the subdomains must point at the server too.
+
+   The installer proves this before it creates anything. It listens for a moment on the Go port, and fetches a random string from itself through your domain: over IPv4, and over IPv6 when the domain has an IPv6 record. A `--multi` install also fetches it through one made-up subdomain, which proves the wildcard record. `www.<domain>` is not checked. A domain that resolves to a loopback address is refused.
 
 4. **Run the installer as a user with sudo.** Do not run it as `t8k`; the installer refuses. It also refuses to run as root, unless you add `--non-interactive`.
 
@@ -87,7 +87,7 @@ macOS and Alpine cannot complete a production install, because they have no syst
    curl -fsSL https://get.tractstack.com | bash
    ```
 
-   Choose **2) Production Install**, then **1) Production single-tenant**, **2) Production multi-tenant** or **3) Dedicated site**. Then enter your domain (and the site id, for a dedicated site).
+   Choose **2) Production Install**, then **1) Production single-tenant**, **2) Production multi-tenant** or **3) Dedicated site**. Then enter your domain (and the site id, for a dedicated site), and say whether you want the example components.
 
    Or give the mode as flags. The script is `pkg/scripts/t8k-install.sh` in `tractstack-go`:
 
@@ -97,13 +97,16 @@ macOS and Alpine cannot complete a production install, because they have no syst
    ./t8k-install.sh --dedicated shop --domain example.com
    ```
 
-   Write `--domain example.com` as two words. The form `--domain=example.com` fails with "Unknown option", although the help text shows it.
+   `--domain example.com` and `--domain=example.com` are both accepted; so are `--dedicated` and `--challenge` in either form.
 
-   Other flags: `--challenge <domain>` passes a DNS challenge alias to acme.sh. `--non-interactive` asks no questions.
+   Other flags: `--examples` includes the example components (CodeHooks); without it they are left out. `--challenge <domain>` passes a DNS challenge alias to acme.sh. `--non-interactive` asks no questions. `--standby` is for a copy of a live site on another server: it skips the check that the domain reaches this server.
 
-5. **Answer the prompts.** On a new server the installer asks you to set a password for the `t8k` user ("Please set a password for the 't8k' user"). Then Astro's own `create astro` prompts appear, then the `create-tractstack` prompts.
+5. **Answer the prompt.** On a new server an interactive install asks you to set a password for the `t8k` user ("Please set a password for the 't8k' user"). Nothing else is asked while it works.
 
-6. **Claim the site at once.** Open `https://<your domain>/`. A new site sends you to `/storykeep/init`, the **Install Tract Stack** form. Fill in:
+   The installer ends by asking the new site for an answer: the Go server's `/health` on its own port, and the site itself through nginx, each for up to a minute. If either does not answer, the install fails and says where to look.
+
+6. **Claim the site with the setup code.** The last thing the installer prints is a setup code, four groups of six characters. Open `https://<your domain>/`. A new site sends you to `/storykeep/init`, the **Install Tract Stack** form. Fill in:
+   - **Setup Code**: the code the installer printed. It is also `SETUP_CODE` in the Go server's `.env`.
    - **Email Address**
    - **Admin Password** (at least 8 characters)
    - **Confirm Password**
@@ -111,13 +114,30 @@ macOS and Alpine cannot complete a production install, because they have no syst
 
    Submit the form. You are taken to StoryKeep at `/storykeep`. You are now the main admin.
 
+   Without the code the server refuses the form, so nobody who finds the site first can claim it. The code works once.
+
    On a multi-site server the form shows only a logo. Sites there are created with the provisioning call; see [Run many sites on one server](/guides/operate/multi-site-and-provisioning/).
 
 :::note[Not yet]
 The database choice is made once, in step 6. StoryKeep cannot change it later. **Advanced** shows the current database and says it "is managed at the infrastructure level". Tract Stack has no tool to move data between SQLite and Turso.
 :::
 
+## If the install stops
+
+- **Before anything was created** (the checks above): fix what the list names and run the installer again.
+- **With the site half made:** the next run stops at "already exists" and prints the command that takes the half-made site out of the way:
+
+  ```bash
+  sudo /usr/local/lib/t8k/t8k-uninstall.sh site <site>
+  ```
+
+  Nothing is deleted; the files go to `/home/t8k/removed/`. Then run the installer again. A run that stops with nothing yet in the site's folder removes the empty folders itself.
+
+- **The lock file** `/tmp/t8k-install.lock` is removed however the installer ends. If a run was killed outright (`kill -9`, a power cut) and the file is still there, delete it when you are sure no installer is running.
+
 ## Check it worked
+
+The installer has already asked the site for an answer (step 5). To ask again yourself:
 
 - Ask the Go server whether it is up. Use the domain and the Go port, over HTTPS:
 
@@ -134,34 +154,42 @@ The database choice is made once, in step 6. StoryKeep cannot change it later. *
 
 `<site>` is `default` for `--prod` and `--multi`, or your site id for `--dedicated`.
 
-| What                                                              | Where                                                                          |
-| ----------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| Site folder                                                       | `/home/t8k/sites/<site>/`                                                      |
-| Go source and its `.env`                                          | `/home/t8k/sites/<site>/src/tractstack-go/`                                    |
-| Astro site and its `.env`                                         | `/home/t8k/sites/<site>/src/my-tractstack/`                                    |
-| Go server binary                                                  | `/home/t8k/sites/<site>/bin/tractstack-go`                                     |
-| Site data: config, database, logs                                 | `/home/t8k/sites/<site>/t8k-go-server/`                                        |
-| Build job records                                                 | `/home/t8k/sites/<site>/jobs/`                                                 |
-| Ports of every site, one line each: `<site>=<goPort>,<astroPort>` | `/home/t8k/etc/t8k-ports.conf`                                                 |
-| pm2 process list                                                  | `/home/t8k/etc/pm2/ecosystem.config.js`                                        |
-| Certificates                                                      | `/home/t8k/etc/letsencrypt/live/<domain>/`                                     |
-| Build trigger folder                                              | `/home/t8k/state/`                                                             |
-| Scripts (owned by root)                                           | `/home/t8k/scripts/`                                                           |
-| nginx site                                                        | `/etc/nginx/sites-available/t8k-<site>.conf`, linked into `sites-enabled`      |
-| Go service                                                        | `tractstack-go@<site>` (template `/etc/systemd/system/tractstack-go@.service`) |
-| Astro process                                                     | pm2 app `astro-<site>`                                                         |
-| Build watcher                                                     | `t8k-build-watcher.path` and `t8k-build-watcher.service`                       |
-| Service permissions for `t8k`                                     | `/etc/sudoers.d/t8k-services`                                                  |
+| What                                                              | Where                                                                                |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Site folder                                                       | `/home/t8k/sites/<site>/`                                                            |
+| Go source and its `.env`                                          | `/home/t8k/sites/<site>/src/tractstack-go/`                                          |
+| Astro site and its `.env`                                         | `/home/t8k/sites/<site>/src/my-tractstack/`                                          |
+| The site's own package store                                      | `/home/t8k/sites/<site>/src/pnpm-store/`                                             |
+| Go server binary                                                  | `/home/t8k/sites/<site>/bin/tractstack-go`                                           |
+| Site data: config, database, logs                                 | `/home/t8k/sites/<site>/t8k-go-server/`                                              |
+| The site's certificate and key                                    | `/home/t8k/sites/<site>/certs/`                                                      |
+| The Astro server's port, and the site's domain                    | `/home/t8k/sites/<site>/site.env`                                                    |
+| Build job records                                                 | `/home/t8k/sites/<site>/jobs/`                                                       |
+| Ports of every site, one line each: `<site>=<goPort>,<astroPort>` | `/home/t8k/etc/t8k-ports.conf`                                                       |
+| Where builds and the Astro servers find their tools               | `/home/t8k/etc/t8k-build.env`                                                        |
+| Build trigger folder                                              | `/home/t8k/state/`                                                                   |
+| Scripts (every part of the path owned by root)                    | `/usr/local/lib/t8k/`                                                                |
+| Certificates as acme.sh keeps and renews them (root only)         | `/etc/t8k/certs/<domain>/`, with the renewal hook `/etc/t8k/cert-hook.sh`            |
+| acme.sh, installed for root                                       | `/root/.acme.sh/`                                                                    |
+| nginx site                                                        | `/etc/nginx/sites-available/t8k-<site>.conf`, linked into `sites-enabled`            |
+| Go service                                                        | `tractstack-go@<site>` (template `/etc/systemd/system/tractstack-go@.service`)       |
+| Astro service                                                     | `tractstack-astro@<site>` (template `/etc/systemd/system/tractstack-astro@.service`) |
+| Build step, started by the build watcher for one site at a time   | `tractstack-build@<site>` (template `/etc/systemd/system/tractstack-build@.service`) |
+| Build watcher                                                     | `t8k-build-watcher.path` and `t8k-build-watcher.service`                             |
+| Service permissions for `t8k`                                     | `/etc/sudoers.d/t8k-services`                                                        |
 
-Ports: the first site's Go server takes port 10000 and its Astro server port 20000. Dedicated sites start at 10001 and 20001. The Astro server listens only on 127.0.0.1, behind nginx. The Go server listens on all addresses.
+Ports: the first site's Go server takes port 10000 and its Astro server port 20000. Dedicated sites start at 10001 and 20001. A port that something on the server already listens on is passed over. The Astro server listens only on 127.0.0.1, behind nginx. The Go server listens on all addresses.
+
+Each site's Go server, Astro server and build run in a box of their own: of everything under `/home` they see only their own site's folders, they cannot see another site's processes, and they cannot use `sudo`. The Astro server sees only the site's frontend folder, read-only. See [The build system](/how-it-works/build-system/).
 
 The nginx site redirects HTTP to HTTPS, and `www.<domain>` to `<domain>`. It serves `/media/` with a 30-day cache. Uploaded SVG files, and HTML or SVG under `/custom/`, are sent with `Content-Security-Policy: sandbox`.
+
+The Go and Astro services restart 5 seconds after they stop, and give up after 10 starts in 5 minutes.
 
 :::note[Not yet]
 
 - The nginx site adds no HSTS header, no compression and no security headers on pages. Anything else comes from your system's own `nginx.conf`.
-- The installer refuses to run again for a site that already exists. It cannot repair a half-finished install.
-- The Go service has `Restart=always` but no `RestartSec`. A failure that repeats ends in systemd's start limit.
+- The installer does not repair a half-made site. It is taken out of the way and installed again (see "If the install stops").
   :::
 
 ## Related

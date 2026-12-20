@@ -39,7 +39,7 @@ The try-it editor at `/sandbox` does not save, so it cannot give you a site.
 
 ## I run a server
 
-One installer sets up a single site, many sites on one server, or a dedicated site. Tract Stack 4 fixed the early stop in the step that sets up the `t8k` user, but a first production install on a clean server is still unverified and may stop at the next step.
+One installer sets up a single site, many sites on one server, or a dedicated site. The installer checks the server before it changes anything, but a complete production install on a clean server has not been verified yet.
 
 Go to [Install a production site](/guides/operate/install-production/).
 

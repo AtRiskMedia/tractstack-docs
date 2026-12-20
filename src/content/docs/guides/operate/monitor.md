@@ -17,7 +17,7 @@ sources:
     TENANCY FTD,
   ]
 needs: [shell with sudo, or an admin account for the SysOp console]
-checked: 2026-12-13, branch four
+checked: 2026-12-20, branch installer
 ---
 
 **For:** the person who runs the server, and site admins.
@@ -44,14 +44,15 @@ The site's own pages check `/api/v1/health` before they render. If the Go server
 
 `<site>` is `default` for a single-site or multi-site install, or the site id of a dedicated site.
 
-| Part          | Name                                                  | Check it                                  |
-| ------------- | ----------------------------------------------------- | ----------------------------------------- |
-| Go server     | systemd service `tractstack-go@<site>`                | `systemctl status tractstack-go@<site>`   |
-| Astro server  | pm2 app `astro-<site>`                                | `sudo -i -u t8k pm2 list`                 |
-| Build watcher | `t8k-build-watcher.path`, `t8k-build-watcher.service` | `systemctl status t8k-build-watcher.path` |
-| nginx         | site file `t8k-<site>.conf`                           | `sudo nginx -t`                           |
+| Part           | Name                                                                    | Check it                                   |
+| -------------- | ----------------------------------------------------------------------- | ------------------------------------------ |
+| Go server      | systemd service `tractstack-go@<site>`                                  | `systemctl status tractstack-go@<site>`    |
+| Astro server   | systemd service `tractstack-astro@<site>`                               | `systemctl status tractstack-astro@<site>` |
+| A site's build | systemd service `tractstack-build@<site>`, started by the build watcher | `journalctl -u tractstack-build@<site>`    |
+| Build watcher  | `t8k-build-watcher.path`, `t8k-build-watcher.service`                   | `systemctl status t8k-build-watcher.path`  |
+| nginx          | site file `t8k-<site>.conf`                                             | `sudo nginx -t`                            |
 
-Both services start again after a reboot.
+The Go and Astro services start again after a reboot. Each restarts 5 seconds after it stops, and gives up after 10 starts in 5 minutes; `systemctl status` then shows it as failed.
 
 ## Log files
 
@@ -61,7 +62,7 @@ Both services start again after a reboot.
 | Go server, everything it prints, including the request log | `journalctl -u tractstack-go@<site>`                                      |
 | Builds started by the upgrade script                       | `journalctl -u t8k-build-watcher.service`                                 |
 | Builds started by **Rebuild site**                         | `/home/t8k/sites/<site>/jobs/<jobId>.json` and `.log`, plus `latest.json` |
-| Astro server                                               | pm2's own logs: `sudo -i -u t8k pm2 logs astro-<site>`                    |
+| Astro server                                               | `journalctl -u tractstack-astro@<site>`                                   |
 
 The Go server writes JSON lines, one file per channel. There are 16 channels: `system`, `startup`, `shutdown`, `auth`, `content`, `analytics`, `cache`, `database`, `tenant`, `sse`, `performance`, `slow-query`, `memory`, `alert`, `debug`, `trace`.
 

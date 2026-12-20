@@ -16,7 +16,7 @@ sources:
   ]
 needs:
   [shell with sudo, a domain whose DNS is at Cloudflare, Cloudflare API token]
-checked: 2026-12-13, branch four
+checked: 2026-12-20, branch installer
 sidebar:
   badge: Production only
 ---
@@ -24,32 +24,35 @@ sidebar:
 **For:** the person with a server and sudo.
 **Needs:** a domain whose DNS is at Cloudflare, and a Cloudflare API token. Production install modes only.
 
-During a production install, the installer gets one Let's Encrypt certificate that covers `<domain>` and `*.<domain>`. It uses acme.sh with the Cloudflare DNS API. nginx and the Go server both use this certificate. There is no certbot step anywhere in Tract Stack.
+During a production install, the installer gets one Let's Encrypt certificate that covers `<domain>` and `*.<domain>`. It uses acme.sh with the Cloudflare DNS API, run as root. nginx and the Go server both use this certificate, and both pick up a renewed one without a restart. There is no certbot step anywhere in Tract Stack.
+
+Cloudflare is the only way the installer gets a certificate: it never leaves you with one that cannot renew itself.
 
 ## Before the install
 
 1. **Point the domain at the server.** On a multi-site server, the subdomains of the domain must point there too. Each site on such a server is picked by its hostname.
 
-2. **As root, create `/root/.secrets/acme/cloudflare.ini`** with two lines:
+2. **As root, create `/root/.secrets/acme/cloudflare.ini`.** The token line is enough:
 
    ```ini
    dns_cloudflare_api_token = <your token>
-   dns_cloudflare_account_id = <your account id>
    ```
 
-   - If the file is missing, or has no `dns_cloudflare_api_token` line, the installer prints "SSL issuance will use manual challenge". From Tract Stack 4 it then goes on to the manual DNS challenge in an interactive run; with `--non-interactive` it exits.
-   - If the token line is there but the account id line is not, the scripted request is skipped. The installer then falls back to a manual DNS challenge, which asks you to add a DNS TXT record by hand. This fallback works only in an interactive run. With `--non-interactive`, the installer exits.
+   - A `dns_cloudflare_account_id = <your account id>` line is used when it is there; it is not needed.
+   - If the file is missing, or holds no token, the installer stops in its first checks, before it has created anything, and prints the line to put in the file. There is no manual DNS challenge to fall back on.
+   - The token stays under `/root`. Nothing under `/home/t8k` holds it.
 
 3. **Optional: a challenge alias.** To answer the DNS challenge on another domain, run the installer with `--challenge <domain>`. It is passed to acme.sh as `--challenge-alias`.
 
 ## What the installer does
 
-- Installs acme.sh for the `t8k` user in `/home/t8k/.acme.sh`.
-- Copies the secrets file to `/home/t8k/.secrets/acme/cloudflare.ini` (mode 600).
-- Requests the certificate for `<domain>` and `*.<domain>` from Let's Encrypt.
-- Writes it to `/home/t8k/etc/letsencrypt/live/<domain>/fullchain.pem` and `privkey.pem`.
-- Tells acme.sh to run `sudo systemctl reload nginx` after each renewal.
-- Sets `SSL_ENABLED=true`, `SSL_CERT_PATH` and `SSL_KEY_PATH` in the Go server's `.env`. The Go server serves HTTPS on its own port with this certificate.
+- Installs acme.sh for root in `/root/.acme.sh`, at the release the installer names (3.1.8), from that release's own download.
+- Requests the certificate for `<domain>` and `*.<domain>` from Let's Encrypt, as root. If acme.sh already holds a valid certificate for these names, no new one is ordered.
+- Has acme.sh write the key and certificate to `/etc/t8k/certs/<domain>/`, a folder only root can read or change.
+- Writes the renewal hook `/etc/t8k/cert-hook.sh`. acme.sh runs it after every issue and renewal: it copies the two files into the site's own folder, `/home/t8k/sites/<site>/certs/`, as the `t8k` user, and reloads nginx.
+- Sets `SSL_ENABLED=true`, `SSL_CERT_PATH` and `SSL_KEY_PATH` in the Go server's `.env`, pointing at the site's `certs` folder. The Go server serves HTTPS on its own port with this certificate. nginx reads the same two files.
+
+If acme.sh fails, the installer prints acme.sh's own last lines and stops.
 
 ## Check it worked
 
@@ -60,21 +63,18 @@ curl -I https://example.com/
 
 The first answers `{"status":"alive"}` (use the Go port of your site, from `/home/t8k/etc/t8k-ports.conf`). The second shows the HTTPS page headers from nginx. Neither command reports a certificate error.
 
-## At each renewal: restart the Go server
+## At each renewal
 
-The Go server loads its certificate once, when it starts. A renewal reloads nginx but not the Go server. The Go server keeps the old certificate until it restarts.
+Nothing needs doing. acme.sh renews the certificate from root's cron job and runs the hook. The hook puts the new files in the site's folder and reloads nginx. The Go server looks at its two certificate files at most every 10 seconds, when a connection arrives, and loads them again when they have changed. It does not restart, and no connection is dropped.
 
-After acme.sh renews the certificate, restart the Go server of every site that uses it:
+To see it happen, force a renewal as root and look at the certificate the Go port serves:
 
 ```bash
-sudo systemctl restart tractstack-go@<site>
+sudo /root/.acme.sh/acme.sh --home /root/.acme.sh --renew -d example.com --force
+openssl s_client -connect example.com:10000 </dev/null 2>/dev/null | openssl x509 -noout -dates
 ```
 
-The `t8k` user may run this without a password. A build with `command=build` (as run by the upgrade script) also restarts the Go server. A **Rebuild site** from Extend does not.
-
-:::caution[Not yet]
-If the Go server is not restarted before the old certificate expires, browsers refuse every request to it: API calls, page actions (htmx) and live updates (SSE). Tract Stack does not schedule renewals or restarts. Renewal timing is acme.sh's own; nothing in Tract Stack sets a cron job or timer for it.
-:::
+When a site is removed with the uninstaller, its domain is taken off acme.sh's renewal list. See [Uninstall](/guides/operate/uninstall/).
 
 ## A separate domain for one site
 

@@ -26,7 +26,7 @@ sources:
     SESSION FTD,
   ]
 needs: a shell on the host
-checked: 2026-12-13, branch four
+checked: 2026-12-20, branch installer
 ---
 
 This page lists the environment keys that the Go backend (`tractstack-go`) and the Astro site read. Per-site settings such as brand and service keys are on [Site settings](/reference/site-settings/).
@@ -62,16 +62,17 @@ This page lists the environment keys that the Go backend (`tractstack-go`) and t
 | `SSL_CERT_PATH` | not set | Path to the certificate file (`fullchain.pem`). |
 | `SSL_KEY_PATH`  | not set | Path to the private key file (`privkey.pem`).   |
 
-A production install sets `SSL_ENABLED=true`, the two paths under `/home/t8k/etc/letsencrypt/live/<domain>/`, and `BIND_ADDRESS=0.0.0.0`. The backend loads the certificate once, at start-up. It serves a renewed certificate only after a restart.
+A production install sets `SSL_ENABLED=true`, the two paths in the site's own folder (`/home/t8k/sites/<site>/certs/`), and `BIND_ADDRESS=0.0.0.0`. The backend looks at the two files at most every 10 seconds, when a connection arrives, and loads them again when they have changed: a renewed certificate is served without a restart.
 
 ### Many sites on one server
 
-| Key                       | Default | Effect                                                                                                                                                                 |
-| ------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ENABLE_MULTI_TENANT`     | `false` | Serve several sites. The site comes from the `X-Tenant-ID` header or `?tenantId=`. Extend is refused when this is `true`.                                              |
-| `MAX_TENANTS`             | `0`     | Most sites allowed. `0` means no limit. A multi-site install sets `100`.                                                                                               |
-| `PROVISIONING_SECRET`     | empty   | When set, `POST /api/v1/setup/initialize` requires it in the `X-Provisioning-Secret` header. When empty on a multi-site server, only the site `default` can be set up. |
-| `MAX_SESSIONS_PER_TENANT` | `1000`  | Most open live-update streams per site. Above it the stream request answers 429.                                                                                       |
+| Key                       | Default | Effect                                                                                                                                                                                                                                        |
+| ------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ENABLE_MULTI_TENANT`     | `false` | Serve several sites. The site comes from the `X-Tenant-ID` header or `?tenantId=`. Extend is refused when this is `true`.                                                                                                                     |
+| `MAX_TENANTS`             | `0`     | Most sites allowed. `0` means no limit. A multi-site install sets `100`.                                                                                                                                                                      |
+| `PROVISIONING_SECRET`     | empty   | When set, `POST /api/v1/setup/initialize` requires it in the `X-Provisioning-Secret` header. When empty on a multi-site server, only the site `default` can be set up.                                                                        |
+| `SETUP_CODE`              | empty   | The one-time code a production installer writes and prints. When it is set and `PROVISIONING_SECRET` is empty, the first-run setup of `default` must present it (`setupCode` in the request), and it works once. Empty: no code is asked for. |
+| `MAX_SESSIONS_PER_TENANT` | `1000`  | Most open live-update streams per site. Above it the stream request answers 429.                                                                                                                                                              |
 
 ### Database pool (per site database)
 
@@ -172,13 +173,14 @@ A production install sets `SSL_ENABLED=true`, the two paths under `/home/t8k/etc
 
 ## What each install writes to the Go `.env`
 
-| Install                                         | Keys written                                                                                                                                                                          |
-| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Developer copy (`--quick`)                      | `GO_BACKEND_PATH` only. The server listens on `127.0.0.1:8080`.                                                                                                                       |
-| Production (`--prod`, `--multi`, `--dedicated`) | `GO_BACKEND_PATH` (the site's `t8k-go-server/` folder), `PORT` (the site's Go port), `GIN_MODE=release`, `SSL_ENABLED=true`, `SSL_CERT_PATH`, `SSL_KEY_PATH`, `BIND_ADDRESS=0.0.0.0`. |
-| Production single site and dedicated            | Also `ENABLE_MULTI_TENANT=false`.                                                                                                                                                     |
-| Multi-site (`--multi`)                          | Also `ENABLE_MULTI_TENANT=true`, `MAX_TENANTS=100`, `MAX_SESSIONS_PER_TENANT=1000`, `SSE_HEARTBEAT_INTERVAL_SECONDS=60`.                                                              |
-| Multi-site and dedicated                        | Also `PROVISIONING_SECRET`, copied from `/home/t8k/src/tractstack-saas/.env` when that file exists. Without that file, no provisioning secret is written.                             |
+| Install                                                | Keys written                                                                                                                                                                          |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Developer copy (`--quick`)                             | `GO_BACKEND_PATH` only. The server listens on `127.0.0.1:8080`.                                                                                                                       |
+| Production (`--prod`, `--multi`, `--dedicated`)        | `GO_BACKEND_PATH` (the site's `t8k-go-server/` folder), `PORT` (the site's Go port), `GIN_MODE=release`, `SSL_ENABLED=true`, `SSL_CERT_PATH`, `SSL_KEY_PATH`, `BIND_ADDRESS=0.0.0.0`. |
+| Production single site and dedicated                   | Also `ENABLE_MULTI_TENANT=false`.                                                                                                                                                     |
+| Multi-site (`--multi`)                                 | Also `ENABLE_MULTI_TENANT=true`, `MAX_TENANTS=100`, `MAX_SESSIONS_PER_TENANT=1000`, `SSE_HEARTBEAT_INTERVAL_SECONDS=60`.                                                              |
+| Multi-site and dedicated                               | Also `PROVISIONING_SECRET`, copied from `/home/t8k/src/tractstack-saas/.env` when that file exists.                                                                                   |
+| Any production install that got no provisioning secret | Also `SETUP_CODE`, a new one-time code, printed at the end of the install.                                                                                                            |
 
 ## Astro site `.env`
 
@@ -195,13 +197,13 @@ A production install sets `SSL_ENABLED=true`, the two paths under `/home/t8k/etc
 
 ## Process environment (production)
 
-| Key                                    | Set by                 | Effect                                                                                               |
-| -------------------------------------- | ---------------------- | ---------------------------------------------------------------------------------------------------- |
-| `PM2_HOME`                             | installer              | PM2's folder.                                                                                        |
-| `NODE_ENV`                             | installer (PM2 app)    | Node mode for the Astro server.                                                                      |
-| `PORT`, `HOST`                         | installer (PM2 app)    | Address the Astro server listens on. Code hooks are fetched from this address.                       |
-| `CF_Token`, `CF_Account_ID`            | installer, for acme.sh | Read from `dns_cloudflare_api_token` and `dns_cloudflare_account_id` in the Cloudflare secrets file. |
-| `T8K_HOME`, `SYSTEMD_DIR`, `NGINX_DIR` | tests only             | Let the scripts' tests point at a scratch folder.                                                    |
+| Key                                    | Set by                                        | Effect                                                                                                                  |
+| -------------------------------------- | --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `NODE_ENV`, `HOST`                     | installer (the `tractstack-astro@` unit)      | Node mode for the Astro server, and the address it listens on (`127.0.0.1`).                                            |
+| `PORT`                                 | installer (`/home/t8k/sites/<site>/site.env`) | The port the Astro server listens on. Code hooks are fetched from this address.                                         |
+| `PATH`                                 | installer (`/home/t8k/etc/t8k-build.env`)     | Where the build watcher, a site's build and the Astro servers find `node`, `pnpm` and `go`. Written on every install.   |
+| `CF_Token`, `CF_Account_ID`            | installer, for acme.sh, as root               | Read from `dns_cloudflare_api_token` and, when it is there, `dns_cloudflare_account_id` in the Cloudflare secrets file. |
+| `T8K_HOME`, `SYSTEMD_DIR`, `NGINX_DIR` | tests only                                    | Let the scripts' tests point at a scratch folder.                                                                       |
 
 ## Integration options
 

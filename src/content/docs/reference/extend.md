@@ -20,7 +20,7 @@ sources:
     C-RENDER-12,
   ]
 needs: single-site install (production single site, dedicated site or developer copy)
-checked: 2026-12-13, branch four
+checked: 2026-12-20, branch installer
 ---
 
 **Badge: Single-site only.**
@@ -83,7 +83,7 @@ Source files live under the source root `<install>/src/my-tractstack`. If the so
 | ------------------------- | ----------------------------------------------- |
 | Hook id and route name    | `^[a-z][a-z0-9-]{1,62}$`                        |
 | Hook id as used in a pane | `^[A-Za-z0-9_-]+$`                              |
-| Site id                   | `^[a-z0-9-]{3,12}$`                             |
+| Site id                   | `^[a-z0-9][a-z0-9-]{1,10}[a-z0-9]$`             |
 | Asset path segment        | at most 128 characters from `A-Z a-z 0-9 . _ -` |
 
 ## Hooks
@@ -165,14 +165,14 @@ Source files live under the source root `<install>/src/my-tractstack`. If the so
 
 **Rebuild site** works only on an install under `/home/t8k/sites/<site-id>` with a writable `/home/t8k/state`. Elsewhere the route answers 404 "rebuild unavailable" and the **Build** panel is hidden. It is also hidden under `astro dev`.
 
-| State       | Meaning                                         |
-| ----------- | ----------------------------------------------- |
-| `queued`    | Waiting for the build service                   |
-| `building`  | `pnpm build` is running into `releases/<jobId>` |
-| `swapping`  | The `dist` link is moved to the new release     |
-| `reloading` | The PM2 process `astro-<site>` is reloaded      |
-| `succeeded` | The new build is live                           |
-| `failed`    | The build stopped; the live site is unchanged   |
+| State       | Meaning                                                          |
+| ----------- | ---------------------------------------------------------------- |
+| `queued`    | Waiting for the build service                                    |
+| `building`  | `pnpm build` is running into `releases/<jobId>`                  |
+| `swapping`  | The `dist` link is moved to the new release                      |
+| `reloading` | The site's Astro server, `tractstack-astro@<site>`, is restarted |
+| `succeeded` | The new build is live                                            |
+| `failed`    | The build stopped; the live site is unchanged                    |
 
 - One rebuild at a time per install. A second request answers 409 with the running job's id.
 - The job view shows the last 200 log lines while building and after a failure.
@@ -199,7 +199,7 @@ Tract Stack does not call an agent. You paste the reply by hand. Nothing checks 
 | Fault                                                                                                                                                                          | Ledger      |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------- |
 | A build that compiles but fails when it runs still goes live. The only check before the swap is that `server/entry.mjs` exists. The way back is a site restore.                | C-EXTEND-21 |
-| A failed `pm2 reload` is logged as a warning and the job still moves on.                                                                                                       | C-EXTEND-21 |
+| A failed restart of the site's Astro server is logged as a warning and the job still moves on.                                                                                 | C-EXTEND-21 |
 | The template `getResourceUrl` drops the `<category>-` prefix from a slug, while the agent guide tells a route view to match the full slug. With prefixed slugs these disagree. | C-EXTEND-15 |
 
 ## Related

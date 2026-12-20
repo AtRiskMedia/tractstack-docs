@@ -15,7 +15,7 @@ sources:
   - C-EXTEND-21
   - OPS For the docs (versions, ports, paths)
 needs: A Linux machine with a shell, without sudo. No outside service. Development copy only.
-checked: 2026-12-13, branch four, not yet walked on a running site
+checked: 2026-12-20, branch installer, not yet walked on a running site
 draft: true
 sidebar:
   order: 4
@@ -40,9 +40,8 @@ These programs must be installed and on your `PATH`:
 | Git                            | any                                        |
 | A C compiler                   | any; the SQLite driver is built from C     |
 | python3, with the `bs4` module | any                                        |
-| socat                          | any                                        |
 
-The installer checks that each of these is present. It checks only that Go is 1.25 or later. It does not check the Node.js version or the C compiler, so check those yourself.
+The installer checks that each of these is present, and that Go is 1.26.10 or later. For a developer copy it does not check the Node.js version or the C compiler, so check those yourself.
 
 The folder `~/t8k` must not exist. The installer stops if it does.
 
@@ -56,7 +55,7 @@ In a terminal, run:
 curl -fsSL https://get.tractstack.com | bash -s -- --quick
 ```
 
-When it asks "Include CodeHook examples? (custom components)", press Enter. The default answer is no.
+Nothing is asked. The example components (CodeHooks) are left out; to include them, add `--examples` after `--quick`.
 
 You should see the installer clone and build the Go backend, create the Astro site, build it once, and end with "TractStack installation complete!" followed by the two commands that start the site.
 
@@ -121,7 +120,7 @@ The site's id is `default`. The installer cloned the latest `tractstack-go` from
 
 - In a development copy, **Extend** works, but its **Build** panel with **Rebuild site** is hidden. Rebuilds run only on a production install made by the installer.
 - To see a change to the Go source, stop the backend, build it again with `go build -tags "sqlite_fts5" -o tractstack-go ./cmd/tractstack-go` in `~/t8k/src/tractstack-go`, and start it again. Nothing watches the Go files.
-- There is no Docker route. The Docker files in `pkg/docker` pin Go 1.22.5 and Node 20, below what the code needs, so the image cannot build.
+- The Docker route is unproved. The Docker files in `pkg/docker` now name Debian 13, Go 1.26.10 and Node 26, but the image has not been built since.
   :::
 
 To understand how the backend and the site fit together, read [The build system](/how-it-works/build-system/).

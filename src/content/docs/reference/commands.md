@@ -22,7 +22,7 @@ sources:
     QUALITY FTD,
   ]
 needs: a shell on the host
-checked: 2026-12-13, branch four
+checked: 2026-12-20, branch installer
 ---
 
 This page lists every command and script that ships with Tract Stack, with its flags and the versions it needs.
@@ -33,33 +33,39 @@ This page lists every command and script that ships with Tract Stack, with its f
 curl -fsSL https://get.tractstack.com | bash
 ```
 
-When piped like this, the script downloads itself again and runs. You can also run the script file directly:
+When piped like this, the script downloads itself again and runs; the downloaded copy deletes itself when it ends. You can also run the script file directly:
 
 ```sh
-./t8k-install.sh --quick
-./t8k-install.sh --prod --domain <domain> [--challenge <domain>] [--non-interactive]
-./t8k-install.sh --multi --domain <domain> [--challenge <domain>] [--non-interactive]
-./t8k-install.sh --dedicated <site-id> --domain <domain> [--challenge <domain>] [--non-interactive]
+./t8k-install.sh --quick [--examples] [--non-interactive]
+./t8k-install.sh --prod --domain <domain> [--challenge <domain>] [--examples] [--non-interactive]
+./t8k-install.sh --multi --domain <domain> [--challenge <domain>] [--examples] [--non-interactive]
+./t8k-install.sh --dedicated <site-id> --domain <domain> [--challenge <domain>] [--examples] [--standby] [--non-interactive]
 ```
 
-| Flag                    | Effect                                                                                                                                                                              |
-| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--quick`               | Developer copy in `~/t8k/`. No sudo. Refuses to run if `~/t8k` exists.                                                                                                              |
-| `--prod`                | Production single site, site id `default`.                                                                                                                                          |
-| `--multi`               | Multi-site server, site id `default`.                                                                                                                                               |
-| `--dedicated <site-id>` | Dedicated site. The id is 3 to 12 lowercase letters, digits or `-`, and not `default`.                                                                                              |
-| `--domain <domain>`     | The site's domain. Write it as two words: `--domain example.com`.                                                                                                                   |
-| `--challenge <domain>`  | Domain used as the DNS challenge alias when the certificate is issued.                                                                                                              |
-| `--non-interactive`     | Skips the password prompt for the `t8k` user, adds the code hook examples, and exits instead of falling back to a manual DNS challenge. Also lets a production install run as root. |
-| `--help`, `-h`          | Prints the usage text.                                                                                                                                                              |
+| Flag                    | Effect                                                                                                                                                    |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--quick`               | Developer copy in `~/t8k/`. No sudo. Refuses to run if `~/t8k` exists. Works on any system, and needs no terminal.                                        |
+| `--prod`                | Production single site, site id `default`. Debian only.                                                                                                   |
+| `--multi`               | Multi-site server, site id `default`. Debian only.                                                                                                        |
+| `--dedicated <site-id>` | Dedicated site. Debian only. The id is 3 to 12 characters: lowercase letters and digits, with `-` only between the first and the last, and not `default`. |
+| `--domain <domain>`     | The site's domain: lowercase letters, digits, `-` and `.`.                                                                                                |
+| `--challenge <domain>`  | Domain used as the DNS challenge alias when the certificate is issued.                                                                                    |
+| `--examples`            | Includes the example components (CodeHooks). Without it they are left out.                                                                                |
+| `--standby`             | For a copy of a live site on another server. Skips the check that the domain reaches this server; the end-of-install check asks this server itself.       |
+| `--non-interactive`     | Skips the password prompt for the `t8k` user. Also lets a production install run as root.                                                                 |
+| `--help`, `-h`          | Prints the usage text.                                                                                                                                    |
 
-With no flags, the installer asks. The first menu offers "1) Quick Install (for local development)" and "2) Production Install (to set up a live server)". The second offers "1) Production single-tenant", "2) Production multi-tenant" and "3) Dedicated site".
+`--dedicated`, `--domain` and `--challenge` take their value as the next word or as `--flag=value`.
+
+With no flags, the installer asks. The first menu offers "1) Quick Install (for local development)" and "2) Production Install (to set up a live server)". The second offers "1) Production single-tenant", "2) Production multi-tenant" and "3) Dedicated site". An answer that is not on a menu is asked for again. It also asks whether to include the example components.
 
 Production modes need sudo. The installer refuses to run as the `t8k` user. With no flags it refuses to run as root. With flags, a production install refuses root unless `--non-interactive` is given.
 
-The installer checks for: Go 1.25 or later, `node`, `git`, `npm`, `pnpm`, `python3`, the Python package `bs4`, and `socat`. Production also needs `nginx` at `/usr/sbin/nginx`, `pm2` and `systemctl`.
+A production install checks the server before it changes anything, and reports everything it finds at once: Debian (Ubuntu and Debian-like systems go on with a note), systemd 257 or later, Go 1.26.10 or later, a C compiler, Node 22.23.4 or later, `git`, `npm`, `pnpm`, `curl`, `tar`, `openssl`, `crontab`, `python3` with the Python package `bs4`, `nginx` at `/usr/sbin/nginx`, `systemctl`; that `node`, `pnpm` and `python3` are not inside a home folder; that the Cloudflare secrets file holds a token; that the domain is a hostname; that the site does not exist; and that the domain reaches the server on the Go port. See [Install a production site](/guides/operate/install-production/).
 
-The installer does not check: the Node version, the Go version that `go.mod` asks for, or a C compiler. See [Required versions](#required-versions).
+A quick install checks for: Go 1.26.10 or later, `node`, `git`, `npm`, `pnpm`, `python3` and the Python package `bs4`. It does not check the Node version or for a C compiler. See [Required versions](#required-versions).
+
+A production install ends by printing a one-time setup code. The site's first-run form asks for it.
 
 ## After a developer copy install
 
@@ -73,42 +79,42 @@ The site is at `http://localhost:4321`.
 ## Upgrade
 
 ```sh
-sudo -i -u t8k /home/t8k/scripts/t8k-upgrade.sh
+sudo -i -u t8k /usr/local/lib/t8k/t8k-upgrade.sh
 ```
 
-For each site in the ports file, the script shows:
+The script first says whether the scripts in `/usr/local/lib/t8k/` differ from those of the newest site checkout. If they do, it names the files and prints the command that refreshes them:
+
+```sh
+sudo cp /home/t8k/sites/<site>/src/tractstack-go/pkg/scripts/* /usr/local/lib/t8k/
+```
+
+Then, for each site in the ports file, it shows:
 
 - the installed `astro-tractstack` version against the newest on npm;
-- how many packages `pnpm outdated` reports;
 - how many commits `tractstack-go` is behind.
 
-Only sites with something behind are offered; the others are listed as "Up to date". You choose a site by number, or `*` for all offered sites. For each chosen site the script:
+Only sites with something behind are offered; the others are listed as "Up to date". You choose a site by number, or `*` for all offered sites. For each chosen site the script queues a build with the line `site=<site>,command=build`.
 
-1. waits while a build is running (the build heartbeat is less than 30 seconds old);
-2. saves `package.json`, `pnpm-lock.yaml` and `pnpm-workspace.yaml` to `/home/t8k/backups/upgrade-<time>/<site>/`;
-3. runs `pnpm update --latest && pnpm install`, and puts the saved files back if that fails;
-4. queues a build with the line `site=<site>,command=build`.
-
-`pnpm update --latest` moves every dependency to its newest release, including past the package's own peer ranges.
+The script runs no `pnpm` and changes nothing in a site's folder. The build that follows moves the site to the newest `astro-tractstack`.
 
 ## Remove a site
 
 ```sh
-sudo /home/t8k/scripts/t8k-uninstall.sh site <id> [--non-interactive]
-sudo /home/t8k/scripts/t8k-uninstall.sh main [--non-interactive]
-sudo /home/t8k/scripts/t8k-uninstall.sh all [--non-interactive]
+sudo /usr/local/lib/t8k/t8k-uninstall.sh site <id> [--non-interactive]
+sudo /usr/local/lib/t8k/t8k-uninstall.sh main [--non-interactive]
+sudo /usr/local/lib/t8k/t8k-uninstall.sh all [--non-interactive]
 ```
 
-| Argument    | Removes                                                                                                                                            |
-| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `site <id>` | The site `<id>`.                                                                                                                                   |
-| `main`      | The site `default`.                                                                                                                                |
-| `all`       | Every site, then the build watcher units and the `tractstack-go@.service` template, and stops PM2. Refused while `tractstack-saas.service` exists. |
-| none        | Shows a menu.                                                                                                                                      |
+| Argument    | Removes                                                                                                                                                                                         |
+| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `site <id>` | The site `<id>`. Also a site whose install stopped part-way.                                                                                                                                    |
+| `main`      | The site `default`.                                                                                                                                                                             |
+| `all`       | Every site, then the build watcher units and the three service templates. Then asks whether to remove the `t8k` sudo rights and root's acme.sh. Refused while `tractstack-saas.service` exists. |
+| none        | Shows a menu.                                                                                                                                                                                   |
 
-The uninstaller moves files aside. It does not delete them. A site's folder and its nginx files go to `/home/t8k/removed/<site>-<time>/`.
+The uninstaller moves files aside. It does not delete them. A site's folder and its nginx files go to `/home/t8k/removed/<site>-<time>/`. It takes the site's domain off acme.sh's renewal list and moves root's copy of the certificate aside too.
 
-It leaves in place: `/etc/sudoers.d/t8k-services`, acme.sh with its certificates and secrets, the `t8k` user and `/home/t8k`.
+It leaves in place: the `t8k` user and `/home/t8k`, your Cloudflare secrets file, and the scripts. `/etc/sudoers.d/t8k-services` and root's acme.sh stay unless you run `all` and answer yes; `/root/.acme.sh` is then deleted, because it holds the Cloudflare token.
 
 ## Rebuild the search tables
 
@@ -118,25 +124,30 @@ tractstack-go --rebuild-fts
 
 Opens every active site without starting a server, refills its search tables from saved content, and prints counts per site. It continues past a site that fails. Run it with the same `.env` and working folder as the server.
 
-## Turn an Astro project into a Tract Stack site
+## Create a Tract Stack site, or turn an Astro project into one
 
 ```sh
-npx create-tractstack [--examples] [--multi-tenant] [--help]
+npx create-tractstack [--examples] [--multi-tenant] [--yes] [--no-build] [--package <spec>] [--help]
 ```
 
-Run it inside an Astro project. It asks only for values the `.env` does not already have: the Go backend address, multi-site yes or no, the site id (multi-site only), the Go backend path, and "Include CodeHook examples? (custom components)".
+Run it inside an Astro project, or in an empty folder to create the project there. In an empty folder it writes the starting `package.json`, installs `astro-tractstack` at the release the command came from, and installs Astro and the other packages at the versions that release names. A folder that holds something else and no Astro project is refused.
+
+It asks only for values the `.env` does not already have: the Go backend address, multi-site yes or no, the site id (multi-site only), the Go backend path, and "Include CodeHook examples? (custom components)".
 
 It writes `.env` with `PUBLIC_GO_BACKEND`, `PUBLIC_TENANTID`, `PRIVATE_GO_BACKEND_PATH` and `PUBLIC_ENABLE_MULTI_TENANT`. It then installs dependencies and runs a first `astro build`. If that build fails it prints "Setup is not finished" and exits with code 1.
 
 It replaces `astro.config.mjs` (or `.ts`) whole. Earlier edits to that file are lost.
 
-| Flag             | Effect                                                                      |
-| ---------------- | --------------------------------------------------------------------------- |
-| `--examples`     | Adds the example code hook `custom-hero` and `src/custom/CustomHero.astro`. |
-| `--multi-tenant` | Sets the site up for a multi-site server.                                   |
-| `--help`         | Prints the usage text.                                                      |
+| Flag               | Effect                                                                                                                                                                                          |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--examples`       | Adds the example code hook `custom-hero` and `src/custom/CustomHero.astro`.                                                                                                                     |
+| `--multi-tenant`   | Sets the site up for a multi-site server.                                                                                                                                                       |
+| `--yes`, `-y`      | Asks nothing. Every value comes from `.env` and the flags. Exits with code 1, naming the key, when `.env` lacks `PUBLIC_GO_BACKEND`, `PRIVATE_GO_BACKEND_PATH` or `PUBLIC_ENABLE_MULTI_TENANT`. |
+| `--no-build`       | Leaves the first build to the caller.                                                                                                                                                           |
+| `--package <spec>` | In a new project, installs `astro-tractstack` from this place and not from the command's own release.                                                                                           |
+| `--help`           | Prints the usage text.                                                                                                                                                                          |
 
-The installer runs this command in every mode.
+The installer runs this command in every mode, as `pnpm dlx astro-tractstack@latest --yes --no-build` in the site's empty frontend folder, after it has written the `.env`. It then runs the one build itself.
 
 ## Build a site by hand (production layout)
 
@@ -146,10 +157,10 @@ A build starts when a file appears in `/home/t8k/state/`. Write a file named `bu
 site=<site>,command=build
 ```
 
-| Command                              | What runs                                                                                                                                                                                                                                                        |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `command=build`                      | `git pull` and `go build -tags sqlite_fts5` for the backend; `pnpm up astro-tractstack --latest`; `pnpm install`; a release build; then a restart of `tractstack-go@<site>` and `pm2 reload astro-<site>`.                                                       |
-| `command=rebuild-frontend,job=<job>` | Written by Extend's **Rebuild site** button. `pnpm install --frozen-lockfile` only when `package.json` or the lock file is newer than the last install, then a release build and `pm2 reload astro-<site>`. No `git pull`, no backend build, no backend restart. |
+| Command                              | What runs                                                                                                                                                                                                                                                                                                           |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `command=build`                      | Outside the site's box: `git pull` and `go build -tags sqlite_fts5` for the backend. Inside it (`tractstack-build@<site>`): `pnpm up astro-tractstack --latest`, `pnpm install`, a release build, the swap of `dist`. Then a restart of `tractstack-go@<site>` and `tractstack-astro@<site>`.                       |
+| `command=rebuild-frontend,job=<job>` | Written by Extend's **Rebuild site** button. Inside the site's box: `pnpm install --frozen-lockfile` only when `package.json` or the lock file is newer than the last install, then a release build and the swap. Then a restart of `tractstack-astro@<site>`. No `git pull`, no backend build, no backend restart. |
 
 A failed build leaves the live site in place. A `command=build` writes no job record; its result is in the journal of `t8k-build-watcher.service`. See [The build system](/how-it-works/build-system/).
 
@@ -190,24 +201,23 @@ Run these in the `astro-tractstack` repository.
 
 ## Required versions
 
-| Tool               | Version                                                             | Where it is set                                                                                               |
-| ------------------ | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| Go                 | 1.26.10                                                             | `tractstack-go/go.mod`. The installer checks only for 1.25 or later.                                          |
-| C compiler (cgo)   | any                                                                 | Needed by the SQLite driver and the WebP encoder. Without cgo the SQLite driver builds but fails at run time. |
-| Node               | 22.23.4 or later                                                    | `astro-tractstack/package.json`, `engines`                                                                    |
-| pnpm               | 9.15.4                                                              | `packageManager` in the `astro-tractstack` repository                                                         |
-| `astro-tractstack` | 2.13.0 (Tract Stack 4)                                              | `package.json`                                                                                                |
-| Peer packages      | `astro` ^7, `react` ^19, `react-dom` ^19, `@astrojs/react` ^6 or ^7 | `peerDependencies`                                                                                            |
+| Tool               | Version                                                             | Where it is set                                                                                        |
+| ------------------ | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Go                 | 1.26.10                                                             | `tractstack-go/go.mod`. The installer checks for it.                                                   |
+| C compiler (cgo)   | any                                                                 | Needed by the SQLite driver and the WebP encoder. A production install checks for one.                 |
+| Node               | 22.23.4 or later                                                    | `astro-tractstack/package.json`, `engines`. A production install checks for it.                        |
+| systemd            | 257 or later (production)                                           | Each site's box needs `PrivatePIDs=`. A production install checks for it.                              |
+| pnpm               | 12.30.1                                                             | `packageManager` in the `astro-tractstack` repository. A site is installed with the server's own pnpm. |
+| acme.sh            | 3.1.8                                                               | Named in the installer, which installs exactly that release for root.                                  |
+| `astro-tractstack` | 2.13.0 (Tract Stack 4)                                              | `package.json`                                                                                         |
+| Peer packages      | `astro` ^7, `react` ^19, `react-dom` ^19, `@astrojs/react` ^6 or ^7 | `peerDependencies`                                                                                     |
 
 ## Known faults
 
-| Fault                       | What happens                                                                                                                                                                                                                                                                                                       | Ledger   |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------- |
-| Undefined `log` command     | Fixed in Tract Stack 4. A first production install stopped when it added `www-data` to the `t8k` group, at a `log` command the installer did not define (exit code 127). A first install on a clean host is still unverified: the next line runs `usermod` without `sudo` and may stop there when not run as root. | C-OPS-01 |
-| Lock file left behind       | After any early exit, `/tmp/t8k-install.lock` stays. The next run refuses with "Another TractStack installation is already running".                                                                                                                                                                               | C-OPS-01 |
-| `--domain=<domain>` refused | The usage text shows `--domain=tractstack.com`, but the parser accepts only `--domain <domain>` as two words.                                                                                                                                                                                                      | C-OPS-01 |
-| No Cloudflare secrets file  | Without `/root/.secrets/acme/cloudflare.ini` holding a `dns_cloudflare_api_token=` line, the installer exited right after it printed "SSL issuance will use manual challenge". Fixed in Tract Stack 4: an interactive run goes on to the manual DNS TXT challenge; `--non-interactive` still exits there.          | C-OPS-03 |
-| Docker image                | The image definition in `pkg/docker` pins Go 1.22.5 and Node 20, below what the code needs. It cannot build.                                                                                                                                                                                                       | C-OPS-17 |
+| Fault                        | What happens                                                                                                                                             |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| No complete install verified | The installer's steps are tested one by one with the system's commands replaced. A whole production install on a clean server has not been verified yet. |
+| Docker image                 | The image definition in `pkg/docker` (Debian 13, Go 1.26.10, Node 26) has not been built since it was brought up to date.                                |
 
 ## Related
 

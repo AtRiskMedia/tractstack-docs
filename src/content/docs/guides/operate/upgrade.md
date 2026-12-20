@@ -5,7 +5,7 @@ type: how-to
 reader: operator
 sources: [C-OPS-18, C-OPS-06, C-OPS-07, C-OPS-10, C-OPS-13, OPS FTD]
 needs: [shell with sudo, production install]
-checked: 2026-12-13, branch four
+checked: 2026-12-20, branch installer
 sidebar:
   badge: Production only
 ---
@@ -20,31 +20,37 @@ An upgrade has two parts. The upgrade script updates the site's packages and que
 1. **Run the upgrade script as `t8k`:**
 
    ```bash
-   sudo -i -u t8k /home/t8k/scripts/t8k-upgrade.sh
+   sudo -i -u t8k /usr/local/lib/t8k/t8k-upgrade.sh
    ```
 
-2. **Read the list.** For each site in `/home/t8k/etc/t8k-ports.conf` the script shows:
+2. **Read the list.** First the script says whether the scripts in `/usr/local/lib/t8k/` are the same as those of the newest site checkout. If they differ, it names the files and prints the one command that refreshes them (see "Keep the scripts current" below).
+
+   Then, for each site in `/home/t8k/etc/t8k-ports.conf`, it shows:
    - the installed `astro-tractstack` version and the newest one,
-   - how many packages `pnpm outdated` reports,
    - how many commits `tractstack-go` is behind.
 
    Sites with nothing to do are listed apart.
 
 3. **At "Upgrade which site?", enter a site's number, or `*` for every site.**
 
-4. **Wait.** If a build is running, the script waits for it to finish. Then, for each chosen site, it:
-   - saves `package.json`, `pnpm-lock.yaml` and `pnpm-workspace.yaml` to `/home/t8k/backups/upgrade-<time>/<site>/`,
-   - runs `pnpm update --latest` and `pnpm install`. If this fails, it puts the saved files back and installs again.
-   - queues a build: a trigger file in `/home/t8k/state/` with the line `site=<site>,command=build`.
+4. **The script queues a build** for each chosen site: a trigger file in `/home/t8k/state/` with the line `site=<site>,command=build`. It runs no `pnpm` itself and changes nothing in a site's folder.
 
-5. **The build runs by itself.** For each site it:
-   - pulls `tractstack-go` (on the branch the checkout is on) and builds the Go server,
-   - pulls the site's own Git checkout, if it has one and it has no local changes,
-   - runs `pnpm up astro-tractstack --latest` and `pnpm install`,
-   - builds the site into a new release folder and swaps it in,
-   - restarts `tractstack-go@<site>` and reloads `astro-<site>`.
+5. **The build runs by itself.** For each site:
+   - the build watcher pulls `tractstack-go` (on the branch the checkout is on) and builds the Go server,
+   - the site's build step, `tractstack-build@<site>`, runs in the site's own box. It runs `pnpm up astro-tractstack --latest` and `pnpm install` into the site's own package store, builds the site into a new release folder, and swaps it in,
+   - `tractstack-go@<site>` and `tractstack-astro@<site>` are restarted.
 
-   Builds for all sites run one at a time.
+   Builds for all sites run one at a time. A build may use up to 4 GB of memory and two cores, and is stopped after an hour.
+
+## Keep the scripts current
+
+The scripts in `/usr/local/lib/t8k/` (the build watcher's script, the site build script, the installer, the uninstaller and this upgrade script) belong to root, and no build changes them. A build pulls new Go code and still runs the scripts that are installed. When the upgrade script says they differ, run the command it prints, as a user with sudo:
+
+```bash
+sudo cp /home/t8k/sites/<site>/src/tractstack-go/pkg/scripts/* /usr/local/lib/t8k/
+```
+
+Running the installer for a new site refreshes them too.
 
 ## What the database does at the next start
 
@@ -73,15 +79,14 @@ There is no rollback command. The three newest releases and the live one are kep
 
 ```bash
 ln -sfn releases/<name> dist.tmp && mv -Tf dist.tmp dist
-pm2 reload astro-<site>
+sudo systemctl restart tractstack-astro@<site>
 ```
 
 This switches only the Astro site. The Go server and the packages stay at the new version.
 
 :::note[Not yet]
 
-- `pnpm update --latest` moves every package to its newest release, past the version ranges `astro-tractstack` declares. Read the release notes before you upgrade.
-- The upgrade script and the build script in `/home/t8k/scripts/` are not updated by an upgrade. They are refreshed only when the installer runs again.
+- A build moves `astro-tractstack` to its newest release. The site's other packages stay at the versions its lockfile holds, within the ranges that release of `astro-tractstack` asked for.
 - The database is not backed up by an upgrade. Back it up first: see [Back up and restore](/guides/operate/back-up-and-restore/).
   :::
 

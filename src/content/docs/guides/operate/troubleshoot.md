@@ -21,7 +21,7 @@ sources:
     fix real-404 (as built),
   ]
 needs: [shell with sudo]
-checked: 2026-12-13, branch four
+checked: 2026-12-20, branch installer
 ---
 
 **For:** the person who runs the server.
@@ -36,9 +36,9 @@ This is the maintenance page (`/maint`). The site could not reach the Go server.
 1. Check the service: `systemctl status tractstack-go@<site>`.
 2. Read why it stopped: `journalctl -u tractstack-go@<site>`.
    - A bad value in the Go `.env` stops start-up. The journal lists every bad key. Secret values are hidden.
-   - The service restarts by itself (`Restart=always`). The unit sets no `RestartSec`, so systemd retries at its default pace. A failure that repeats ends in systemd's start limit, and the service stays down.
-3. Fix the cause, then run `sudo systemctl restart tractstack-go@<site>`.
-4. If the service is running, check the certificate. The Go server keeps its old certificate until it restarts. If that certificate has expired, browsers refuse every request to the Go server. Restart the service. See [Set up DNS and certificates](/guides/operate/certificates-and-dns/).
+   - The service restarts by itself, 5 seconds after it stops. After 10 starts in 5 minutes systemd gives up and the service stays down; `systemctl status` then shows it as failed.
+3. Fix the cause, then run `sudo systemctl restart tractstack-go@<site>`. After systemd has given up, use `sudo systemctl reset-failed tractstack-go@<site>` first.
+4. If the service is running, check the certificate: `openssl s_client -connect <domain>:<goPort> </dev/null 2>/dev/null | openssl x509 -noout -dates`. The Go server loads a renewed certificate by itself, so an expired one means the renewal did not happen. See [Set up DNS and certificates](/guides/operate/certificates-and-dns/).
 
 Visitors return by themselves: the maintenance page checks every 30 seconds.
 
@@ -59,26 +59,34 @@ A failed build leaves the old site live. Find out why it failed:
 
 Common causes:
 
-- **`node`, `pnpm` or `pm2` not found.** The build runs with the path `/usr/local/go/bin:/usr/bin:/usr/local/bin:/bin`. Install them where that path finds them.
+- **`node` or `pnpm` not found.** Builds and the Astro servers take their path from `/home/t8k/etc/t8k-build.env`, which the installer writes on every install. They also see nothing under `/home`, `/root` or `/run/user`: a tool installed only for one user is invisible to them. Install it system-wide.
+- **The build ran out of memory or time.** A site's build may use 4 GB of memory, 256 processes and two cores, and is stopped after an hour. Read `journalctl -u tractstack-build@<site>`.
 - **A wrong trigger file.** Only files named `build-*.csv` in `/home/t8k/state/` are read. The line must be `site=<site>,command=build`. A line with no `site=` fails with "The trigger names no site".
 - **Another build is running.** Builds run one at a time. **Rebuild site** refuses a second job while one runs.
 - **A development copy.** **Rebuild site** works only on a production single-site or dedicated install.
 
 ## The installer stopped
 
-| Message                                                                                 | Cause                                                                                                                                                                                                                          | What to do                                                                                                                                                         |
-| --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `log: command not found`                                                                | A fault in the installer's user step, fixed in Tract Stack 4.                                                                                                                                                                  | Use the Tract Stack 4 installer. A first production install on a clean server is still unverified: the next step runs `usermod` without `sudo` and may stop there. |
-| "SSL issuance will use manual challenge", then the script ends                          | `/root/.secrets/acme/cloudflare.ini` is missing or has no `dns_cloudflare_api_token` line. Fixed in Tract Stack 4 for interactive runs, which go on to the manual DNS TXT challenge; a `--non-interactive` run still ends here | Create the file with both lines. See [Set up DNS and certificates](/guides/operate/certificates-and-dns/).                                                         |
-| "Unknown option"                                                                        | `--domain=example.com` was used                                                                                                                                                                                                | Write `--domain example.com`.                                                                                                                                      |
-| A Go version message                                                                    | Go older than 1.25                                                                                                                                                                                                             | Install Go 1.26.10 or newer.                                                                                                                                       |
-| "Site '<site>' already exists", or "An older prod or multi install exists in /home/t8k" | The folder `/home/t8k/sites/<site>/` exists, or (for site `default`) the older `/home/t8k/t8k-go-server` layout exists                                                                                                         | Remove the site first ([Remove a site](/guides/operate/uninstall/)), or choose another site id.                                                                    |
+The installer checks the server before it changes anything, and lists everything it finds missing at once. Then nothing was created, and you can fix the list and run it again. The list names each thing; these need a word more:
 
-The first two stops leave the installer's lock file behind. See the next section.
+| Message                                                                                 | Cause                                                                                        | What to do                                                                                                         |
+| --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| "This system is not Debian"                                                             | Production installs run on Debian, Ubuntu and systems that declare themselves Debian-like    | Use a Debian server, or a quick install (`--quick`) for a development copy.                                        |
+| "systemd … found, but 257 or newer is needed"                                           | Each site runs in a box that needs systemd 257                                               | Use Debian 13 or newer.                                                                                            |
+| "… is at …, inside a home folder"                                                       | `node`, `pnpm` or `python3` is installed for one user only                                   | Install it system-wide, under `/usr` or `/usr/local`.                                                              |
+| "No certificate is held for … and … holds no Cloudflare API token"                      | `/root/.secrets/acme/cloudflare.ini` is missing or has no token                              | Create the file with the token line. See [Set up DNS and certificates](/guides/operate/certificates-and-dns/).     |
+| "… does not reach this host on port …"                                                  | The domain does not point at this server, or the Go port is closed                           | Point the domain (and, for `--multi`, its subdomains) at the server, and open the Go port.                         |
+| "… resolves to the loopback address"                                                    | An `/etc/hosts` entry for the domain                                                         | Remove it; the check must leave the server.                                                                        |
+| "Port …, the Go port for site …, is in use"                                             | Something else listens on the port the site would get                                        | Stop it, or free the port.                                                                                         |
+| "Site '<site>' already exists", or "An older prod or multi install exists in /home/t8k" | The folder `/home/t8k/sites/<site>/` exists, or (for site `default`) the older layout exists | Run the uninstall command the message prints, then install again. See [Remove a site](/guides/operate/uninstall/). |
+| "The t8k user builds and runs every site and cannot use these"                          | A tool is where only the installing user can reach it                                        | Install it system-wide. Only the `t8k` user exists so far; run the installer again.                                |
+| "acme.sh could not issue the certificate", with acme.sh's own last lines                | Let's Encrypt or Cloudflare refused: read the lines                                          | Fix the cause. Take the half-made site away with the uninstall command, then install again.                        |
+| "The install finished its steps, but the site does not answer"                          | The Go server or the Astro server is not answering through the domain                        | Read the two journals the message names. The site is installed: fix the cause and restart the service.             |
+| "This is a testing build of the installer"                                              | A testing copy of the installer, which installs the frontend from a file it does not find    | Use the released installer.                                                                                        |
 
 ## A lock file blocks a re-run
 
-The installer says "Another TractStack installation is already running". A stopped run left `/tmp/t8k-install.lock`. Check that no installer is running, then:
+The installer says "Another TractStack installation is already running". The installer removes its lock file, `/tmp/t8k-install.lock`, however it ends. The file is left only when a run was killed outright (`kill -9`, a power cut). Check that no installer is running, then:
 
 ```bash
 sudo rm /tmp/t8k-install.lock

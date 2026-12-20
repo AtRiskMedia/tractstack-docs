@@ -20,7 +20,7 @@ sources:
     TENANCY FTD,
   ]
 needs: [shell with sudo, multi-site or dedicated install, provisioning secret]
-checked: 2026-12-13, branch four
+checked: 2026-12-20, branch installer
 sidebar:
   badge: Multi-site only
 ---
@@ -53,6 +53,18 @@ The Go server accepts a site id only if it is in the site registry, `config/t8k/
 
 nginx serves `/media/` and `/custom/` files from the folder named by the first part of the hostname (`shop` for `shop.example.com`), else from `default`. So name each site's subdomain the same as its site id.
 
+## Set up the first site, `default`
+
+A `--multi` install has no install form in the browser: `/storykeep/init` shows only a logo. The site `default` is set up with one call to the Go server's port. The installer ends by printing a one-time setup code; send it as `setupCode`:
+
+```bash
+curl -X POST https://example.com:10000/api/v1/setup/initialize \
+  -H 'Content-Type: application/json' \
+  -d '{"adminEmail":"owner@example.com","adminPassword":"<at least 8 characters>","setupCode":"<the code the installer printed>"}'
+```
+
+Without the code the server answers 403. The code works once; it is also `SETUP_CODE` in the Go server's `.env`. Once a provisioning secret is set (next section), the secret is what every setup call needs, and the code is no longer asked for.
+
 ## Add a site with the provisioning call
 
 1. **Set the provisioning secret.** Put `PROVISIONING_SECRET=<a long random value>` in the Go server's `.env` at `/home/t8k/sites/default/src/tractstack-go/.env`. If `/home/t8k/src/tractstack-saas/.env` existed at install time, the installer already copied its secret. Then restart the Go server:
@@ -72,15 +84,15 @@ nginx serves `/media/` and `/custom/` files from the folder named by the first p
      -d '{"tenantId":"shop","domain":"shop.example.com","adminEmail":"owner@example.com","adminPassword":"<at least 8 characters>"}'
    ```
 
-   | Field                                  | What it is                                                                             |
-   | -------------------------------------- | -------------------------------------------------------------------------------------- |
-   | `tenantId`                             | The site id: 3 to 12 lowercase letters, digits or `-`. `t8k` and `sysop` are reserved. |
-   | `domain`                               | The site's hostname. Needed for every site but `default`.                              |
-   | `adminEmail`                           | The main admin's email. Required.                                                      |
-   | `adminPassword` or `adminPasswordHash` | The main admin's password, or its bcrypt hash.                                         |
-   | `tursoDatabaseURL`, `tursoAuthToken`   | Optional. Put the site's database on Turso instead of a local SQLite file.             |
-   | `aaiApiKey`                            | Optional. The site's AssemblyAI key.                                                   |
-   | `hydrationToken`                       | Optional. A lowercase UUID that names a suitcase (below).                              |
+   | Field                                  | What it is                                                                                                                                   |
+   | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+   | `tenantId`                             | The site id: 3 to 12 characters, lowercase letters and digits, with `-` only between the first and the last. `t8k` and `sysop` are reserved. |
+   | `domain`                               | The site's hostname. Needed for every site but `default`.                                                                                    |
+   | `adminEmail`                           | The main admin's email. Required.                                                                                                            |
+   | `adminPassword` or `adminPasswordHash` | The main admin's password, or its bcrypt hash.                                                                                               |
+   | `tursoDatabaseURL`, `tursoAuthToken`   | Optional. Put the site's database on Turso instead of a local SQLite file.                                                                   |
+   | `aaiApiKey`                            | Optional. The site's AssemblyAI key.                                                                                                         |
+   | `hydrationToken`                       | Optional. A lowercase UUID that names a suitcase (below).                                                                                    |
 
 3. **Read the answer.** A refusal answers 400, 403 or 409 with a plain reason, and writes nothing. Reasons include a bad or reserved id, an existing site, a domain another site owns, and a full server.
 
