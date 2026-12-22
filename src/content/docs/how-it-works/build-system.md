@@ -132,7 +132,7 @@ Full list: [Limits](/reference/limits/).
 
 :::note[In the code]
 
-- Watcher: `t8k-build-watcher.path` watches `/home/t8k/state` and starts `t8k-build-watcher.service`, which runs `/usr/local/lib/t8k/t8k-concierge.sh` as `t8k`.
+- Watcher: `t8k-build-watcher.path` watches `/home/t8k/state` and starts `t8k-build-watcher.service`, which runs `/usr/local/lib/t8k/t8k-concierge.sh` as `t8k`. It starts the concierge when the folder changes, and again when the concierge ends while a `build-*.csv` file is still waiting.
 - Boxed build: the concierge writes `sites/<site>/build-request.env` and runs `sudo systemctl start tractstack-build@<site>`, which runs `/usr/local/lib/t8k/t8k-site-build.sh`.
 - The box: `ProtectHome=tmpfs` with `BindPaths=`/`BindReadOnlyPaths=`, `PrivateUsers=yes`, `PrivatePIDs=yes`, `NoNewPrivileges=yes`, `PrivateTmp=yes`, `PrivateIPC=yes`, `ProtectSystem=strict`; units `tractstack-go@`, `tractstack-astro@`, `tractstack-build@`.
 - Trigger lines: `site=<site>,command=build` or `site=<site>,command=rebuild-frontend,job=<ULID>`, in a file `build-<anything>.csv`.

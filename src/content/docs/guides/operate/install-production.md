@@ -124,7 +124,7 @@ After it has created the `t8k` user, the installer checks once more that `t8k` c
 
 5. **Answer the prompt.** On a new server an interactive install asks you to set a password for the `t8k` user ("Please set a password for the 't8k' user"). On a Debian 13 that lacks tools it first asks "Install these now? [y/N]". Nothing else is asked while it works.
 
-   The installer ends by asking the new site for an answer: the Go server's `/health` on its own port, and the site itself through nginx, each for up to a minute. If either does not answer, the install fails and says where to look.
+   The installer ends by asking the new site for an answer: the Go server's `/health` on its own port, and the site itself through nginx, each for up to a minute. If either does not answer, the install fails and says where to look. It also fails when the site answers only by sending the visitor to `/maint`: that is the frontend unable to reach the Go server (`PUBLIC_GO_BACKEND` in the site's frontend `.env`). A `--standby` install does not judge that redirect, because its frontend asks the live server.
 
 6. **Claim the site with the setup code.** The last thing the installer prints is a setup code, four groups of six characters. Open `https://<your domain>/`. A new site sends you to `/storykeep/init`, the **Install Tract Stack** form. Fill in:
    - **Setup Code**: the code the installer printed. It is also `SETUP_CODE` in the Go server's `.env`.
