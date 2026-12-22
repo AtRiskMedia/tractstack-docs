@@ -33,7 +33,7 @@ sidebar:
 ---
 
 **For:** the person with a server and sudo.
-**Needs:** a Debian server (Debian 13 has what is needed), a domain whose DNS is at Cloudflare, and a Cloudflare API token file. Production install modes only.
+**Needs:** a Debian 13 server (a clean one will do: the installer installs the tools it needs), a user with sudo, a domain whose DNS is at Cloudflare, and a Cloudflare API token file. Production install modes only.
 
 :::caution[Known problems in this release]
 Read these before you start.
@@ -44,7 +44,28 @@ Read these before you start.
 
 ## Before you start
 
-The installer checks the server before it changes anything. It reports everything it finds missing in one list, and stops with nothing created. It checks:
+### On a clean Debian 13
+
+A clean Debian 13 has none of the tools a site needs, and its own Go (1.24) and Node.js (20) packages are too old. On Debian 13 the installer therefore starts by listing what is missing and asking "Install these now? [y/N]". With `--non-interactive` it does not ask. It installs only what is missing or too old, and leaves alone every tool the server already has in a new enough version:
+
+- **Debian packages**, with `apt-get`: `git`, `curl`, `ca-certificates`, `tar`, `openssl`, `cron`, `build-essential`, `python3`, `python3-bs4`, `nginx`.
+- **Go**, the version the installer requires, from `https://go.dev/dl/`, unpacked into `/usr/local/go`. A Go already in that folder is replaced. `go` and `gofmt` are linked in `/usr/local/bin`. Only on amd64 and arm64.
+- **Node.js 26**, from NodeSource's packages. Their set-up script adds `deb.nodesource.com` to the server's package sources.
+- **pnpm**, the latest release, with `npm install -g`.
+
+If you answer no, nothing is installed, and the check below reports what is missing. If a step fails, the installer stops and names it; what it had installed stays, and you can run it again. On any other system, Ubuntu included, the installer installs no tools: install them yourself.
+
+The installer needs `sudo` itself, and a user who may use it. As root on a server that has neither:
+
+```bash
+apt-get update && apt-get install -y sudo
+adduser <name>
+usermod -aG sudo <name>
+```
+
+### What the installer checks
+
+Then the installer checks the server before it creates anything for a site. It reports everything it finds wrong in one list, and stops with no site created. It checks:
 
 - **The system is Debian.** Ubuntu, and any system that declares itself Debian-like, goes on with the line "Note: This installer has been tested and designed for Debian." Any other system is refused for a production install; a quick install works anywhere.
 - **systemd 257 or newer.** Each site runs in a box that needs it. Debian 13 has it.
@@ -101,7 +122,7 @@ After it has created the `t8k` user, the installer checks once more that `t8k` c
 
    Other flags: `--examples` includes the example components (CodeHooks); without it they are left out. `--challenge <domain>` passes a DNS challenge alias to acme.sh. `--non-interactive` asks no questions. `--standby` is for a copy of a live site on another server: it skips the check that the domain reaches this server.
 
-5. **Answer the prompt.** On a new server an interactive install asks you to set a password for the `t8k` user ("Please set a password for the 't8k' user"). Nothing else is asked while it works.
+5. **Answer the prompt.** On a new server an interactive install asks you to set a password for the `t8k` user ("Please set a password for the 't8k' user"). On a Debian 13 that lacks tools it first asks "Install these now? [y/N]". Nothing else is asked while it works.
 
    The installer ends by asking the new site for an answer: the Go server's `/health` on its own port, and the site itself through nginx, each for up to a minute. If either does not answer, the install fails and says where to look.
 

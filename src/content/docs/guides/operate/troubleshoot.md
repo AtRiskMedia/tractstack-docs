@@ -69,7 +69,7 @@ Common causes:
 
 ## The installer stopped
 
-The installer checks the server before it changes anything, and lists everything it finds missing at once. Then nothing was created, and you can fix the list and run it again. The list names each thing; these need a word more:
+The installer checks the server before it creates anything for a site, and lists everything it finds wrong at once. Then no site was created, and you can fix the list and run it again. (On Debian 13 it first offers to install missing tools; what it installed stays.) The list names each thing; these need a word more:
 
 | Message                                                                                 | Cause                                                                                        | What to do                                                                                                                                                                                      |
 | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
