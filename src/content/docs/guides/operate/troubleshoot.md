@@ -57,6 +57,8 @@ A failed build leaves the old site live. Find out why it failed:
 - **After Rebuild site (Extend):** the **Site Build** card shows "Last rebuild:" and the result. The job record and log are in `/home/t8k/sites/<site>/jobs/`: `<jobId>.json`, `<jobId>.log` and `latest.json`.
 - **After an upgrade, or a trigger you wrote:** such a build writes no job record. Read `journalctl -u t8k-build-watcher.service`.
 
+A trigger that fails is deleted, so a failed build is not tried again by itself. After the fix, queue the build again: press **Rebuild site**, run the upgrade script, or write the trigger again.
+
 Common causes:
 
 - **`node` or `pnpm` not found.** Builds and the Astro servers take their path from `/home/t8k/etc/t8k-build.env`, which the installer writes on every install. They also see nothing under `/home`, `/root` or `/run/user`: a tool installed only for one user is invisible to them. Install it system-wide.

@@ -97,7 +97,7 @@ What a box does not limit: disk space; and inside one site, an editor's code can
 
 ## Upgrades use the same path
 
-An upgrade writes a trigger with the command `build`. The concierge then updates and compiles the Go backend; the site's boxed build step moves the package to its newest release and builds the site the same way; then the backend and the Astro server are restarted. A `build` job writes no job record; its outcome is in the system journal of the build watcher.
+An upgrade writes a trigger with the command `build`. The concierge then updates and compiles the Go backend; the site's boxed build step moves the package to its newest release and builds the site the same way; then the backend and the Astro server are restarted. A `build` job writes no job record; its outcome is in the system journal of the build watcher. A trigger that fails is deleted, whichever command it holds; to try again, queue the build again.
 
 ## What the editor sees
 
