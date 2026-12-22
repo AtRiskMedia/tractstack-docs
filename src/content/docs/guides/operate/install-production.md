@@ -46,7 +46,7 @@ Read these before you start.
 
 ### On a clean Debian 13
 
-A clean Debian 13 has none of the tools a site needs, and its own Go (1.24) and Node.js (20) packages are too old. On Debian 13 the installer therefore starts by listing what is missing and asking "Install these now? [y/N]". With `--non-interactive` it does not ask. It installs only what is missing or too old, and leaves alone every tool the server already has in a new enough version:
+A clean Debian 13 has none of the tools a site needs, and its own Go (1.24) and Node.js (20) packages are too old. On Debian 13 the installer therefore starts by listing what is missing and asking "Install these now? [y/N]". It installs nothing without a yes typed at the terminal: with `--non-interactive` it lists what is missing, installs none of it, and the check below stops the run. It installs only what is missing or too old, and leaves alone every tool the server already has in a new enough version:
 
 - **Debian packages**, with `apt-get`: `git`, `curl`, `ca-certificates`, `tar`, `openssl`, `cron`, `build-essential`, `python3`, `python3-bs4`, `nginx`.
 - **Go**, the version the installer requires, from `https://go.dev/dl/`, unpacked into `/usr/local/go`. A Go already in that folder is replaced. `go` and `gofmt` are linked in `/usr/local/bin`. Only on amd64 and arm64.
