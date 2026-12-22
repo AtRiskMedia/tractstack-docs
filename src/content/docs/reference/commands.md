@@ -37,23 +37,23 @@ When piped like this, the script downloads itself again and runs; the downloaded
 
 ```sh
 ./t8k-install.sh --quick [--examples] [--non-interactive]
-./t8k-install.sh --prod --domain <domain> [--challenge <domain>] [--examples] [--non-interactive]
-./t8k-install.sh --multi --domain <domain> [--challenge <domain>] [--examples] [--non-interactive]
+./t8k-install.sh --prod --domain <domain> [--challenge <domain>] [--examples] [--standby] [--non-interactive]
+./t8k-install.sh --multi --domain <domain> [--challenge <domain>] [--examples] [--standby] [--non-interactive]
 ./t8k-install.sh --dedicated <site-id> --domain <domain> [--challenge <domain>] [--examples] [--standby] [--non-interactive]
 ```
 
-| Flag                    | Effect                                                                                                                                                    |
-| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--quick`               | Developer copy in `~/t8k/`. No sudo. Refuses to run if `~/t8k` exists. Works on any system, and needs no terminal.                                        |
-| `--prod`                | Production single site, site id `default`. Debian only.                                                                                                   |
-| `--multi`               | Multi-site server, site id `default`. Debian only.                                                                                                        |
-| `--dedicated <site-id>` | Dedicated site. Debian only. The id is 3 to 12 characters: lowercase letters and digits, with `-` only between the first and the last, and not `default`. |
-| `--domain <domain>`     | The site's domain: lowercase letters, digits, `-` and `.`.                                                                                                |
-| `--challenge <domain>`  | Domain used as the DNS challenge alias when the certificate is issued.                                                                                    |
-| `--examples`            | Includes the example components (CodeHooks). Without it they are left out.                                                                                |
-| `--standby`             | For a copy of a live site on another server. Skips the check that the domain reaches this server; the end-of-install check asks this server itself.       |
-| `--non-interactive`     | Skips the password prompt for the `t8k` user. Also lets a production install run as root.                                                                 |
-| `--help`, `-h`          | Prints the usage text.                                                                                                                                    |
+| Flag                    | Effect                                                                                                                                                                                       |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--quick`               | Developer copy in `~/t8k/`. No sudo. Refuses to run if `~/t8k` exists. Works on any system, and needs no terminal.                                                                           |
+| `--prod`                | Production single site, site id `default`. Debian only.                                                                                                                                      |
+| `--multi`               | Multi-site server, site id `default`. Debian only.                                                                                                                                           |
+| `--dedicated <site-id>` | Dedicated site. Debian only. The id is 3 to 12 characters: lowercase letters and digits, with `-` only between the first and the last, and not `default`.                                    |
+| `--domain <domain>`     | The site's domain: lowercase letters, digits, `-` and `.`.                                                                                                                                   |
+| `--challenge <domain>`  | Domain used as the DNS challenge alias when the certificate is issued.                                                                                                                       |
+| `--examples`            | Includes the example components (CodeHooks). Without it they are left out.                                                                                                                   |
+| `--standby`             | For a copy of a live site on another server. Skips the check that the domain reaches this server; the end-of-install check asks this server itself.                                          |
+| `--non-interactive`     | Skips the password prompt for the `t8k` user. Also lets a production install run as root. With `--quick` (the Docker image uses it) the Go server listens on `0.0.0.0:8080` in release mode. |
+| `--help`, `-h`          | Prints the usage text.                                                                                                                                                                       |
 
 `--dedicated`, `--domain` and `--challenge` take their value as the next word or as `--flag=value`.
 
@@ -61,7 +61,7 @@ With no flags, the installer asks. The first menu offers "1) Quick Install (for 
 
 Production modes need sudo. The installer refuses to run as the `t8k` user. With no flags it refuses to run as root. With flags, a production install refuses root unless `--non-interactive` is given.
 
-A production install checks the server before it changes anything, and reports everything it finds at once: Debian (Ubuntu and Debian-like systems go on with a note), systemd 257 or later, Go 1.26.10 or later, a C compiler, Node 22.23.4 or later, `git`, `npm`, `pnpm`, `curl`, `tar`, `openssl`, `crontab`, `python3` with the Python package `bs4`, `nginx` at `/usr/sbin/nginx`, `systemctl`; that `node`, `pnpm` and `python3` are not inside a home folder; that the Cloudflare secrets file holds a token; that the domain is a hostname; that the site does not exist; and that the domain reaches the server on the Go port. See [Install a production site](/guides/operate/install-production/).
+A production install checks the server before it changes anything, and reports everything it finds at once: Debian (Ubuntu and Debian-like systems go on with a note), systemd 257 or later, Go 1.26.10 or later, a C compiler, Node 22.23.4 or later, `git`, `npm`, `pnpm`, `curl`, `tar`, `openssl`, `crontab`, `python3` with the Python package `bs4`, `nginx` at `/usr/sbin/nginx`, `systemctl`; that `node`, `pnpm` and `python3` are not inside a home folder; that the Cloudflare secrets file holds a token, or root's store already holds the domain's certificate; that the domain is a hostname; that the site does not exist; and that the domain reaches the server on the Go port. See [Install a production site](/guides/operate/install-production/).
 
 A quick install checks for: Go 1.26.10 or later, `node`, `git`, `npm`, `pnpm`, `python3` and the Python package `bs4`. It does not check the Node version or for a C compiler. See [Required versions](#required-versions).
 
@@ -95,7 +95,7 @@ Then, for each site in the ports file, it shows:
 
 Only sites with something behind are offered; the others are listed as "Up to date". You choose a site by number, or `*` for all offered sites. For each chosen site the script queues a build with the line `site=<site>,command=build`.
 
-The script runs no `pnpm` and changes nothing in a site's folder. The build that follows moves the site to the newest `astro-tractstack`.
+The script runs no `pnpm` and changes nothing in a site's frontend folder. The build that follows moves the site to the newest `astro-tractstack`.
 
 ## Remove a site
 
@@ -138,14 +138,14 @@ It writes `.env` with `PUBLIC_GO_BACKEND`, `PUBLIC_TENANTID`, `PRIVATE_GO_BACKEN
 
 It replaces `astro.config.mjs` (or `.ts`) whole. Earlier edits to that file are lost.
 
-| Flag               | Effect                                                                                                                                                                                          |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--examples`       | Adds the example code hook `custom-hero` and `src/custom/CustomHero.astro`.                                                                                                                     |
-| `--multi-tenant`   | Sets the site up for a multi-site server.                                                                                                                                                       |
-| `--yes`, `-y`      | Asks nothing. Every value comes from `.env` and the flags. Exits with code 1, naming the key, when `.env` lacks `PUBLIC_GO_BACKEND`, `PRIVATE_GO_BACKEND_PATH` or `PUBLIC_ENABLE_MULTI_TENANT`. |
-| `--no-build`       | Leaves the first build to the caller.                                                                                                                                                           |
-| `--package <spec>` | In a new project, installs `astro-tractstack` from this place and not from the command's own release.                                                                                           |
-| `--help`           | Prints the usage text.                                                                                                                                                                          |
+| Flag               | Effect                                                                                                                                                                                                                                                                            |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--examples`       | Adds the example code hook `custom-hero` and `src/custom/CustomHero.astro`.                                                                                                                                                                                                       |
+| `--multi-tenant`   | Sets the site up for a multi-site server.                                                                                                                                                                                                                                         |
+| `--yes`, `-y`      | Asks nothing. Every value comes from `.env` and the flags. Exits with code 1, naming the key, when `.env` lacks `PUBLIC_GO_BACKEND` or `PRIVATE_GO_BACKEND_PATH`, lacks `PUBLIC_ENABLE_MULTI_TENANT` without `--multi-tenant`, or lacks `PUBLIC_TENANTID` on a multi-tenant site. |
+| `--no-build`       | Leaves the first build to the caller.                                                                                                                                                                                                                                             |
+| `--package <spec>` | In a new project, installs `astro-tractstack` from this place and not from the command's own release.                                                                                                                                                                             |
+| `--help`           | Prints the usage text.                                                                                                                                                                                                                                                            |
 
 The installer runs this command in every mode, as `pnpm dlx astro-tractstack@latest --yes --no-build` in the site's empty frontend folder, after it has written the `.env`. It then runs the one build itself.
 

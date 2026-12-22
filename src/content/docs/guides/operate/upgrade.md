@@ -13,7 +13,7 @@ sidebar:
 **For:** the person with a server and sudo.
 **Needs:** a production install. On a development copy, update the packages yourself.
 
-An upgrade has two parts. The upgrade script updates the site's packages and queues a build. The build then updates the Go server and the Astro site, and swaps the new site in.
+An upgrade has two parts. The upgrade script queues a build. The build then updates the Go server and the Astro site, and swaps the new site in.
 
 ## Steps
 
@@ -33,7 +33,7 @@ An upgrade has two parts. The upgrade script updates the site's packages and que
 
 3. **At "Upgrade which site?", enter a site's number, or `*` for every site.**
 
-4. **The script queues a build** for each chosen site: a trigger file in `/home/t8k/state/` with the line `site=<site>,command=build`. It runs no `pnpm` itself and changes nothing in a site's folder.
+4. **The script queues a build** for each chosen site: a trigger file in `/home/t8k/state/` with the line `site=<site>,command=build`. It runs no `pnpm` itself and changes nothing in a site's frontend folder.
 
 5. **The build runs by itself.** For each site:
    - the build watcher pulls `tractstack-go` (on the branch the checkout is on) and builds the Go server,

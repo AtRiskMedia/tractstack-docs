@@ -89,7 +89,7 @@ Open `http://localhost:4321` in your browser.
 
 You should see the **Install Tract Stack** form at `/storykeep/init`.
 
-Type your email in **Email Address**. Type a password of at least 8 characters in **Admin Password** and again in **Confirm Password**. Leave **Enable Turso Database** off. Click **Install**.
+Leave **Setup Code** empty: a development copy has none. Type your email in **Email Address**. Type a password of at least 8 characters in **Admin Password** and again in **Confirm Password**. Leave **Enable Turso Database** off. Click **Install**.
 
 You should see the browser move to **Sign in to your Storykeep** after a second. The form does not sign you in.
 

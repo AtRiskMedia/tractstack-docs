@@ -53,12 +53,12 @@ The installer checks the server before it changes anything. It reports everythin
 - **`node`, `pnpm` and `python3` outside any home folder.** A site's servers and builds see nothing under `/home`, `/root` or `/run/user`. A Node installed only for one user (for example with nvm) is refused; install it system-wide.
 - **`python3` with the `bs4` (Beautiful Soup) module**, `curl`, `tar`, `openssl` and `crontab` (the `cron` package).
 - **`nginx` at `/usr/sbin/nginx`**, and `systemctl`.
-- **A certificate can be had:** the Cloudflare secrets file holds an API token (step 2).
+- **A certificate can be had:** the Cloudflare secrets file holds an API token (step 2), or root's store already holds a certificate for the domain.
 - **The domain is a hostname:** lowercase letters, digits, `-` and `.`.
 - **The site does not exist yet.** The installer never installs over an existing site.
 - **The domain reaches this server on the Go port** (step 3).
 
-After it has created the `t8k` user, the installer checks once more that `t8k` can run `go`, `node`, `pnpm`, `npm`, `git` and `python3`, and import `bs4`. If not, it stops there; only the user, its `.profile` and its sudo rights exist then, and none of them blocks the next run.
+After it has created the `t8k` user, the installer checks once more that `t8k` can run `go`, `node`, `pnpm`, `npm`, `git` and `python3`, and import `bs4`. If not, it stops there; only the user, its `.profile`, its build environment file (`/home/t8k/etc/t8k-build.env`) and its sudo rights exist then, and none of them blocks the next run.
 
 ## Steps
 
@@ -73,7 +73,7 @@ After it has created the `t8k` user, the installer checks once more that `t8k` c
    dns_cloudflare_api_token = <your token>
    ```
 
-   A `dns_cloudflare_account_id = <your account id>` line is used when it is there. Without a token in this file the installer stops before it changes anything: there is no manual way round it. See [Set up DNS and certificates](/guides/operate/certificates-and-dns/).
+   A `dns_cloudflare_account_id = <your account id>` line is used when it is there. Without a token in this file the installer stops before it changes anything, unless root's store already holds a certificate for the domain: there is no manual way round it. See [Set up DNS and certificates](/guides/operate/certificates-and-dns/).
 
 3. **Point the domain at the server, and open its ports.** Visitors' browsers talk to the Go server directly, over HTTPS, on its own port (10000 for the first site). Open that port and ports 80 and 443; the installer opens no firewall ports. On a multi-site server, the subdomains must point at the server too.
 
@@ -180,7 +180,7 @@ The installer has already asked the site for an answer (step 5). To ask again yo
 
 Ports: the first site's Go server takes port 10000 and its Astro server port 20000. Dedicated sites start at 10001 and 20001. A port that something on the server already listens on is passed over. The Astro server listens only on 127.0.0.1, behind nginx. The Go server listens on all addresses.
 
-Each site's Go server, Astro server and build run in a box of their own: of everything under `/home` they see only their own site's folders, they cannot see another site's processes, and they cannot use `sudo`. The Astro server sees only the site's frontend folder, read-only. See [The build system](/how-it-works/build-system/).
+Each site's Go server, Astro server and build run in a box of their own: of everything under `/home` they see only their own site's folders (the Go server also the shared `/home/t8k/state` and, read-only, `/home/t8k/log`), they cannot see another site's processes, and they cannot use `sudo`. The Astro server sees only the site's frontend folder, read-only. See [The build system](/how-it-works/build-system/).
 
 The nginx site redirects HTTP to HTTPS, and `www.<domain>` to `<domain>`. It serves `/media/` with a 30-day cache. Uploaded SVG files, and HTML or SVG under `/custom/`, are sent with `Content-Security-Policy: sandbox`.
 

@@ -173,14 +173,14 @@ A production install sets `SSL_ENABLED=true`, the two paths in the site's own fo
 
 ## What each install writes to the Go `.env`
 
-| Install                                                | Keys written                                                                                                                                                                          |
-| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Developer copy (`--quick`)                             | `GO_BACKEND_PATH` only. The server listens on `127.0.0.1:8080`.                                                                                                                       |
-| Production (`--prod`, `--multi`, `--dedicated`)        | `GO_BACKEND_PATH` (the site's `t8k-go-server/` folder), `PORT` (the site's Go port), `GIN_MODE=release`, `SSL_ENABLED=true`, `SSL_CERT_PATH`, `SSL_KEY_PATH`, `BIND_ADDRESS=0.0.0.0`. |
-| Production single site and dedicated                   | Also `ENABLE_MULTI_TENANT=false`.                                                                                                                                                     |
-| Multi-site (`--multi`)                                 | Also `ENABLE_MULTI_TENANT=true`, `MAX_TENANTS=100`, `MAX_SESSIONS_PER_TENANT=1000`, `SSE_HEARTBEAT_INTERVAL_SECONDS=60`.                                                              |
-| Multi-site and dedicated                               | Also `PROVISIONING_SECRET`, copied from `/home/t8k/src/tractstack-saas/.env` when that file exists.                                                                                   |
-| Any production install that got no provisioning secret | Also `SETUP_CODE`, a new one-time code, printed at the end of the install.                                                                                                            |
+| Install                                                | Keys written                                                                                                                                                                               |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Developer copy (`--quick`)                             | `GO_BACKEND_PATH` only. The server listens on `127.0.0.1:8080`. With `--non-interactive` (the Docker image) the file also sets `PORT=8080`, `BIND_ADDRESS=0.0.0.0` and `GIN_MODE=release`. |
+| Production (`--prod`, `--multi`, `--dedicated`)        | `GO_BACKEND_PATH` (the site's `t8k-go-server/` folder), `PORT` (the site's Go port), `GIN_MODE=release`, `SSL_ENABLED=true`, `SSL_CERT_PATH`, `SSL_KEY_PATH`, `BIND_ADDRESS=0.0.0.0`.      |
+| Production single site and dedicated                   | Also `ENABLE_MULTI_TENANT=false`.                                                                                                                                                          |
+| Multi-site (`--multi`)                                 | Also `ENABLE_MULTI_TENANT=true`, `MAX_TENANTS=100`, `MAX_SESSIONS_PER_TENANT=1000`, `SSE_HEARTBEAT_INTERVAL_SECONDS=60`.                                                                   |
+| Multi-site and dedicated                               | Also `PROVISIONING_SECRET`, copied from `/home/t8k/src/tractstack-saas/.env` when that file exists.                                                                                        |
+| Any production install that got no provisioning secret | Also `SETUP_CODE`, a new one-time code, printed at the end of the install.                                                                                                                 |
 
 ## Astro site `.env`
 

@@ -41,7 +41,7 @@ The uninstaller does not delete a site. It stops the site and moves its files in
 
 For each site it:
 
-- takes the site's domain off acme.sh's renewal list (`acme.sh --remove`), so its certificate is not renewed for a site that is gone, and moves root's copy of the certificate (`/etc/t8k/certs/<domain>/`) aside with the site,
+- takes the site's domain off acme.sh's renewal list (`acme.sh --remove`), so its certificate is not renewed for a site that is gone, and moves root's copy of the certificate (`/etc/t8k/certs/<domain>/`) and acme.sh's own folder for the domain (`/root/.acme.sh/<domain>_ecc/`, which holds its key) aside with the site,
 - removes the site's line from `/home/t8k/etc/t8k-ports.conf` (the old file is kept),
 - stops and disables `tractstack-astro@<site>` and `tractstack-go@<site>`, and stops a build of the site that is running,
 - moves the site's nginx files and `/home/t8k/sites/<site>` into `/home/t8k/removed/<site>-<time>/`. The site's own copy of its certificate is in its folder and moves with it,
@@ -89,7 +89,7 @@ There is no command that puts a site back. The moved folder holds the whole site
 :::note[Not yet]
 
 - No API removes one site from a multi-site server.
-- The uninstaller does not remove the `t8k` user, or acme.sh's own copy of a removed site's key under `/root/.acme.sh/`.
+- The uninstaller does not remove the `t8k` user.
   :::
 
 ## Related

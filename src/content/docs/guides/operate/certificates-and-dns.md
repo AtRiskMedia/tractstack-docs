@@ -39,7 +39,7 @@ Cloudflare is the only way the installer gets a certificate: it never leaves you
    ```
 
    - A `dns_cloudflare_account_id = <your account id>` line is used when it is there; it is not needed.
-   - If the file is missing, or holds no token, the installer stops in its first checks, before it has created anything, and prints the line to put in the file. There is no manual DNS challenge to fall back on.
+   - If the file is missing, or holds no token, the installer stops in its first checks, before it has created anything, and prints the line to put in the file. The one exception: root's store already holds a certificate for the domain. There is no manual DNS challenge to fall back on.
    - The token stays under `/root`. Nothing under `/home/t8k` holds it.
 
 3. **Optional: a challenge alias.** To answer the DNS challenge on another domain, run the installer with `--challenge <domain>`. It is passed to acme.sh as `--challenge-alias`.

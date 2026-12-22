@@ -80,18 +80,18 @@ The installer takes the first port that is not in the file and that nothing on t
 
 ### Inside `src/my-tractstack/`
 
-| Path                                            | Holds                                                                                                                                 |
-| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `releases/<name>/`                              | Built releases. The live one and the 3 before it are kept.                                                                            |
-| `dist`                                          | Symlink to the live release. A build swaps it in one move.                                                                            |
-| `releases/.last-install`                        | Marks when `pnpm install` last ran.                                                                                                   |
-| `.t8k/build.log`, `.t8k/tailwindWhitelist.json` | Left by a build for the build watcher's script: the build's output, and the Tailwind whitelist it then installs into the data folder. |
-| `pnpm-workspace.yaml`                           | Holds `storeDir: ../pnpm-store`, which gives the site its own package store.                                                          |
-| `src/generated/buildStamp.ts`                   | Which build is live. Written before each build.                                                                                       |
-| `src/custom/`                                   | Your own code: `HeaderWidget.astro`, `customHelpers.ts`, `pages/<Name>.astro`. Never overwritten by a build.                          |
-| `src/pages/codehooks/<id>.astro`                | Code hooks.                                                                                                                           |
-| `src/pages/<route>/[param1].astro`              | Collection routes made in Extend.                                                                                                     |
-| `src/pages/404.astro`                           | The not-found page.                                                                                                                   |
+| Path                                            | Holds                                                                                                                                                               |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `releases/<name>/`                              | Built releases. The three newest are kept, and the live one.                                                                                                        |
+| `dist`                                          | Symlink to the live release. A build swaps it in one move.                                                                                                          |
+| `releases/.last-install`                        | Marks when `pnpm install` last ran.                                                                                                                                 |
+| `.t8k/build.log`, `.t8k/tailwindWhitelist.json` | Left by a build for the build watcher's script: the build's output, and the Tailwind whitelist it then installs into the data folder.                               |
+| `pnpm-workspace.yaml`                           | Holds `storeDir: ../pnpm-store`, which gives the site its own package store, and allows esbuild's build script (pnpm 12 fails an install that leaves it undecided). |
+| `src/generated/buildStamp.ts`                   | Which build is live. Written before each build.                                                                                                                     |
+| `src/custom/`                                   | Your own code: `HeaderWidget.astro`, `customHelpers.ts`, `pages/<Name>.astro`. Never overwritten by a build.                                                        |
+| `src/pages/codehooks/<id>.astro`                | Code hooks.                                                                                                                                                         |
+| `src/pages/<route>/[param1].astro`              | Collection routes made in Extend.                                                                                                                                   |
+| `src/pages/404.astro`                           | The not-found page.                                                                                                                                                 |
 
 At every `astro dev` and `astro build`, the package rewrites the site's code under `src/`, `public/client/` and `tailwind.config.cjs`. Edits to those files are lost, apart from five protected files: `src/generated/buildStamp.ts`, `src/custom/HeaderWidget.astro`, `src/custom/customHelpers.ts`, and the two example files (`src/custom/CustomHero.astro`, `src/pages/codehooks/custom-hero.astro`). `src/pages/404.astro` is not protected.
 

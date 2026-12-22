@@ -32,7 +32,7 @@ sources:
     fix A5 as built,
   ]
 needs: none
-checked: 2026-12-13, branch four
+checked: 2026-12-20, branch installer
 ---
 
 This page lists the addresses a site answers in a browser. The JSON routes of the backend are on [HTTP API](/reference/http-api/).
@@ -121,7 +121,7 @@ Admins and editors list, add and remove redirects in StoryKeep > **Manage Conten
 | `/custom/...`                                              | Files uploaded in Extend.                                                                                                          |
 | `/client/htmx.min.js`, `/client/app.js`, `/client/view.js` | The scripts every public page loads.                                                                                               |
 
-On an installer-built host, nginx serves `/media/` and `/custom/` itself, with a 30-day cache. Under `astro dev`, the Astro site serves them.
+On an installer-built host, nginx serves `/media/` and `/custom/` itself: `/media/` with a 30-day cache, `/custom/` checked again on every request. Under `astro dev`, the Astro site serves them.
 
 ## Code hooks
 

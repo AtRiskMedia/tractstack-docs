@@ -18,7 +18,7 @@ sources:
     TENANCY FTD,
   ]
 needs: [shell with sudo]
-checked: 2026-12-13, branch four
+checked: 2026-12-20, branch installer
 ---
 
 **For:** the person with a server and sudo.
@@ -38,13 +38,14 @@ Tract Stack has no backup and no scheduled copy of the database. The content exp
 | Site config     | `<data>/config/<id>/`                                                                               | Settings (`brand.json`), keys and secrets (`env.json`), media, custom files, emails, page recipes, Extend history                  |
 | Site registry   | `<data>/config/t8k/tenants.json`                                                                    | The list of sites on this server. Without it the server will not start.                                                            |
 | Server settings | `/home/t8k/sites/<site>/src/tractstack-go/.env` and `/home/t8k/sites/<site>/src/my-tractstack/.env` | Ports, certificate paths, secrets                                                                                                  |
+| Site unit file  | `/home/t8k/sites/<site>/site.env`                                                                   | The Astro server's port and the site's domain                                                                                      |
 | Ports file      | `/home/t8k/etc/t8k-ports.conf`                                                                      | Which site uses which ports                                                                                                        |
 
 `env.json` holds API keys and secrets in plain text. Keep the copy where only you can read it.
 
 ## When to copy
 
-- Before every upgrade. The upgrade script saves only package files, not data.
+- Before every upgrade. The upgrade script saves no data.
 - On a schedule of your own. Tract Stack sets no schedule.
 
 ## Copy the database

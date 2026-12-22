@@ -52,7 +52,7 @@ Pages, panes, menus, settings and the rest of your content live in the site's da
 
 ## The package writes the site's own code
 
-At every development start and every build, the `astro-tractstack` package writes its templates into the site folder. On a plain site that is 614 files. Every file it owns under `src/` is overwritten each time. That is how an upgrade of the package updates the whole site.
+At every development start and every build, the `astro-tractstack` package writes its templates into the site folder. On a plain site that is more than 600 files. Every file it owns under `src/` is overwritten each time. That is how an upgrade of the package updates the whole site.
 
 Five files are never overwritten:
 
@@ -86,7 +86,7 @@ The concierge touches a heartbeat file every 10 seconds while it runs. If a job 
 
 A site's own code, written in **Extend**, runs on the server: inside the site's Astro server, and during the site's build. So each site's Go server, Astro server and build run as systemd units with a private view of the machine:
 
-- Of everything under `/home`, a unit sees only its own site's folders. The Astro server sees the site's frontend folder, read-only, and nothing else: not the site's settings, not its database, not its certificate.
+- Of everything under `/home`, a unit sees only its own site's folders; the Go server also sees the shared `/home/t8k/state` and, read-only, `/home/t8k/log`. The Astro server sees the site's frontend folder, read-only, and nothing else: not the site's settings, not its database, not its certificate.
 - It cannot see or signal another site's processes, and it cannot use `sudo`.
 - It has its own `/tmp`, and limits on memory, processes and processor time.
 - Each site has its own package store, so no file in its `node_modules` is shared with another site.

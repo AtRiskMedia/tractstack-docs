@@ -21,7 +21,7 @@ sources:
     "fixes A3, A1, A2, real-404, A4, A5: As built test runs",
   ]
 needs: nothing to read; Go with cgo to run the backend tests
-checked: 2026-12-13, branch four
+checked: 2026-12-20, branch installer
 ---
 
 **For:** developers and technical buyers. **Needs:** nothing to read this page.
@@ -65,7 +65,7 @@ It covers the protocol only as far as the database driver uses it. It is not a r
 
 ## Scripts run from tests
 
-The tests run the real build script (the concierge) with bash, against stand-ins for the commands a build calls. A separate test checks the nginx block the installer writes. The upgrade and uninstall scripts get a syntax check only.
+The tests run the real build script (the concierge) with bash, against stand-ins for the commands a build calls. Other tests copy the installer's functions out by name and run them the same way: its arguments, its first checks, the certificate steps, the unit files and the nginx block. The uninstall and upgrade scripts' functions are run too. No test runs a whole install.
 
 ## Drift guards
 
