@@ -53,7 +53,7 @@ A clean Debian 13 has none of the tools a site needs, and its own Go (1.24) and 
 - **Node.js 26**, from NodeSource's packages. Their set-up script adds `deb.nodesource.com` to the server's package sources.
 - **pnpm**, the latest release, with `npm install -g`.
 
-If you answer no, nothing is installed, and the check below reports what is missing. If a step fails, the installer stops and names it; what it had installed stays, and you can run it again. On any other system, Ubuntu included, the installer installs no tools: install them yourself.
+If you answer no, nothing is installed, and the check below reports what is missing. If a step fails, the installer stops and names it; what it had installed stays, and you can run it again. On any other system, Ubuntu included, the installer installs no tools: install them yourself. A quick install on Debian 13 is offered the same, without `openssl`, `cron` and `nginx`.
 
 The installer needs `sudo` itself, and a user who may use it. As root on a server that has neither:
 

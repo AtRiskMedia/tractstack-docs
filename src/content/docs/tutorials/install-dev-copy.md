@@ -43,6 +43,8 @@ These programs must be installed and on your `PATH`:
 
 The installer checks that each of these is present, and that Go is 1.26.10 or later. For a developer copy it does not check the Node.js version or the C compiler, so check those yourself.
 
+On Debian 13 the installer offers to install what is missing, as it does for a production install: it lists it and asks "Install these now? [y/N]". That one step needs sudo; with no sudo, or with `--non-interactive`, it installs nothing and the check above lists what is missing. See [Install a production site](/guides/operate/install-production/#on-a-clean-debian-13) for what it installs; a developer copy gets no `openssl`, `cron` or `nginx`.
+
 The folder `~/t8k` must not exist. The installer stops if it does.
 
 ## Steps
