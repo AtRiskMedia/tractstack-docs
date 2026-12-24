@@ -101,7 +101,7 @@ Every site starts with one funnel, **My Tract Stack**, with three steps: **Enter
 
 ## Put the journey chart on a page
 
-1. In the editor, click **Insert Pane here**, then **+ Code Hook**.
+1. In the editor, click **Insert Pane here**, then **Code Hook**.
 2. Choose the `epinet` hook.
 3. Click **Save**.
 

@@ -62,7 +62,7 @@ No model calls tools, and no model decides what happens next.
 
 ## How it works: one standard pane
 
-1. In the editor, you choose **Insert Pane here** > **+ Design New**, then the **Standard Layout** card.
+1. In the editor, you choose **Insert Pane here**, then **Standard Layout**.
 2. You write a short brief: the topic, the kind of section, and optional design notes and colours.
 3. The editor sends its request. With **Style with AI** on, that is two calls: one for a design shell (background, wrapper classes and default classes per tag), then one for the copy. With it off, the editor uses its own default shell and makes one call. Each call carries the rules of a standard pane (which tags and classes it can hold) as its system message. You can see and change the role and the request first under **Advanced: Edit Full Prompts**; the rules are always sent.
 4. The model replies to the copy call with HTML.

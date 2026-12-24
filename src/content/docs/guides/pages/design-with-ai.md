@@ -44,7 +44,7 @@ Each call to the model is one request and one reply. Some steps make two or thre
 
 ## Write a standard pane from a brief
 
-1. Click **Insert Pane here**, then **+ Design New**.
+1. Click **Insert Pane here**.
 2. Choose **Standard Layout** (one column) or **Two-Column Grid**.
 3. Choose a **Section Type**: "Hero Section (Standard)", "Article Intro (Standard)", "Article Body (Standard)" or "Section Header (Standard)".
 4. Choose **Write a prompt** and type the topic. For **Two-Column Grid**, write a brief for each column.
@@ -66,7 +66,7 @@ Nothing checks that the words came back unchanged. Read the result.
 
 ## Make a free-form creative pane
 
-1. Click **Insert Pane here**, then **+ Design New**, then **Creative Design**.
+1. Click **Insert Pane here**, then **Creative Design**.
 2. Fill **Topic / Content Brief**. **Design Notes (Optional)** and **Customize Colors** are optional.
 3. Click **Generate**. The result is shown as visitors will see it. An amber list above it names anything that will be lost on the page or that the editor cannot reach later, for example "2 links or buttons sit inside a heading or list item. Their destination can't be set in the editor." Two things are put right for you and not listed: text outside a heading, paragraph or list item is put into a paragraph so you can edit it, and a paragraph that holds a link becomes a block with the link beside its words so you can set the link. Neither changes what a visitor sees.
 4. Click **Accept** to add the pane, **Back to the prompt** to return to the form with what you entered, or **Cancel** to drop it. You can accept a pane with warnings.
@@ -75,7 +75,7 @@ Nothing checks that the words came back unchanged. Read the result.
 
 In a creative pane you can type into headings, paragraphs and list items. The layout itself changes only with **Re-Style** or a new pane.
 
-To paste HTML of your own, click **Insert Pane here**, then **+ Design New**, then **Paste HTML**. It needs no Claude or AssemblyAI key. The same check runs. If it finds something you see the list, with **Create anyway** and **Keep editing**. If an AI agent writes the HTML for you, give it the **Creative pane HTML** block from **Extend** first.
+To paste HTML of your own, click **Insert Pane here**, then **Paste HTML**. It needs no Claude or AssemblyAI key. The same check runs. If it finds something you see the list, with **Create anyway** and **Keep editing**. If an AI agent writes the HTML for you, give it the **Creative pane HTML** block from **Extend** first.
 
 :::caution[Not yet]
 Creative panes have no style panels, no **Magic Paths**, no **Impression** and no design library save or restyle.

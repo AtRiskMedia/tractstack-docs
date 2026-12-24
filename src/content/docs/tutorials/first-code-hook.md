@@ -113,7 +113,7 @@ If the build fails, the window shows the last lines of the build log. Your runni
 
 ### 8. Put the hook on your home page
 
-Open the **Web Pages** tab. On the card marked **Home**, click **Edit**. Under the last pane, click **Insert Pane here**. Click **+ Code Hook**. Type `team-list` in "Search for a code hook..." and choose it.
+Open the **Web Pages** tab. On the card marked **Home**, click **Edit**. Under the last pane, click **Insert Pane here**. Click **Code Hook**. Type `team-list` in "Search for a code hook..." and choose it.
 
 You should see a new pane at the end of the page. In the editor it shows a box with the hook's name, `team-list`, not the hook's output.
 

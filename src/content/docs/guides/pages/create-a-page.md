@@ -32,7 +32,7 @@ A page is called a **Story Fragment** in Manage Content (`storyfragment` in the 
 2. On the **Summary** tab, under **Quick Actions**, click **+ New Story Fragment**. (The **Story Fragments** tab has the same action, named **Create Story Fragment**.)
 3. The editor opens at `/create/edit` with a **Page Title** dialog. Type a title of at least 5 characters.
 4. Confirm the title. The editor makes an address (the slug) from the title. It checks the slug against every page and pane on the site.
-5. The empty page opens on **Design New Pane**. Add at least one pane. See [Add and arrange panes](/guides/pages/add-and-arrange-panes/).
+5. The empty page opens on the **Add a Pane** menu. Add at least one pane. See [Add and arrange panes](/guides/pages/add-and-arrange-panes/).
 6. Click **Save** in the editor header. **Save** shows only when something is unsaved.
 
 Clicking the dark area around the **Page Title** dialog closes the editor and returns you to `/storykeep`.

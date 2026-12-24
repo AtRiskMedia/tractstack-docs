@@ -28,7 +28,7 @@ A context page (**Context Page** in StoryKeep) is a single pane with its own add
 
 1. In StoryKeep, open **Manage Content**. On the **Summary** tab, under **Quick Actions**, click **+ New Context Page**.
 2. The editor opens at `/context/create/edit` with the **Page Title** dialog. Type a title of at least 5 characters. The slug is made from it.
-3. Build the one pane: **+ Design New** or **+ Code Hook**. A context page has no **+ Visual Break** and no **+ Re-use Pane**.
+3. Build the one pane from the menu the page opens on. A context page has no **Visual Break** and no **Re-use Pane**.
 4. Click **Save**.
 
 To edit it later, open `/context/<slug>/edit`.

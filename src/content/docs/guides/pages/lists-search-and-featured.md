@@ -22,7 +22,7 @@ A code hook (**Code Hook**; `codeHookTarget`) is a ready-made block fed by live 
 
 ## Add a code hook
 
-1. In the editor, click **Insert Pane here**, then **+ Code Hook**.
+1. In the editor, click **Insert Pane here**, then **Code Hook**.
 2. Type in **Search for a code hook...** and choose the hook by its name:
    - `list-content` for a list of pages;
    - `featured-article` for one promoted page;

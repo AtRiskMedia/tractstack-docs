@@ -29,35 +29,34 @@ A pane is a section of a page. A page shows its panes in order, top to bottom.
 
 1. Open the page in the editor (`/<slug>/edit`).
 2. Click **Insert Pane here** (the + circle) at the place you want the pane.
-3. Choose one of the five options:
+3. Choose a tile:
 
-| Option             | What it adds                                                                                                                                                                                         |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **+ Design New**   | A new pane. Opens cards: **Design Library**, **Code Hook**, **Standard Layout**, **Two-Column Grid**, **Creative Design** (the last three are marked **Design with AI**), and a **Blank Slate** link |
-| **+ Visual Break** | A decorative shape between panes. Pick a variant from the thumbnails                                                                                                                                 |
-| **+ Re-use Pane**  | A pane that is already stored. Lists stored panes not on this page                                                                                                                                   |
-| **+ Code Hook**    | A ready-made block fed by live data, such as a page list. See [Add a page list, featured page or search box](/guides/pages/lists-search-and-featured/)                                               |
-| **+ Paste Pane**   | A pane from pasted pane JSON                                                                                                                                                                         |
+| Tile                | What it adds                                                                                                                                           |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Standard Layout** | A one-column pane written and styled by AI. Needs a Claude or AssemblyAI key                                                                           |
+| **Two-Column Grid** | A two-column pane written and styled by AI. Needs a key                                                                                                |
+| **Creative Design** | A free-form section coded by AI. Needs a key                                                                                                           |
+| **Design Library**  | A ready-made or saved design                                                                                                                           |
+| **Paste HTML**      | A section from HTML of your own, with CSS if it needs any                                                                                              |
+| **Code Hook**       | A ready-made block fed by live data, such as a page list. See [Add a page list, featured page or search box](/guides/pages/lists-search-and-featured/) |
+| **Visual Break**    | A decorative shape between panes. Pick a variant from the thumbnails                                                                                   |
+| **Re-use Pane**     | A pane that is already stored. Lists stored panes not on this page                                                                                     |
+
+Under the tiles, **Blank Slate** adds an empty pane. Inside a tile's own screen, **← All options** returns to the tiles and **< Cancel** closes the menu.
 
 4. Click **Save**.
 
-An empty page opens on **Design New** for its first pane. On a striped page, a new pane drops its own background colour and takes the stripe.
+An empty page opens on this menu for its first pane. On a striped page, a new pane drops its own background colour and takes the stripe.
 
 ## Re-use a pane on several pages
 
-**+ Re-use Pane** puts the same stored pane on this page. It is not a copy. When you edit that pane on any page and save, the change shows on every page that holds it.
+**Re-use Pane** puts the same stored pane on this page. It is not a copy. When you edit that pane on any page and save, the change shows on every page that holds it.
 
 A page cannot hold the same pane twice.
 
 :::caution[Not yet]
 There is no "detach" or "make a copy" step for a re-used pane. To change it on one page only, build a new pane.
 :::
-
-## Paste a pane
-
-**+ Paste Pane** takes pane JSON in a text box and gives the pasted pane new ids. The editor checks only that the JSON describes a pane.
-
-The button that copies a pane's JSON to the clipboard (**Copy Pane Design to Clipboard**) is shown only in development builds. On a production site there is no in-product source for the JSON.
 
 ## Move a pane
 
@@ -72,7 +71,7 @@ Each move is one undo step. Moving needs a mouse; there is no keyboard way to mo
 2. Confirm in the browser dialog.
 3. Click **Save**.
 
-The pane leaves this page. It stays stored, so **+ Re-use Pane** can still find it. To remove stored panes for good, open **Manage Content > Panes**, turn on **Show Unused Only (N)**, tick the panes and click **Delete (N)**. A pane in use shows a lock: "This pane is in use and cannot be deleted".
+The pane leaves this page. It stays stored, so **Re-use Pane** can still find it. To remove stored panes for good, open **Manage Content > Panes**, turn on **Show Unused Only (N)**, tick the panes and click **Delete (N)**. A pane in use shows a lock: "This pane is in use and cannot be deleted".
 
 :::danger[Known problem]
 On the **Panes** tab, "unused" means "not on any page". Context pages are never on a page, so they are listed as unused. **Select All Unused** selects them too. Check the list before you click **Delete (N)**.
@@ -104,8 +103,8 @@ A new pane gets a system name. Its title is the first 20 characters of the page 
 
 ## Where some options are missing
 
-- On a context page: no **+ Visual Break**, no **+ Re-use Pane**, and no move or delete buttons. A context page is exactly one pane.
-- While editing a template: no **Design Library**, **+ Re-use Pane** or **+ Code Hook**.
+- On a context page: no **Visual Break**, no **Re-use Pane**, and no move or delete buttons. A context page is exactly one pane.
+- While editing a template: no **Design Library**, **Re-use Pane** or **Code Hook**.
 
 ## Check it worked
 

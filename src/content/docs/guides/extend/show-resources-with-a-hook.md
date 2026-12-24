@@ -127,13 +127,13 @@ A new hook, and every change to its file, takes effect only after a rebuild. See
 ## Place it on a page
 
 1. Open the page in the editor.
-2. Where you want the section, click **+ Code Hook**.
+2. Where you want the section, click **Code Hook**.
 3. In "Search for a code hook...", find your hook id and pick it.
 4. In the pane's settings, check **Target** shows your hook id.
 5. Under **Options**, click **Add Option** and enter a key and a value, for example `category` and `event`.
 6. Click **Save** in the editor header.
 
-Options are flat pairs of text. The editor does not offer **+ Code Hook** in template mode.
+Options are flat pairs of text. The editor does not offer **Code Hook** in template mode.
 
 ## Show it only to some visitors
 

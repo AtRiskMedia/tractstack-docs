@@ -115,7 +115,7 @@ While Store is off, the **Services** and **Bookings** tabs show "To take payment
 
 The service list is a ready-made block (**Code Hook**), placed as a pane, a section of a page.
 
-1. Open the page in the editor. Add a section and choose **+ Code Hook**.
+1. Open the page in the editor. Add a section and choose **Code Hook**.
 2. Pick `service-list`. It is offered only while Bookings is on.
 3. Under **Options**, set `group` to show only one group of services, `title` for a heading, and `bgColor` for the background.
 4. Save the page.

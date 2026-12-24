@@ -54,7 +54,7 @@ checked: 2026-12-13, branch four
 
 ## The idea
 
-A page in Tract Stack is an ordered list of sections. Each section is a pane (**Pane** on screen, as in **Insert Pane here** and **+ Re-use Pane**). A pane is self-contained: its words, its layout, its show-or-hide rule and its widgets are stored together as one record. So each pane can be written, fed with live data, shown or hidden for a visitor, and measured on its own.
+A page in Tract Stack is an ordered list of sections. Each section is a pane (**Pane** on screen, as in **Insert Pane here** and **Re-use Pane**). A pane is self-contained: its words, its layout, its show-or-hide rule and its widgets are stored together as one record. So each pane can be written, fed with live data, shown or hidden for a visitor, and measured on its own.
 
 In StoryKeep, a page is listed as a **Story Fragment** under **Manage Content**, and as a card under **Web Pages**. These docs say "page".
 
@@ -88,7 +88,7 @@ The page arrives complete. A reader without JavaScript still gets the content of
 - **Standard pane.** Built in the visual editor from blocks: paragraphs, headings, lists, images, buttons, widgets, grids and background art. Each block is styled from a fixed list of style settings, per screen size.
 - **Creative pane.** Free-form HTML with its own CSS, made with **Creative Design** or pasted in. You edit its text, images, links and buttons in place. Its structure is fixed, and it has no style panels, no **Magic Paths** and no **Impression**.
 
-You add a pane from **Insert Pane here**: **+ Design New**, **+ Visual Break**, **+ Re-use Pane**, **+ Code Hook** or **+ Paste Pane**. **+ Design New** offers **Standard Layout**, **Two-Column Grid**, **Creative Design**, **Design Library**, **Code Hook** and **Blank Slate**. The AI cards need a Claude or AssemblyAI key on the site.
+You add a pane from **Insert Pane here**, which opens one menu of tiles: **Standard Layout**, **Two-Column Grid**, **Creative Design**, **Design Library**, **Paste HTML**, **Code Hook**, **Visual Break** and **Re-use Pane**, with a **Blank Slate** link under them. The three AI tiles need a Claude or AssemblyAI key on the site.
 
 ## The four things a pane can be on its own
 
@@ -110,7 +110,7 @@ _Example:_ the dashboard shows that visitors read pane 2 and only glossed pane 4
 
 ## A pane on several pages
 
-**+ Re-use Pane** places an existing pane on another page. It is the same pane, not a copy. When you edit it, it changes on every page that holds it. There is no step to detach a copy. **+ Re-use Pane** is not offered on context pages.
+**Re-use Pane** places an existing pane on another page. It is the same pane, not a copy. When you edit it, it changes on every page that holds it. There is no step to detach a copy. **Re-use Pane** is not offered on context pages.
 
 ## A pane with its own address
 

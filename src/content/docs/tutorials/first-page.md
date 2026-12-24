@@ -95,13 +95,13 @@ Enter keeps your text. Escape throws away what you typed in that block.
 
 ### 7. Add a second pane
 
-Below the first pane, click **Insert Pane here**. Click **+ Design New**. Click **Design Library** and choose **Two column hero**. Click **Use Original Content**.
+Below the first pane, click **Insert Pane here**. Click **Design Library** and choose **Two column hero**. Click **Use Original Content**.
 
 You should see a second pane under the first one.
 
 ### 8. Add a third pane
 
-Below the second pane, click **Insert Pane here**. Click **+ Design New**. Click **Design Library** and choose **Boxed Light Hero**. Click **Use Original Content**.
+Below the second pane, click **Insert Pane here**. Click **Design Library** and choose **Boxed Light Hero**. Click **Use Original Content**.
 
 You should see three panes on the page.
 

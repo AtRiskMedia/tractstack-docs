@@ -32,7 +32,7 @@ checked: 2026-12-13, branch four
 The product grid is a ready-made block (**Code Hook**; `codeHookTarget`) placed as a pane, a section of a page.
 
 1. Open the page in the editor.
-2. Add a section and choose **+ Code Hook**.
+2. Add a section and choose **Code Hook**.
 3. Pick `shopify-product-grid`. It is offered only while Store is on.
 4. In the pane's settings, under **Options**, set any of these:
 

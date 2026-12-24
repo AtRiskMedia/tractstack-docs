@@ -37,7 +37,7 @@ The library is part of the site settings. Editors can change it as well as admin
 
 ## Insert a design from the library
 
-1. Click **Insert Pane here**, then **+ Design New**, then the **Design Library** card.
+1. Click **Insert Pane here**, then **Design Library**.
 2. At **2. Choose a Design**, browse the thumbnails. There are 12 per screen, a category filter and a title search.
 3. Choose a design.
    - A locked design is inserted at once.
@@ -62,7 +62,7 @@ The **Design Library** card and the copy step show even when the site has no Cla
 
 ## Check it worked
 
-- After saving a design, open **Design Library** from **+ Design New**. Your design is listed under its category.
+- After saving a design, open **Design Library** from **Insert Pane here**. Your design is listed under its category.
 - After a restyle, the pane shows the new look with the same words.
 
 :::caution[Not yet]
