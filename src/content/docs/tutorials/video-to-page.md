@@ -30,12 +30,12 @@ sidebar:
 :::note[Needs]
 
 - **Bunny Stream**: an account with a video library. In StoryKeep, **Advanced > API Integrations > Set up Bunny Stream** has the numbered steps. It asks for the **Account API Key** and the **Video Library**.
-- **AssemblyAI**: an account and its API key. **Advanced > API Integrations > Set up AssemblyAI** has the steps. One AssemblyAI key turns on both transcription and AI writing. There is no other AI key to enter.
+- **AssemblyAI**: an account and its API key. **Advanced > API Integrations > Set up AssemblyAI** has the steps. One AssemblyAI key turns on both transcription and AI writing. A Claude key is optional: with one, the writing goes to Claude.
 - Only the main admin can enter or change these keys.
 - **Video** must be on in the **Capabilities** panel of **Advanced > API Integrations**. Video needs only Bunny Stream to be connected.
 - Without Bunny Stream the **Transcripts** tab is not there. Without AssemblyAI a video cannot be transcribed and no page can be written from it.
 
-What leaves your site: the video file goes from your browser straight to Bunny. It does not pass through your server. AssemblyAI fetches a copy of the video from Bunny to transcribe it. To write the page, the transcript text goes to a model through AssemblyAI's LLM Gateway: the whole transcript for the introduction, and each moment's text for its pane.
+What leaves your site: the video file goes from your browser straight to Bunny. It does not pass through your server. AssemblyAI fetches a copy of the video from Bunny to transcribe it. To write the page, the transcript text goes to a model through AssemblyAI's LLM Gateway (or to Claude, when the site has a Claude key): the whole transcript for the introduction, and each moment's text for its pane.
 :::
 
 ## What you will make

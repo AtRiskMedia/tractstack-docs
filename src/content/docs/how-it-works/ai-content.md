@@ -36,11 +36,20 @@ sources:
     "01 Contradiction 2",
     "fix A3 (Built, not smoke-tested)",
   ]
-needs: an AssemblyAI key, entered by the main admin in Advanced > API Integrations
-checked: 2026-12-13, branch four
+needs: a Claude or AssemblyAI key, entered by the main admin in Advanced > API Integrations
+checked: 2026-12-24, branch llm (built, not released)
 ---
 
-**For:** site owners and developers. **Needs:** the site's AssemblyAI key. Every AI call goes through AssemblyAI with that key. There is no other model key. Without it, the editor hides the three **Design with AI** cards.
+**For:** site owners and developers. **Needs:** a Claude key or an AssemblyAI key on the site. Without either, the editor hides the three **Design with AI** cards and the **Re-Color** and **Re-Style** buttons.
+
+## Which service writes the text
+
+- With a Claude key, every design and copy call goes to Claude, on your own Claude account.
+- With no Claude key, they go through AssemblyAI's language-model gateway with the AssemblyAI key.
+- The keys decide this once. A call that fails on Claude is not tried again on AssemblyAI.
+- Transcription always needs the AssemblyAI key, whichever service writes the text.
+
+**Advanced > API Integrations** shows which one is in use: "Designs and copy are written by: Claude".
 
 ## The idea
 
@@ -55,24 +64,30 @@ No model calls tools, and no model decides what happens next.
 
 1. In the editor, you choose **Insert Pane here** > **+ Design New**, then the **Standard Layout** card.
 2. You write a short brief: the topic, the kind of section, and optional design notes and colours.
-3. The editor sends its request. With **Style with AI** on, that is two calls: one for a design shell (background, wrapper classes and default classes per tag), then one for the copy. With it off, the editor uses its own default shell and makes one call. You can see and change the full prompts first under **Advanced: Edit Full Prompts**.
+3. The editor sends its request. With **Style with AI** on, that is two calls: one for a design shell (background, wrapper classes and default classes per tag), then one for the copy. With it off, the editor uses its own default shell and makes one call. Each call carries the rules of a standard pane (which tags and classes it can hold) as its system message. You can see and change the role and the request first under **Advanced: Edit Full Prompts**; the rules are always sent.
 4. The model replies to the copy call with HTML.
-5. The editor reads the reply and keeps only paragraphs, headings, lists, links, buttons and inline emphasis. A level-1 heading becomes level 2. Levels 5 and 6 become level 4. Any other tag is removed and its text kept.
+5. The editor reads the reply and keeps only paragraphs, headings, lists, links, buttons and inline emphasis. A level-1 heading becomes level 2. Levels 5 and 6 become level 4. Text that is not in a block is put in a paragraph. A wrapper such as `div` is removed and its text kept. An image, a form field or a `style` block is left out.
 6. Each class in the reply is checked against the editor's own list of style settings. A class that is not on the list is dropped.
-7. The result is a normal pane made of the editor's blocks. You change words, styles and buttons with the usual tools, then **Save**.
+7. If something was dropped that the model could have avoided, the editor asks once more, telling the model what was wrong, and keeps the better of the two replies. There is never a third call.
+8. If something is still lost, you see it before the pane is used: "The pane is ready, with these changes:" and a list, with **Try again** and **Insert pane**. If nothing was lost, the pane is inserted at once.
+9. The result is a normal pane made of the editor's blocks. You change words, styles and buttons with the usual tools, then **Save**.
 
 The same path serves **Two-Column Grid**, turning your own Markdown into a styled section, **Re-Color**, and writing new copy into a saved design.
 
 ## How it works: one creative pane
 
 1. You choose the **Creative Design** card and write a brief.
-2. The model replies with HTML and Tailwind classes.
-3. The editor compiles CSS for that pane alone, with hashed class names.
-4. You see a preview through the same HTML filter visitors get, then choose **Accept**, **Redo with same params** or **Cancel**.
-5. Links in the reply point to `#` and images are placeholders. You set them by hand.
-6. When a visitor first asks for the pane, the server runs the stored HTML through its filter, then stores the clean result like any other pane's HTML.
+2. The model replies with HTML and Tailwind classes. Its system message carries the rules of a creative pane: which tags reach the page, and where text, links and images must sit for the editor to reach them.
+3. The editor repairs what it can without loss: `header`, `nav`, `main` and `footer` become `div` so their styling survives, and an `h1` becomes an `h2`. An icon's stroke attributes become classes, so an inline `svg` icon made of `path` elements is drawn as written. Text outside a heading, paragraph or list item is put into a paragraph, and a paragraph that holds a link becomes a block with the link beside its words.
+4. The editor compiles CSS for that pane alone, with hashed class names.
+5. The server checks the pane with the same HTML filter visitors get, and says what will be lost or out of the editor's reach. If the model could have avoided any of it, the editor asks once more and keeps the better reply.
+6. You see the preview, with an amber list above it of anything still lost, then choose **Accept**, **Redo with same params** or **Cancel**.
+7. A link with no destination in the brief points to `#` and images are placeholders. You set them by hand. The list tells you how many links are waiting.
+8. When a visitor first asks for the pane, the server runs the stored HTML through its filter, then stores the clean result like any other pane's HTML.
 
-You can change a creative pane later by describing the change (**Re-Style**).
+You can change a creative pane later by describing the change (**Re-Style**). An image that keeps its place in the pane keeps its uploaded file.
+
+HTML you paste yourself (**Direct Inject**) goes through the same repairs and the same check. If the check finds something, you see the list and choose **Create anyway** or **Keep editing**.
 
 ### New in Tract Stack 4: what the filter keeps
 
@@ -83,7 +98,7 @@ With `astro-tractstack` 2.13.0 and the matching backend, the filter keeps more o
 - An image's `srcset` is kept when every address in it is a path or an http(s) address.
 - `rel="nofollow"` is added only to links that name a host. Links to your own pages written as paths (`/about`) are followable.
 
-Still removed: `script`, `style` and `iframe` tags; every `on...` event attribute; `hx-*` attributes written by hand; `javascript:` addresses. Not kept: `sizes`, `loading`, `tabindex`, `type` on buttons, and `id`. The tags `nav`, `main`, `header` and `footer` are removed and their contents kept.
+Still removed: `script`, `style` and `iframe` tags; every `on...` event attribute; `hx-*` attributes written by hand; `javascript:` addresses. Not kept: `sizes`, `loading`, `tabindex`, `type` on buttons, and `id`. The filter removes the tags `nav`, `main`, `header` and `footer` and keeps their contents; the editor now turns them into `div` before the pane is stored, so this only affects panes stored earlier.
 
 A creative pane made before this release has no `role` or ARIA attributes stored. Make it again from its HTML to get them. A link written with your site's full address (`https://your-site/...`) counts as external and gets `nofollow`.
 
@@ -95,13 +110,22 @@ A page recipe (**Page recipes** tab) turns a video's transcript and the moments 
 
 1. You mark the moments in the transcript by hand. The model does not choose them.
 2. The recipe names a saved design for each section. The design is the container.
-3. The model is called once per section: once for the intro from the whole transcript, then once for each moment. It writes copy only.
+3. The model is called once per section: once for the intro from the whole transcript, then once for each moment. It writes copy only: a class it puts on a heading or a paragraph is removed, so the design styles them. A `span` may carry classes to accent a few words.
 4. Code, not the model, puts the copy into the design, adds a button that jumps to the moment in the video, takes each section's first heading as a chapter title, and stripes the page.
-5. If you marked a quote, the page checks that the quote appears word for word and warns you if not. The warning never blocks.
+5. If you marked a quote, the page checks that the quote appears word for word and warns you if not. The same list says when a class or a tag in the copy could not be kept. The warnings never block.
 
 **Auto-generate first draft for all N** runs the same call for each unwritten section, in order. It is a fixed loop, not a model deciding what to do.
 
-The model does not fill in the page description, topics or social image.
+The recipe does not fill in the page description, topics or social image. See the next section for the description and topics.
+
+## Page description and tags from the page
+
+In the editor's **Page SEO** panel, **Write from this page** makes one call. The model reads the page's title and the text of its panes and returns a description of at most 155 characters and up to five tags. It is always instructed as an SEO and SEM specialist: the search phrase first, a concrete reason to click that the page supports, no filler.
+
+- The description goes into the box. **Undo** puts the previous text back.
+- The tags are offered under **Suggested from this page**. You click the ones you want. A tag the site already has is offered in the site's spelling.
+- Nothing is saved until you apply the panel, as before.
+- At most the first 12,000 characters of the page's text are sent.
 
 ## Each generated pane remembers its source
 
@@ -111,7 +135,7 @@ When you correct the transcript later, the site recomputes those hashes without 
 
 ## Pane names on save
 
-When you save, panes that still carry a system-made name get a title and an address slug from the model, in one batch. If the call fails, the system names stay and the save goes on. The text of those panes is sent to AssemblyAI for this.
+When you save, panes that still carry a system-made name get a title and an address slug from the model, in one batch. If the call fails, the system names stay and the save goes on. The text of those panes is sent to the service that writes your text for this.
 
 ## What the model never decides
 
@@ -119,11 +143,12 @@ When you save, panes that still carry a system-made name get a title and an addr
 - Which panes a visitor sees. Show-or-hide rules are set by hand.
 - Which moments matter. You mark them.
 - Where links go and which images appear in a creative pane.
-- The page description, topics and social image of a video page.
+- The social image of a page. The description and topics are written only when you click **Write from this page**, and saved only when you apply them.
 
 ## Where your text goes
 
-- Your brief, the prompt and the model's reply go through AssemblyAI's gateway.
+- Your brief, the prompt and the model's reply go to Claude when the site has a Claude key, and through AssemblyAI's gateway when it does not.
+- For a page description, the page's title, up to 12,000 characters of its text and the site's list of tags are sent.
 - For a recipe, the browser sends only ids. The server reads the transcript and sends the needed words to the model.
 - On save, the text of panes that still have system names is sent to name them.
 
@@ -133,26 +158,41 @@ When you save, panes that still carry a system-made name get a title and an addr
 - A video page can be updated one section at a time.
 - A standard AI pane is stored as the editor's own blocks, the same as a hand-made pane.
 
+## When a call fails
+
+The editor shows one of these in place of the vendor's own error:
+
+- "The reply was too long for this step, so nothing was used. Ask for less in one pane, or split it into two." A reply cut off at the length limit is never used.
+- "The model declined this request. Reword it and try again."
+- "Claude rejected the API key. Check it under Advanced settings."
+- "Your Claude account is out of credit. Add credit with Claude, or remove the Claude key under Advanced settings to use AssemblyAI."
+- "Claude is busy. Wait a minute and try again."
+- "No reply came back in time. Try again."
+
+The word Claude is AssemblyAI when that is the service in use.
+
 ## Limits of this design
 
 - There is no assistant, no chat and no model that uses tools.
-- Classes and tags the editor drops from a reply are not reported to you.
 - The model is asked for readable colour contrast. Nothing checks the result.
-- A creative pane can carry a second `h1` on the page. Nothing maps it to a lower level.
-- A reply cut off at the model's length limit is accepted as it is.
+- An inline `svg` icon keeps only `path` elements, with `viewBox`, `d` and `fill`. Other shapes are removed on display.
+- A creative pane cannot be changed in structure in the editor. What the check reports (a link inside a heading or list item, a form that was removed) can only be fixed by generating or pasting the pane again. Text outside a heading, paragraph or list item, and a link inside a paragraph, are put right when the pane is made.
+- A refined pane keeps the CSS you pasted with the original. The model returns what Tailwind classes cannot express in a style block, which is stored as the pane's own CSS. The editor then compares the pane's CSS before and after: an animation, a pseudo-element, a condition such as a reduced-motion query, or a rule that styles one element from another that is in the old CSS and not in the new is tried for once more, and listed if it is still missing.
 - When the AI styles your own Markdown, nothing checks that your words came back unchanged.
-- A `$&` in text you type into a prompt step corrupts the prompt.
-- One vendor key: AssemblyAI. **Re-Style** and **Re-Color** are shown even without the key; **Re-Color** then answers with the error "assembly AI API key not configured".
+- A second try costs one more generation. It happens only when the first reply had faults the model could have avoided.
 - The automatic naming can also rename a pane you named yourself, when your name looks like a system name.
 
 Full list: [Limits](/reference/limits/).
 
 :::note[In the code]
 
-- Standard pane parser: `aiPaneParser.ts` (`parseAiCopyHtml`). Kept tags: `ul ol li h2 h3 h4 p span em strong button a`. Classes are looked up at three breakpoints (no prefix, `md:`, `xl:`).
-- Creative pane: stored as `htmlAst` (`css`, `viewportCss`, `tree`, `editableElements`); CSS from `POST /api/css`; served through a bluemonday policy in `hast_renderer.go`.
+- Standard pane parser: `aiPaneParser.ts` (`parseAiCopyHtml`, `parseAiPane`). Both return the pane and a report of what was repaired and what was lost (`ingestReport.ts`). Kept tags: `ul ol li h2 h3 h4 p span em strong button a`. Classes are looked up at three breakpoints (no prefix, `md:`, `xl:`).
+- Prompts: `constants/prompts.json`. Each has a role, a request, and the name of a shared rule text (`rules.standard`, `rules.container`, `rules.shell`, `rules.creative`). Tests check that what the rules allow is what the parser keeps.
+- Second try: `generateChecked` in `aiGeneration.ts`.
+- Creative pane: stored as `htmlAst` (`css`, `viewportCss`, `tree`, `editableElements`); CSS from `POST /api/css`; served through a bluemonday policy in `hast_renderer.go`. Check before use: `POST /api/v1/fragments/ast-check` (`hast_check.go`), which finds what is removed by running the real policy.
+- Text calls: `POST /api/v1/llm/generate`, answered by `LLMService` (`llm_service.go`): Claude through the official Go SDK, AssemblyAI's gateway over HTTP. The model is chosen on the server: `claude-sonnet-5-5` on Claude.
 - Recipe call: `POST /api/v1/recipes/run-section`, once per section. Stale check: `POST /api/v1/recipes/input-hashes` (up to 500 sections, no model call).
-- Key: `AAI_API_KEY` per site; the browser sees `HAS_AAI`.
+- Keys: `CLAUDE_API_KEY` and `AAI_API_KEY` per site. The browser sees `HAS_LLM` (designs and copy can be written) and `HAS_AAI` (the AssemblyAI key is set, which transcription needs).
   :::
 
 ## Related

@@ -14,14 +14,15 @@ sources:
     OPS FTD,
     TENANCY FTD,
   ]
-needs: [shell access, single-site install, AssemblyAI key for AI calls]
+needs:
+  [shell access, single-site install, Claude or AssemblyAI key for AI calls]
 checked: 2026-12-13, branch four
 sidebar:
   badge: Single-site only
 ---
 
 **For:** the person who runs a single-site install.
-**Needs:** shell access to the server. A single-site install: the sandbox is off on multi-site installs. For AI calls, the site's AssemblyAI key, entered in **Advanced > API Integrations**.
+**Needs:** shell access to the server. A single-site install: the sandbox is off on multi-site installs. For AI calls, the site's Claude or AssemblyAI key, entered in **Advanced > API Integrations**.
 
 The sandbox is the page editor at `/sandbox`, open to anyone, with no account. A visitor edits an empty page called "Sandbox Page". Nothing they do is saved.
 
@@ -31,7 +32,7 @@ The sandbox is the page editor at `/sandbox`, open to anyone, with no account. A
 
 ## What leaves the site
 
-AI calls from the sandbox use your site's AssemblyAI key. The visitor's prompt and the page content it covers go to AssemblyAI. The calls count against your AssemblyAI account. The daily cap below limits how many.
+AI calls from the sandbox use your site's own key: the Claude key when one is set, the AssemblyAI key otherwise. The visitor's prompt and the page content it covers go to that service, and the calls count against your account there. The daily cap below limits how many.
 
 ## Steps
 

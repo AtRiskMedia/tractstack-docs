@@ -4,12 +4,12 @@ description: How do I change how a video becomes a page?
 type: how-to
 reader: site owner
 sources: [C-VIDEO-08, C-VIDEO-09, C-AI-12, C-AI-13]
-needs: Video on; AssemblyAI key for test runs; admin or editor; all install modes
+needs: Video on; Claude or AssemblyAI key for test runs; admin or editor; all install modes
 checked: 2026-12-13, branch four
 ---
 
 **For:** admins and editors who want video pages with a different shape, design or voice.
-**Needs:** **Video** on. An AssemblyAI key to test-run a section. See [Connect Bunny Stream and AssemblyAI](/guides/video/connect-bunny-and-assemblyai/).
+**Needs:** **Video** on. A Claude or AssemblyAI key to test-run a section. See [Connect Bunny Stream and AssemblyAI](/guides/video/connect-bunny-and-assemblyai/).
 
 A page recipe (**Page recipes** tab) is a saved definition of how a video becomes a page. It lists the page's sections in order. Each section is one of three kinds:
 
@@ -60,7 +60,7 @@ Under **Stripes**, choose a **First colour** and a **Second colour**. A page mad
 2. Fill in the **Sample values**, for example a sample transcript or moment text.
 3. Click **Run**. You see the section as it would be written.
 
-Nothing is saved by a test run. It calls the model on your AssemblyAI key, like a real run.
+Nothing is saved by a test run. It calls the model on your Claude key, or your AssemblyAI key when the site has no Claude key, like a real run.
 
 ## Save and check the model name
 
@@ -68,7 +68,7 @@ Nothing is saved by a test run. It calls the model on your AssemblyAI key, like 
 2. If the recipe has a problem, you see **Not saved: fix the errors listed below.** and a list under **Errors**. Fix each one and save again.
 3. Points to check, but not blocking, are listed under **Warnings**.
 
-When you save, every model name in the recipe is looked up in the list of models AssemblyAI's gateway offers:
+A recipe does not have to name a model: without one, the default model of the service that writes your site's text is used. When you save, every model name the recipe does give is looked up in that service's list of models:
 
 - a name not in the list is an error;
 - a model with a retirement date is a warning;
@@ -79,7 +79,8 @@ The model, its token limit, temperature and time limit are set in the recipe fil
 :::caution[Limit]
 
 - One video per recipe, and one `moments` section per recipe.
-- The model can only be one that AssemblyAI's gateway offers.
+- The model can only be one that the service writing your site's text offers: Claude's list with a Claude key, the AssemblyAI gateway's list without one.
+- A `temperature` in a recipe is no longer sent to the model. Saving a recipe that has one shows a warning.
 - A section's time limit can only be raised above 90 seconds, not lowered.
 - Selection types are fixed at three: headline, anecdote, quote.
   :::

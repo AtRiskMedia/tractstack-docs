@@ -49,14 +49,15 @@ Tract Stack works with six outside services. Each one powers a named part of the
 
 ## The six services
 
-| Service                    | What it is for                                                              | Turns on                                                     |
-| -------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| AssemblyAI                 | Video transcription, and every AI call (through AssemblyAI's model gateway) | Transcription and the AI cards in the editor                 |
-| Bunny Stream               | Video hosting and the video player                                          | **Video**                                                    |
-| Shopify                    | Products, and payment on Shopify's checkout page                            | **Store**                                                    |
-| Google (Calendar and Meet) | Open times checked against your calendar; booked events; Meet links         | **Bookings**, with Resend                                    |
-| Resend                     | Every email the site sends                                                  | **Bookings**, with Google; also password and codeword resets |
-| YouTube                    | Your channel's videos, playlists and live broadcasts, read-only             | **YouTube**                                                  |
+| Service                    | What it is for                                                                                              | Turns on                                                                  |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| AssemblyAI                 | Video transcription, and every AI call (through AssemblyAI's model gateway) when the site has no Claude key | Transcription, and the AI cards in the editor when there is no Claude key |
+| Claude                     | Every AI call that writes a design or copy, when the site has a Claude key                                  | The AI cards in the editor, unless an AssemblyAI key is set               |
+| Bunny Stream               | Video hosting and the video player                                                                          | **Video**                                                                 |
+| Shopify                    | Products, and payment on Shopify's checkout page                                                            | **Store**                                                                 |
+| Google (Calendar and Meet) | Open times checked against your calendar; booked events; Meet links                                         | **Bookings**, with Resend                                                 |
+| Resend                     | Every email the site sends                                                                                  | **Bookings**, with Google; also password and codeword resets              |
+| YouTube                    | Your channel's videos, playlists and live broadcasts, read-only                                             | **YouTube**                                                               |
 
 The keys are stored per site and never shown back. Only the main admin can change them. They are stored in plain text in the site's config file, which only the server's user can read. Each service has a **Set up ...** guide inside **Advanced** > **API Integrations** with the numbered steps for that service.
 
@@ -71,7 +72,7 @@ The **Capabilities** panel in **Advanced** holds four switches: **Store**, **Boo
 
 Switching a feature on is refused while a service it needs is missing, and the missing services are listed. If a service is disconnected later, the switch stays stored but the feature reads as off until the service returns. While a feature is off, its routes, webhooks, workers and page blocks are closed. Resend counts as connected only once the sender email and sender name are also set.
 
-AssemblyAI has no switch. Without its key, the editor hides the AI design cards and transcription is refused.
+AssemblyAI and Claude have no switch. With neither key, the editor hides the AI design cards. Without the AssemblyAI key, transcription is refused. A call that fails on Claude is not tried again on AssemblyAI.
 
 ## Webhooks are stored first, then worked through
 
@@ -139,8 +140,8 @@ A reset link is sent only when the site has a registered address of its own. Wit
 
 - Video files go from the browser to Bunny Stream.
 - Video audio is fetched by AssemblyAI from Bunny Stream for transcription.
-- AI briefs, prompts and the transcript words a recipe needs go to AssemblyAI's gateway.
-- On save, the text of panes that still have system names goes to AssemblyAI to name them.
+- AI briefs, prompts and the transcript words a recipe needs go to Claude when the site has a Claude key, and to AssemblyAI's gateway when it does not.
+- On save, the text of panes that still have system names goes to the same service to name them.
 - Checkout sends the cart to Shopify.
 - Booking details go into your Google Calendar event.
 - Every email goes through Resend.

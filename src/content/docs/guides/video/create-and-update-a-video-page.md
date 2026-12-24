@@ -17,15 +17,15 @@ sources:
     C-WEBPRESS-03,
     fix A1,
   ]
-needs: Video on; AssemblyAI key; a video with at least one moment; admin or editor; all install modes
+needs: Video on; a Claude or AssemblyAI key; a video with at least one moment; admin or editor; all install modes
 checked: 2026-12-13, branch four
 ---
 
 **For:** admins and editors who have marked moments in a transcript.
-**Needs:** **Video** on, an AssemblyAI key, and a video with at least one moment. See [Correct a transcript and mark moments](/guides/video/correct-and-mark-moments/).
+**Needs:** **Video** on, a Claude or AssemblyAI key, and a video with at least one moment. See [Correct a transcript and mark moments](/guides/video/correct-and-mark-moments/).
 
 :::note[Needs]
-The copy is written by a model reached through AssemblyAI's model gateway, on your AssemblyAI key. For each section, the server sends the recipe's prompt and the transcript text the section is written from (the whole transcript for the intro, the moment's words for a moment) to AssemblyAI. Without the key, writing a section fails with "AssemblyAI required".
+The copy is written by a model on your own key: through Claude when the site has a Claude key, through AssemblyAI's model gateway when it does not. For each section, the server sends the recipe's prompt and the transcript text the section is written from (the whole transcript for the intro, the moment's words for a moment) to that service. Without either key, writing a section fails with "A Claude or AssemblyAI key is required".
 :::
 
 A page recipe (**Page recipes** tab) decides what the page holds. The shipped recipe, "Video moments", makes:
@@ -119,7 +119,7 @@ An amber dot on the button means the transcript changed since the pane was writt
 **Open in transcript**, beside it, opens the transcript at that moment.
 
 :::caution[Limit]
-These buttons are shown only on panes the wizard wrote. They are hidden without an AssemblyAI key and in the public sandbox.
+These buttons are shown only on panes the wizard wrote. They are hidden when the site has neither a Claude nor an AssemblyAI key, and in the public sandbox.
 :::
 
 ## Check it worked

@@ -80,7 +80,7 @@ An admin may change everything an editor may change. The main admin may change e
 
 The image keys accept uploads through fields ending in `_BASE64`. These fields are not stored.
 
-Keys that start with `HAS_` and `FEATURE_` are worked out when the settings are read. They are not stored. They tell pages which services are connected and which features are on (for example `HAS_AAI`, `HAS_BUNNY`, `FEATURE_STORE`).
+Keys that start with `HAS_` and `FEATURE_` are worked out when the settings are read. They are not stored. They tell pages which services are connected and which features are on (for example `HAS_AAI`, `HAS_LLM`, `HAS_BUNNY`, `FEATURE_STORE`). `HAS_AAI` says the AssemblyAI key is set, which transcription needs. `HAS_LLM` says designs and copy can be written: a Claude or an AssemblyAI key is set.
 
 ### Themes
 
@@ -146,22 +146,23 @@ The database choice cannot be changed from StoryKeep after setup.
 
 ### Set in Advanced > API Integrations
 
-| Key                          | Service                                | Who may change it |
-| ---------------------------- | -------------------------------------- | ----------------- |
-| `AAI_API_KEY`                | AssemblyAI                             | Main admin        |
-| `BUNNY_API_KEY`              | Bunny Stream                           | Main admin        |
-| `BUNNY_LIBRARY_ID`           | Bunny Stream                           | Main admin        |
-| `SHOPIFY_STOREFRONT_TOKEN`   | Shopify                                | Main admin        |
-| `SHOPIFY_API_SECRET`         | Shopify                                | Main admin        |
-| `SHOPIFY_STORE_DOMAIN`       | Shopify. Must end in `.myshopify.com`. | Main admin        |
-| `RESEND_API_KEY`             | Resend                                 | Main admin        |
-| `GOOGLE_OAUTH_CLIENT_ID`     | Google                                 | Main admin        |
-| `GOOGLE_OAUTH_CLIENT_SECRET` | Google                                 | Main admin        |
-| `SHOPIFY_API_VERSION`        | Shopify. Format `YYYY-MM`.             | Admin             |
-| `SHOPIFY_ADMIN_SLUG`         | Shopify                                | Admin             |
-| `USER_SETUP_WEBHOOKS`        | Shopify                                | Admin             |
-| `GOOGLE_CALENDAR_ID`         | Google Calendar                        | Admin             |
-| `YOUTUBE_PRIVACY_ACCEPTED`   | YouTube                                | Admin             |
+| Key                          | Service                                                                                                               | Who may change it |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------- | ----------------- |
+| `AAI_API_KEY`                | AssemblyAI                                                                                                            | Main admin        |
+| `CLAUDE_API_KEY`             | Claude. Checked with Claude before it is stored; removed with **Remove key** (`REMOVE_CLAUDE_API_KEY` in the request) | Main admin        |
+| `BUNNY_API_KEY`              | Bunny Stream                                                                                                          | Main admin        |
+| `BUNNY_LIBRARY_ID`           | Bunny Stream                                                                                                          | Main admin        |
+| `SHOPIFY_STOREFRONT_TOKEN`   | Shopify                                                                                                               | Main admin        |
+| `SHOPIFY_API_SECRET`         | Shopify                                                                                                               | Main admin        |
+| `SHOPIFY_STORE_DOMAIN`       | Shopify. Must end in `.myshopify.com`.                                                                                | Main admin        |
+| `RESEND_API_KEY`             | Resend                                                                                                                | Main admin        |
+| `GOOGLE_OAUTH_CLIENT_ID`     | Google                                                                                                                | Main admin        |
+| `GOOGLE_OAUTH_CLIENT_SECRET` | Google                                                                                                                | Main admin        |
+| `SHOPIFY_API_VERSION`        | Shopify. Format `YYYY-MM`.                                                                                            | Admin             |
+| `SHOPIFY_ADMIN_SLUG`         | Shopify                                                                                                               | Admin             |
+| `USER_SETUP_WEBHOOKS`        | Shopify                                                                                                               | Admin             |
+| `GOOGLE_CALENDAR_ID`         | Google Calendar                                                                                                       | Admin             |
+| `YOUTUBE_PRIVACY_ACCEPTED`   | YouTube                                                                                                               | Admin             |
 
 Editors cannot open **Advanced**.
 
@@ -205,7 +206,7 @@ A feature is on only while its switch is on and every service it needs is connec
 | Video    | Bunny Stream                                     |
 | YouTube  | YouTube                                          |
 
-Services counted as "connected" (modules): `shopify`, `calendar`, `resend`, `bunny`, `aai`, `youtube`. AssemblyAI (`aai`) is needed by AI features, not by a switch.
+Services counted as "connected" (modules): `shopify`, `calendar`, `resend`, `bunny`, `aai`, `claude`, `youtube`. AI writing needs Claude (`claude`) or AssemblyAI (`aai`), not a switch; when both are connected Claude writes.
 
 A switch stays stored when a service is disconnected later. The feature then counts as off until the service is connected again. While a feature is off, its API routes and webhooks are refused.
 

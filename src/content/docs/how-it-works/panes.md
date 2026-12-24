@@ -88,7 +88,7 @@ The page arrives complete. A reader without JavaScript still gets the content of
 - **Standard pane.** Built in the visual editor from blocks: paragraphs, headings, lists, images, buttons, widgets, grids and background art. Each block is styled from a fixed list of style settings, per screen size.
 - **Creative pane.** Free-form HTML with its own CSS, made with **Creative Design** or pasted in. You edit its text, images, links and buttons in place. Its structure is fixed, and it has no style panels, no **Magic Paths** and no **Impression**.
 
-You add a pane from **Insert Pane here**: **+ Design New**, **+ Visual Break**, **+ Re-use Pane**, **+ Code Hook** or **+ Paste Pane**. **+ Design New** offers **Standard Layout**, **Two-Column Grid**, **Creative Design**, **Design Library**, **Code Hook** and **Blank Slate**. The AI cards need the site's AssemblyAI key.
+You add a pane from **Insert Pane here**: **+ Design New**, **+ Visual Break**, **+ Re-use Pane**, **+ Code Hook** or **+ Paste Pane**. **+ Design New** offers **Standard Layout**, **Two-Column Grid**, **Creative Design**, **Design Library**, **Code Hook** and **Blank Slate**. The AI cards need a Claude or AssemblyAI key on the site.
 
 ## The four things a pane can be on its own
 

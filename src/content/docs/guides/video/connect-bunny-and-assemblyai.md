@@ -15,7 +15,7 @@ checked: 2026-12-13, branch four
 :::note[Needs]
 
 - **Bunny Stream** hosts and plays your videos. You need the Bunny **account API key** (not a video library's key) and one video library.
-- **AssemblyAI** transcribes your videos and runs the model that writes copy. You need its **API Key**.
+- **AssemblyAI** transcribes your videos. It also runs the model that writes copy, unless the site has a Claude key (see [Design a pane with AI](/guides/pages/design-with-ai/)). You need its **API Key**.
 - Only the main admin (the account made when the site was installed) can enter or change these keys. Other admins see "Only the main admin can change this."
 - After Bunny is connected, switch **Video** on in **Capabilities**.
   :::
@@ -25,7 +25,7 @@ Both services are set up in StoryKeep under **Advanced**, in the **API Integrati
 ## Set up AssemblyAI
 
 1. As the main admin, open **Advanced** in StoryKeep.
-2. In **API Integrations**, find **AssemblyAI (Audio Intelligence)**.
+2. In **API Integrations**, find **AssemblyAI (transcription)**.
 3. Turn on **Set up AssemblyAI**.
 4. Paste your key into **API Key**.
 5. Click **Save**. The page reloads.
@@ -33,7 +33,7 @@ Both services are set up in StoryKeep under **Advanced**, in the **API Integrati
 One AssemblyAI key turns on two things:
 
 - transcription of Bunny videos;
-- AI writing: the **Design with AI** cards in the page editor, and page recipes that write a page from a video.
+- AI writing: the **Design with AI** cards in the page editor, and page recipes that write a page from a video. With a Claude key on the site as well, the writing goes to Claude and the AssemblyAI key is used for transcription only.
 
 Without the key, the editor hides the three **Design with AI** cards, the **Transcribe when encoding finishes** box is disabled, and the **Recover transcripts** tab is not shown. Tract Stack has no separate key for any other AI vendor.
 
@@ -87,13 +87,13 @@ The **Video** card also shows a **Transcripts:** line. It says whether AssemblyA
 | --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | Bunny Stream, and **Video** switched on | The **Transcripts** area in StoryKeep: upload, import from the library, the **Bunny Video** widget in the editor           |
 | AssemblyAI, as well                     | **Transcribe**, **Recover transcripts**, page recipes and the video page wizard, **Rewrite from the moment** in the editor |
-| AssemblyAI alone                        | The **Design with AI** cards in the editor. Transcription still needs Bunny and **Video**                                  |
+| AssemblyAI alone, or a Claude key alone | The **Design with AI** cards in the editor. Transcription still needs Bunny, **Video** and the AssemblyAI key              |
 
 ## What leaves the site
 
 - Video files go from your browser straight to Bunny. They never pass through the Tract Stack server.
 - To transcribe, the server gives AssemblyAI the address of a file in your Bunny library. AssemblyAI fetches the file from Bunny.
-- When a page recipe runs, the server sends transcript text and the recipe's prompt to AssemblyAI's model gateway.
+- When a page recipe runs, the server sends transcript text and the recipe's prompt to the service that writes the site's text: Claude when the site has a Claude key, AssemblyAI's model gateway when it does not.
 - Bunny and AssemblyAI call back this site's server when a job changes. The server checks each call's signature or shared secret before it acts.
 
 ## Check it worked

@@ -233,11 +233,16 @@ Answers may carry `refreshing`, `userCountsTruncated` or `status: "loading"`. An
 
 | Method | Path                            | Access                           |
 | ------ | ------------------------------- | -------------------------------- |
-| POST   | `/api/v1/aai/aai`               | Signed in, or the sandbox secret |
+| POST   | `/api/v1/llm/generate`          | Signed in, or the sandbox secret |
 | POST   | `/api/v1/fragments/preview`     | Signed in, or the sandbox secret |
 | POST   | `/api/v1/fragments/ast-preview` | Signed in, or the sandbox secret |
+| POST   | `/api/v1/fragments/ast-check`   | Signed in, or the sandbox secret |
 
-`/api/v1/aai/aai` body: `prompt` and `input_text` (both required), `final_model`, `max_tokens`, `temperature`. Answer: `{success, data: {response}}` or `{success: false, error}`. The call goes to AssemblyAI's gateway and needs the site's AssemblyAI key.
+`/api/v1/llm/generate` replaces `/api/v1/aai/aai`, which is gone. Body: `user` (required) and `system`, sent to the model as two messages; `max_tokens`; `schema`, a JSON schema the reply is held to, with an optional `schema_name`. The model is chosen on the server; a model name or a temperature in the body is ignored. Answer: `{success: true, data: {response, vendor, model, usage: {input, output}, elapsed_ms}}`, where `response` is always text. The call goes to Claude when the site has a Claude key and to AssemblyAI's gateway when it does not.
+
+A call that gives no usable reply answers `{success: false, error: "llm:<kind>:<vendor>"}`. The kinds are `truncated` (the reply stopped at the length limit), `refused`, `key`, `credit`, `busy`, `timeout`, `off` (the site has no key) and `failed`. The status is 409 for `key`, `credit` and `off`, and 502 for the rest. A cut-off or declined reply is never returned as a success.
+
+`/api/v1/fragments/ast-check` takes the body of `ast-preview` and answers `{html, report: {items: [{kind, count, detail}]}}`: the pane as it will be served, and what in it will be removed or out of the editor's reach (`element-removed`, `text-not-editable`, `link-not-configurable`, `link-unset`).
 
 ## Store and bookings
 

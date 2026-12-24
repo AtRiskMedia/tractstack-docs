@@ -4,13 +4,13 @@ description: What a page recipe file holds, which placeholders it can use, and i
 type: reference
 reader: developer, advanced site owner
 sources: [C-VIDEO-08, C-AI-09, C-AI-12]
-needs: Video feature (Bunny Stream connected and switched on); an AssemblyAI key to preview or run
+needs: Video feature (Bunny Stream connected and switched on); a Claude or AssemblyAI key to preview or run
 checked: 2026-12-13, branch four
 ---
 
 This page lists the parts of a page recipe (the **Page recipes** tab), the JSON file that says how a video's transcript and moments become a page.
 
-Where to find it: StoryKeep > **Transcripts** (`/storykeep/transcripts`) > **Page recipes**. Admins and editors. The tab needs the Video feature. Previewing or running a recipe needs an AssemblyAI key; without it the server answers 400 "AssemblyAI required".
+Where to find it: StoryKeep > **Transcripts** (`/storykeep/transcripts`) > **Page recipes**. Admins and editors. The tab needs the Video feature. Previewing or running a recipe needs a Claude or AssemblyAI key; without either the server answers 400 "A Claude or AssemblyAI key is required".
 
 ## Files
 
@@ -80,7 +80,8 @@ A filled value is not scanned again for placeholders.
 - The design entry must exist and must be single-column. Two-column designs are refused for copy sections.
 - The `player` section's design must hold a `bunny(` node.
 - Breaks need two different stripe colours.
-- Every `llm.model` is looked up in the AssemblyAI gateway's public model list. The list is cached for one hour. An unknown model is an error. A model with a retirement date is a warning. An unreachable list is a warning.
+- `llm.model` is optional. Without it the default model of the service that writes the site's text is used (`claude-sonnet-5-5` on Claude). Every `llm.model` that is given is looked up in that service's model list: Claude's with a Claude key, the AssemblyAI gateway's public list without one. The list is cached for one hour. An unknown model is an error. A model with a retirement date is a warning. An unreachable list is a warning.
+- `llm.temperature` is still read, so a stored recipe loads, but it is never sent to the model. A recipe that holds one gets a warning.
 - `alternateDesign` in an older recipe is ignored, with a warning.
 
 ## Defaults and numbers
@@ -89,7 +90,7 @@ A filled value is not scanned again for placeholders.
 | ---------------------------------- | ------------------------------------------------------------ |
 | Videos per recipe                  | 1 (`RecipeMaxVideos`)                                        |
 | Moments sections per video         | 1                                                            |
-| Model when none is set             | `claude-sonnet-4-6`                                          |
+| Model when none is set             | `claude-sonnet-5-5`                                          |
 | Shipped recipe                     | 2,000 tokens, temperature 0.4, 90 s; the intro section 180 s |
 | Timeout                            | 90 s. `timeoutSeconds` can only raise it                     |
 | Seek button label when none is set | "Watch this Moment"                                          |
@@ -112,7 +113,7 @@ All under `/api/v1`, signed in as an admin or editor, with the Video feature on:
 | ----------------------------------------------------------------------------------------- | ------- |
 | The model writes copy only. The page description, topics and social image are not filled. | C-AI-09 |
 | A section cut off at the token limit is not detected.                                     | C-AI-09 |
-| Model choice is limited to the models the AssemblyAI gateway offers.                      | C-AI-12 |
+| Model choice is limited to the models offered by the service that writes the site's text. | C-AI-12 |
 
 ## Related
 

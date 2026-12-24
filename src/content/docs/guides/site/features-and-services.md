@@ -24,13 +24,13 @@ Four parts of Tract Stack are off until you switch them on: **Store**, **Booking
 
 ## The features and what they need
 
-| Feature                                  | What it does (text on the **Capabilities** panel)                                                               | Services it needs                                | While a service is missing                                                                       |
-| ---------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
-| **Store**                                | "Sell products from your Shopify store: the product grid, the cart and checkout."                               | Shopify                                          | The feature reads as off. The **Shopify** tab is hidden. Product blocks on pages show nothing.   |
-| **Bookings**                             | "Let visitors book a time for a service. Each booking is added to your Google Calendar and confirmed by email." | Google Calendar, Resend, and a booking time zone | The feature reads as off. The **Bookings** tab is hidden. Service blocks on pages show nothing.  |
-| **Video**                                | "Host videos on Bunny Stream: the Transcripts area, uploads and the Bunny video widget."                        | Bunny Stream                                     | The feature reads as off. The **Transcripts** tab is hidden.                                     |
-| **YouTube**                              | "Show videos, playlists and live streams from your YouTube channel."                                            | YouTube channel                                  | The feature reads as off. The **YouTube** tab is hidden.                                         |
-| AI writing and transcription (no switch) | Transcribes video and writes pane drafts                                                                        | AssemblyAI                                       | The editor hides the three "Design with AI" cards when you add a pane. Transcription is refused. |
+| Feature                                  | What it does (text on the **Capabilities** panel)                                                               | Services it needs                                              | While a service is missing                                                                                                                   |
+| ---------------------------------------- | --------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Store**                                | "Sell products from your Shopify store: the product grid, the cart and checkout."                               | Shopify                                                        | The feature reads as off. The **Shopify** tab is hidden. Product blocks on pages show nothing.                                               |
+| **Bookings**                             | "Let visitors book a time for a service. Each booking is added to your Google Calendar and confirmed by email." | Google Calendar, Resend, and a booking time zone               | The feature reads as off. The **Bookings** tab is hidden. Service blocks on pages show nothing.                                              |
+| **Video**                                | "Host videos on Bunny Stream: the Transcripts area, uploads and the Bunny video widget."                        | Bunny Stream                                                   | The feature reads as off. The **Transcripts** tab is hidden.                                                                                 |
+| **YouTube**                              | "Show videos, playlists and live streams from your YouTube channel."                                            | YouTube channel                                                | The feature reads as off. The **YouTube** tab is hidden.                                                                                     |
+| AI writing and transcription (no switch) | Transcribes video and writes pane drafts                                                                        | AssemblyAI for transcription; Claude or AssemblyAI for writing | With neither key the editor hides the three "Design with AI" cards when you add a pane. Without the AssemblyAI key transcription is refused. |
 
 While a feature is off, its server routes and webhooks are refused too. Shopify's order messages are the exception: see the limit under [Switch a feature on](#switch-a-feature-on).
 
@@ -50,7 +50,8 @@ Resend counts as connected only when **Admin Email** and **Admin Email Name** ar
 1. As the main admin, open StoryKeep > **Advanced** (`/storykeep/advanced`).
 2. Scroll to **API Integrations**.
 3. Find the service's section:
-   - **AssemblyAI (Audio Intelligence)**
+   - **Claude (designs and copy)**
+   - **AssemblyAI (transcription)**
    - **Bunny Stream (Video)**
    - **Shopify (Commerce)**
    - **Resend (Transactional Email)**
@@ -90,7 +91,7 @@ While **Store** is off, Shopify's order messages to your site are accepted and t
 
 - The **Capabilities** panel shows the feature as on.
 - The feature's tab appears in StoryKeep: **Shopify**, **Bookings**, **Transcripts** or **YouTube**.
-- For AssemblyAI: in the page editor, adding a pane offers the "Design with AI" cards.
+- For Claude or AssemblyAI: in the page editor, adding a pane offers the "Design with AI" cards, and **Advanced > API Integrations** says which one writes designs and copy.
 
 ## The guides for each feature
 

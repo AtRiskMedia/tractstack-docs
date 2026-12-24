@@ -20,18 +20,24 @@ sources:
   - C-EDITOR-12
   - C-MODEL-16
   - fixes/01-A3
-needs: An AssemblyAI key on the site. All install modes.
-checked: 2026-12-13, branch four, from the code audit (not walked on a running site)
+needs: A Claude or AssemblyAI key on the site. All install modes.
+checked: 2026-12-24, branch llm (built, not released), from the code and its tests (not walked on a running site)
 ---
 
 **For:** site owners signed in as admin or editor.
 
 :::note[Needs]
 
-- **Service:** AssemblyAI. You need an AssemblyAI account and its API key.
-- **Who enters it:** the main admin, in StoryKeep under **Advanced > API Integrations > AssemblyAI (Audio Intelligence)**, field **API Key**. The **Set up AssemblyAI** guide there has the steps. The same key turns on video transcription. There is no switch for AI writing under **Capabilities**; the key alone turns it on.
-- **Without the key:** the three **Design with AI** cards are hidden and a notice shows in their place.
-- **What leaves the site:** your brief, design notes, colours and any text you paste go to AssemblyAI's language-model gateway when you generate. For a re-style, the pane's current HTML and CSS go too. When you save a page, the text of panes that still have a system name goes there to be named (see below).
+- **Service:** Claude or AssemblyAI. One key is enough.
+  - With a Claude key, designs and copy are written through your own Claude account.
+  - With no Claude key, they are written through AssemblyAI's language-model gateway.
+- **Who enters it:** the main admin, in StoryKeep under **Advanced > API Integrations**.
+  - **Claude (designs and copy)**, field **API Key**. The key is checked with Claude when you save: a key Claude does not accept is not stored. **Remove key** takes it away again.
+  - **AssemblyAI (transcription)**, field **API Key**. This key is needed for video transcription whichever service writes the text.
+- **Which is in use:** the line above the two sections says "Designs and copy are written by: Claude" (or AssemblyAI). A Claude key wins when both are set. A call that fails on Claude is not tried again on AssemblyAI.
+- There is no switch for AI writing under **Capabilities**; a key alone turns it on.
+- **Without either key:** the three **Design with AI** cards and the **Re-Color** and **Re-Style** buttons are hidden, and a notice shows in place of the cards.
+- **What leaves the site:** your brief, design notes, colours and any text you paste go to the service in use when you generate. For a re-style, the pane's current HTML and CSS go too. When you save a page, the text of panes that still have a system name goes there to be named (see below).
   :::
 
 Each call to the model is one request and one reply. Some steps make two or three calls in a fixed order. There is no chat assistant, and the model cannot act on the site. The reply becomes a pane you edit like any other. A pane is a section of a page.
@@ -44,7 +50,8 @@ Each call to the model is one request and one reply. Some steps make two or thre
 4. Choose **Write a prompt** and type the topic. For **Two-Column Grid**, write a brief for each column.
 5. To let AI pick the colours and layout, turn on **Style with AI** and fill **Design Notes** and **Customize Colors**. With it off, the site's plain default style is used.
 6. Click **✨ Generate Pane** (or **Create Pane**).
-7. Click **Save** in the editor header.
+7. If the reply held something a standard pane cannot keep, the editor first asks the model once more ("Fixing 3 things in the first draft."). If something is still lost, you see "The pane is ready, with these changes:" and a list. Click **Insert pane** to use it or **Try again** to go back. When nothing was lost, the pane is inserted at once.
+8. Click **Save** in the editor header.
 
 A two-column pane is one column on mobile and two from tablet width up.
 
@@ -60,12 +67,14 @@ Nothing checks that the words came back unchanged. Read the result.
 
 1. Click **Insert Pane here**, then **+ Design New**, then **Creative Design**.
 2. Fill **Topic / Content Brief**. **Design Notes (Optional)** and **Customize Colors** are optional.
-3. Click **Generate**. The result is shown as visitors will see it.
-4. Click **Accept** to add the pane, **Redo with same params** to try again, or **Cancel** to drop it.
-5. Set the links and images by hand. The model is told to use `#` for every link and a placeholder image for every picture. Hover each one, click its ✎ handle, and set it in the link panel or the image panel.
+3. Click **Generate**. The result is shown as visitors will see it. An amber list above it names anything that will be lost on the page or that the editor cannot reach later, for example "2 links or buttons sit inside a heading or list item. Their destination can't be set in the editor." Two things are put right for you and not listed: text outside a heading, paragraph or list item is put into a paragraph so you can edit it, and a paragraph that holds a link becomes a block with the link beside its words so you can set the link. Neither changes what a visitor sees.
+4. Click **Accept** to add the pane, **Redo with same params** to try again, or **Cancel** to drop it. You can accept a pane with warnings.
+5. Set the links and images by hand. A link whose destination the brief did not give points to `#`, and every picture is a placeholder. Hover each one, click its ✎ handle, and set it in the link panel or the image panel. A link's words cannot be changed there, only where it goes.
 6. Click **Save**.
 
 In a creative pane you can type into headings, paragraphs and list items. The layout itself changes only with **Re-Style** or a new pane.
+
+To paste HTML of your own, click **Want to write raw HTML yourself? Use Direct Inject.** The same check runs. If it finds something you see the list, with **Create anyway** and **Keep editing**. If an AI agent writes the HTML for you, give it the **Creative pane HTML** block from **Extend** first.
 
 :::caution[Not yet]
 Creative panes have no style panels, no **Magic Paths**, no **Impression** and no design library save or restyle.
@@ -76,37 +85,49 @@ Creative panes have no style panels, no **Magic Paths**, no **Impression** and n
 - **Standard pane:** click **Re-Color** on the pane bar. In **Re-Color Pane**, choose the colours and click **Apply Re-Color**. The words stay as they are.
 - **Creative pane:** click **Re-Style**. In **Refine Creative Pane**, describe the change. The reply replaces the whole pane.
 
-**Re-Style** sends the pane's images without their link to your uploaded files. Check every image after a re-style and set it again if needed.
+After a **Re-Style**, an image that kept its place in the pane keeps its uploaded file. An image the reply replaced or added is a placeholder: set it by hand.
 
-The **Re-Color** and **Re-Style** buttons show even with no key. Without a key the request fails with "assembly AI API key not configured".
+CSS you pasted with a pane is carried through a **Re-Style**. What a Tailwind class can say is rewritten as classes; what it cannot (an animation's keyframes, a pseudo-element, a selector that reaches another element) is kept as the pane's own CSS. If any of it is missing from the new version, the review lists it, for example "1 part of this pane's own CSS is not in the new version: the animation pulse-glow (@keyframes pulse-glow)".
+
+The **Re-Color** and **Re-Style** buttons are hidden when the site has no key.
 
 ## Edit the full prompt
 
 - In **Standard Layout**, **Two-Column Grid** and the design library copy step, turn on **Advanced: Edit Full Prompts**. **Master Template Mode** shows four boxes: **Shell System Prompt**, **Shell User Template**, **Copy System Prompt** and **Copy User Template**.
 - In **Creative Design**, turn on **Advanced: Edit Full Prompt** to see the **Master Prompt Template**.
 
-A custom creative template replaces the built-in rules entirely.
-
-:::caution[Not yet]
-In these boxes, the character pairs `$&` and `` $` `` in your own text are replaced with other text before sending. Avoid them in briefs and prompts.
-:::
+These boxes hold the role and the request. The rules that keep a pane storable and editable are sent with every request and cannot be edited out; in **Creative Design** you can read them under **Rules that are always sent (read only)**.
 
 ## Pane names on save
 
-When a page is saved and the AssemblyAI key is set, every pane that still has a system name (a name ending in a hyphen and four characters) and holds text is sent for a new title and slug. If anything goes wrong, the system names stay and the save goes on.
+When a page is saved and the site has a Claude or AssemblyAI key, every pane that still has a system name (a name ending in a hyphen and four characters) and holds text is sent for a new title and slug. If anything goes wrong, the system names stay and the save goes on.
 
 A name you chose yourself can be renamed too, if both its title and its slug end in a hyphen and four characters, such as "Meet-our-team" with slug `our-team`. Creative panes are never renamed this way.
 
 ## Check the result
 
-Read every AI pane before you save. These are not checked for you:
+Read every AI pane before you save. These are checked for you:
+
+- **Dropped styling and tags.** Anything the pane could not keep is listed before the pane is used.
+- **Cut-off replies.** A reply that stopped at the length limit is not used. You see "The reply was too long for this step, so nothing was used. Ask for less in one pane, or split it into two."
+
+These are not:
 
 - **Contrast.** The request asks for readable colours. Nothing measures them.
-- **Cut-off replies.** A reply that stopped at the length limit is accepted as if it were complete. Look at the end of the pane.
 - **Buttons.** A generated button has no action until you set one.
-- **Dropped styling.** Classes the editor does not know, and tags it does not keep, are dropped without a message.
+- **Your own words.** When AI styles your Markdown, nothing checks that the words came back unchanged.
 
-If a reply cannot be read as a design, the step stops with an error. "Could not compile the styles" means the creative pane's styles failed to build; try again.
+If a reply cannot be read as a design, the step stops with "The design came back in a form that could not be read. Try again." "Could not compile the styles" means the creative pane's styles failed to build; try again.
+
+## When a request fails
+
+- "The model declined this request. Reword it and try again."
+- "Claude rejected the API key. Check it under Advanced settings."
+- "Your Claude account is out of credit. Add credit with Claude, or remove the Claude key under Advanced settings to use AssemblyAI." The second half shows only when an AssemblyAI key is set.
+- "Claude is busy. Wait a minute and try again."
+- "No reply came back in time. Try again."
+
+Where the site writes through AssemblyAI, the messages name AssemblyAI.
 
 **New in Tract Stack 4.** A creative pane keeps its accessibility markup when it is shown to visitors:
 
@@ -116,7 +137,9 @@ If a reply cannot be read as a design, the step stops with an error. "Could not 
 
 Links to other sites get `rel="nofollow"`. Links written as a path, such as `/about`, do not. A link written with your own site's full address counts as another site, so write internal links as paths.
 
-Still removed on display: script, style and iframe tags, every `on…` event attribute, hand-written `hx-` attributes, `javascript:` addresses, `nav`, `main`, `header` and `footer` tags (their contents stay), and the `sizes`, `loading`, `tabindex` and `id` attributes. A creative pane made before Tract Stack 4 has no ARIA attributes stored; make it again from its HTML to get them.
+An inline `svg` icon is kept when it is made of `path` elements: the pane stores `viewBox` on the svg and `d` and `fill` on each path. Stroke attributes (`stroke`, `stroke-width`, `stroke-linecap`, `stroke-linejoin`, `fill-rule`, `clip-rule`) are turned into classes that say the same thing, so an outline icon is drawn as written. Other shapes (`circle`, `rect`, `line`, `g`) are removed on display and listed.
+
+Still removed on display: script, style and iframe tags, forms and form fields, every `on…` event attribute, hand-written `hx-` attributes, `javascript:` and `tel:` addresses, and the `sizes`, `loading`, `tabindex` and `id` attributes. `nav`, `main`, `header` and `footer` tags are turned into `div` when a pane is made, so their styling is kept; in a pane stored before this change they are removed on display and their contents stay. A creative pane made before Tract Stack 4 has no ARIA attributes stored; make it again from its HTML to get them.
 
 ## Related
 

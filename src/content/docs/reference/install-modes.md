@@ -63,7 +63,7 @@ Ports are recorded in `/home/t8k/etc/t8k-ports.conf`. See [Files and folders](/r
 - **Database.** The choice between a local SQLite file and a Turso database is made once, at setup. Turso addresses must end in `.turso.io`. StoryKeep cannot change the choice later, and there is no tool to move data between the two.
 - **Multi-site server.** Hostnames under the platform domains fixed in the code, such as `<id>.tractstack.com`, are matched by pattern. Any other hostname works only if it was registered when the site was set up. An unknown hostname falls back to the site `default`.
 - **Dedicated site.** The installer configures nginx only for `<domain>` and `*.<domain>`. A separate branded domain needs nginx and certificate work by hand.
-- **Sandbox.** It needs `PRIVATE_SANDBOX_SECRET` in the Astro `.env` and a matching `SANDBOX_SECRET` in the Go `.env`. AI in the sandbox needs the site's AssemblyAI key. The **Save** button in the sandbox does nothing: no save notice opens and no content is kept. See [Server settings](/reference/server-settings/).
+- **Sandbox.** It needs `PRIVATE_SANDBOX_SECRET` in the Astro `.env` and a matching `SANDBOX_SECRET` in the Go `.env`. AI in the sandbox needs the site's Claude or AssemblyAI key. The **Save** button in the sandbox does nothing: no save notice opens and no content is kept. See [Server settings](/reference/server-settings/).
 - **Version installed.** Every mode installs the latest `tractstack-go` from GitHub and the latest `astro-tractstack` from npm. The installer does not pin either. Astro and the site's other packages are installed at the versions that release of `astro-tractstack` names.
 
 :::caution[Known problem]

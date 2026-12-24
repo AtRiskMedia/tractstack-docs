@@ -15,7 +15,7 @@ sources:
   - fixes/02-A1
   - fixes/03-A2
 needs: A site you can sign in to as an admin or editor. All install modes. Setting the Site URL needs the main admin.
-checked: 2026-12-13, branch four, from the code audit (not walked on a running site)
+checked: 2026-12-24, branch llm (built, not released), from the code and its tests (not walked on a running site)
 ---
 
 **For:** site owners signed in as admin or editor.
@@ -26,8 +26,10 @@ checked: 2026-12-13, branch four, from the code audit (not walked on a running s
 1. Open the page in the editor.
 2. In the page bar, click **SEO Ready?** (or **Title: …**). The **Page SEO** panel opens. Adding `?seo` to the editor address opens it on load.
 3. Fill **Page Title**. 35 to 60 characters is marked valid; 70 is the most.
-4. Fill **Page Description**.
+4. Fill **Page Description**. The counter under the box shows its length against 155 characters.
+   - On a site with a Claude or AssemblyAI key, **Write from this page** writes it for you from the page's title and text. It replaces what is in the box; **Undo** puts the previous text back. The button is disabled until the page has some text.
 5. Add **Topics**. Pick existing topics or type new ones. Topics are shared across the site; visitors can search by them.
+   - After **Write from this page**, up to five topics are offered under **Suggested from this page**. Click the ones you want; none is added by itself.
 6. Set the **Social Share Image** (see below).
 7. Click **Apply Changes**.
 8. Click **Save** in the editor header.

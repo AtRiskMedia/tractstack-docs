@@ -16,12 +16,12 @@ sources:
   - C-ADAPT-11
   - C-MODEL-16
   - C-STORYKEEP-12
-needs: A site you can sign in to as an admin or editor. All install modes. The three AI cards need an AssemblyAI key.
+needs: A site you can sign in to as an admin or editor. All install modes. The three AI cards need a Claude or AssemblyAI key.
 checked: 2026-12-13, branch four, from the code audit (not walked on a running site)
 ---
 
 **For:** site owners signed in as admin or editor.
-**Needs:** nothing for most of this guide. The three **Design with AI** cards need an AssemblyAI key (see [Design a pane with AI](/guides/pages/design-with-ai/)).
+**Needs:** nothing for most of this guide. The three **Design with AI** cards need a Claude or AssemblyAI key (see [Design a pane with AI](/guides/pages/design-with-ai/)).
 
 A pane is a section of a page. A page shows its panes in order, top to bottom.
 
