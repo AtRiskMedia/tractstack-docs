@@ -69,7 +69,7 @@ No model calls tools, and no model decides what happens next.
 5. The editor reads the reply and keeps only paragraphs, headings, lists, links, buttons and inline emphasis. A level-1 heading becomes level 2. Levels 5 and 6 become level 4. Text that is not in a block is put in a paragraph. A wrapper such as `div` is removed and its text kept. An image, a form field or a `style` block is left out.
 6. Each class in the reply is checked against the editor's own list of style settings. A class that is not on the list is dropped.
 7. If something was dropped that the model could have avoided, the editor asks once more, telling the model what was wrong, and keeps the better of the two replies. There is never a third call.
-8. If something is still lost, you see it before the pane is used: "The pane is ready, with these changes:" and a list, with **Try again** and **Insert pane**. If nothing was lost, the pane is inserted at once.
+8. You see the pane before it is used: a picture of it, a list of anything still lost, and three choices, **Accept**, **Back to the prompt** and **Cancel**. Nothing joins the page until you accept. Re-Color shows the pane's own copy in the new design the same way, with **Apply design**.
 9. The result is a normal pane made of the editor's blocks. You change words, styles and buttons with the usual tools, then **Save**.
 
 The same path serves **Two-Column Grid**, turning your own Markdown into a styled section, **Re-Color**, and writing new copy into a saved design.
@@ -81,13 +81,13 @@ The same path serves **Two-Column Grid**, turning your own Markdown into a style
 3. The editor repairs what it can without loss: `header`, `nav`, `main` and `footer` become `div` so their styling survives, and an `h1` becomes an `h2`. An icon's stroke attributes become classes, so an inline `svg` icon made of `path` elements is drawn as written. Text outside a heading, paragraph or list item is put into a paragraph, and a paragraph that holds a link becomes a block with the link beside its words.
 4. The editor compiles CSS for that pane alone, with hashed class names.
 5. The server checks the pane with the same HTML filter visitors get, and says what will be lost or out of the editor's reach. If the model could have avoided any of it, the editor asks once more and keeps the better reply.
-6. You see the preview, with an amber list above it of anything still lost, then choose **Accept**, **Redo with same params** or **Cancel**.
+6. You see the preview, with an amber list above it of anything still lost, then choose **Accept**, **Back to the prompt** or **Cancel**.
 7. A link with no destination in the brief points to `#` and images are placeholders. You set them by hand. The list tells you how many links are waiting.
 8. When a visitor first asks for the pane, the server runs the stored HTML through its filter, then stores the clean result like any other pane's HTML.
 
 You can change a creative pane later by describing the change (**Re-Style**). An image that keeps its place in the pane keeps its uploaded file.
 
-HTML you paste yourself (**Direct Inject**) goes through the same repairs and the same check. If the check finds something, you see the list and choose **Create anyway** or **Keep editing**.
+HTML you paste yourself (**Paste HTML**) goes through the same repairs and the same check. If the check finds something, you see the list and choose **Create anyway** or **Keep editing**.
 
 ### New in Tract Stack 4: what the filter keeps
 
