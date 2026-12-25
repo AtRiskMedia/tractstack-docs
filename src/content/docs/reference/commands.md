@@ -37,25 +37,26 @@ When piped like this, the script downloads itself again and runs; the downloaded
 
 ```sh
 ./t8k-install.sh --quick [--examples] [--non-interactive]
-./t8k-install.sh --prod --domain <domain> [--challenge <domain>] [--examples] [--standby] [--non-interactive]
-./t8k-install.sh --multi --domain <domain> [--challenge <domain>] [--examples] [--standby] [--non-interactive]
-./t8k-install.sh --dedicated <site-id> --domain <domain> [--challenge <domain>] [--examples] [--standby] [--non-interactive]
+./t8k-install.sh --prod --domain <domain> [--challenge <domain>] [--redirect-domain <domain> ...] [--examples] [--standby] [--non-interactive]
+./t8k-install.sh --multi --domain <domain> [--challenge <domain>] [--redirect-domain <domain> ...] [--examples] [--standby] [--non-interactive]
+./t8k-install.sh --dedicated <site-id> --domain <domain> [--challenge <domain>] [--redirect-domain <domain> ...] [--examples] [--standby] [--non-interactive]
 ```
 
-| Flag                    | Effect                                                                                                                                                                                       |
-| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--quick`               | Developer copy in `~/t8k/`. No sudo, except to install missing tools on Debian 13 when you say yes. Refuses to run if `~/t8k` exists. Works on any system, and needs no terminal.            |
-| `--prod`                | Production single site, site id `default`. Debian only.                                                                                                                                      |
-| `--multi`               | Multi-site server, site id `default`. Debian only.                                                                                                                                           |
-| `--dedicated <site-id>` | Dedicated site. Debian only. The id is 3 to 12 characters: lowercase letters and digits, with `-` only between the first and the last, and not `default`.                                    |
-| `--domain <domain>`     | The site's domain: lowercase letters, digits, `-` and `.`.                                                                                                                                   |
-| `--challenge <domain>`  | Domain used as the DNS challenge alias when the certificate is issued.                                                                                                                       |
-| `--examples`            | Includes the example components (CodeHooks). Without it they are left out.                                                                                                                   |
-| `--standby`             | For a copy of a live site on another server. Skips the check that the domain reaches this server; the end-of-install check asks this server itself.                                          |
-| `--non-interactive`     | Skips the password prompt for the `t8k` user. Also lets a production install run as root. With `--quick` (the Docker image uses it) the Go server listens on `0.0.0.0:8080` in release mode. |
-| `--help`, `-h`          | Prints the usage text.                                                                                                                                                                       |
+| Flag                         | Effect                                                                                                                                                                                       |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--quick`                    | Developer copy in `~/t8k/`. No sudo, except to install missing tools on Debian 13 when you say yes. Refuses to run if `~/t8k` exists. Works on any system, and needs no terminal.            |
+| `--prod`                     | Production single site, site id `default`. Debian only.                                                                                                                                      |
+| `--multi`                    | Multi-site server, site id `default`. Debian only.                                                                                                                                           |
+| `--dedicated <site-id>`      | Dedicated site. Debian only. The id is 3 to 12 characters: lowercase letters and digits, with `-` only between the first and the last, and not `default`.                                    |
+| `--domain <domain>`          | The site's domain: lowercase letters, digits, `-` and `.`.                                                                                                                                   |
+| `--challenge <domain>`       | This server's challenge domain: where the certificate of a name whose DNS is elsewhere is validated. Sets it on a server that has none; refused when the server has another.                 |
+| `--redirect-domain <domain>` | A redirect domain of the site: a name that only sends the visitor to the site's domain. May be given more than once. Production modes only.                                                  |
+| `--examples`                 | Includes the example components (CodeHooks). Without it they are left out.                                                                                                                   |
+| `--standby`                  | For a copy of a live site on another server. Skips the check that the domain reaches this server; the end-of-install check asks this server itself.                                          |
+| `--non-interactive`          | Skips the password prompt for the `t8k` user. Also lets a production install run as root. With `--quick` (the Docker image uses it) the Go server listens on `0.0.0.0:8080` in release mode. |
+| `--help`, `-h`               | Prints the usage text.                                                                                                                                                                       |
 
-`--dedicated`, `--domain` and `--challenge` take their value as the next word or as `--flag=value`.
+`--dedicated`, `--domain`, `--challenge` and `--redirect-domain` take their value as the next word or as `--flag=value`.
 
 With no flags, the installer asks. The first menu offers "1) Quick Install (for local development)" and "2) Production Install (to set up a live server)". The second offers "1) Production single-tenant", "2) Production multi-tenant" and "3) Dedicated site". An answer that is not on a menu is asked for again. It also asks whether to include the example components.
 
@@ -66,6 +67,56 @@ On Debian 13 an install, quick or production, first offers to install the tools 
 A quick install checks for: Go 1.26.10 or later, `node`, `git`, `npm`, `pnpm`, `python3` and the Python package `bs4`. It does not check the Node version or for a C compiler. See [Required versions](#required-versions).
 
 A production install ends by printing a one-time setup code. The site's first-run form asks for it.
+
+## Domains of a site
+
+`t8k-domains.sh` shows and changes the names of one installed site. It is in `/usr/local/lib/t8k/` with the other scripts and runs as root.
+
+```sh
+sudo /usr/local/lib/t8k/t8k-domains.sh site <site-id>
+sudo /usr/local/lib/t8k/t8k-domains.sh site <site-id> --redirect-domain <domain> [--redirect-domain <domain> ...]
+sudo /usr/local/lib/t8k/t8k-domains.sh site <site-id> --no-redirect-domains
+sudo /usr/local/lib/t8k/t8k-domains.sh site <site-id> --rewrite-nginx
+sudo /usr/local/lib/t8k/t8k-domains.sh site <site-id> --verify
+sudo /usr/local/lib/t8k/t8k-domains.sh site <site-id> --check <domain> [--check <domain> ...]
+sudo /usr/local/lib/t8k/t8k-domains.sh site <site-id> --promote <domain>
+```
+
+| Form                         | Effect                                                                                                                                                                                                                                                                              |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `site <site-id>` alone       | Shows the site's domain, its redirect domains, whether each points at this server and answers, and the names and last day of its certificate. Changes nothing. `main` stands for `site default`.                                                                                    |
+| `--redirect-domain <domain>` | Sets the site's redirect domains. The names given are the whole new list: one command adds, removes and replaces.                                                                                                                                                                   |
+| `--no-redirect-domains`      | The site has no redirect domain.                                                                                                                                                                                                                                                    |
+| `--rewrite-nginx`            | Writes the site's own nginx file again from the installer, after showing the difference and asking. May be given with a change of the redirect domains.                                                                                                                             |
+| `--check <domain>`           | Says what a name needs to be a name of the site (its certificate record, where it points) and whether it has it. May be given more than once. Ends with an error when a name is not ready. Changes nothing.                                                                         |
+| `--verify`                   | Checks everything about the site's names (nginx files, `site.env`, the certificate and its renewal, whether the site and its redirect domains answer) and ends with an error when a check fails. Changes nothing.                                                                   |
+| `--promote <domain>`         | Makes a redirect domain the site's domain; the old domain becomes a redirect domain. Says what that changes and asks, then queues the work for the build concierge and follows it to its end. See [Change a site's domain](/guides/site/redirect-domains/#change-the-sites-domain). |
+| `--standby`                  | The site's names point at another server: where they point is not asked.                                                                                                                                                                                                            |
+| `--non-interactive`          | Asks nothing.                                                                                                                                                                                                                                                                       |
+
+```sh
+sudo /usr/local/lib/t8k/t8k-domains.sh server
+sudo /usr/local/lib/t8k/t8k-domains.sh server --challenge-domain <domain>
+```
+
+`server` alone shows this server's challenge domain; `--challenge-domain` sets it. `sudo /usr/local/lib/t8k/t8k-domains.sh server --sudo-rights` writes the sudo rights the installer gives the `t8k` user today, for a server installed before one of them existed: the wizard in StoryKeep ([Add a redirect domain](/guides/site/redirect-domains/)) needs the one that lets the build concierge run a domains job. See [A name whose DNS is elsewhere](/guides/operate/certificates-and-dns/#a-name-whose-dns-is-elsewhere).
+
+A change runs in this order: the names are checked, the certificate is ordered for the domain and every redirect domain, the redirects file is written and nginx tested and reloaded, `site.env` is written, and each redirect domain is asked for its redirect. If nginx refuses, the old file is put back and nothing else changes. What a run replaces is kept in `/home/t8k/removed/domains-<site>-<time>/`. See [Redirect domains](/guides/operate/certificates-and-dns/#redirect-domains).
+
+One tenant of a multi-tenant site has the same verbs for its own names, after `tenant <tenant>`:
+
+```sh
+sudo /usr/local/lib/t8k/t8k-domains.sh site <site-id> tenant <tenant>
+sudo /usr/local/lib/t8k/t8k-domains.sh site <site-id> tenant <tenant> --redirect-domain <domain> [--redirect-domain <domain> ...]
+sudo /usr/local/lib/t8k/t8k-domains.sh site <site-id> tenant <tenant> --no-redirect-domains
+sudo /usr/local/lib/t8k/t8k-domains.sh site <site-id> tenant <tenant> --check <domain> [--check <domain> ...]
+sudo /usr/local/lib/t8k/t8k-domains.sh site <site-id> tenant <tenant> --promote <domain>
+sudo /usr/local/lib/t8k/t8k-domains.sh site <site-id> tenant <tenant> --forget
+```
+
+They are refused on a site that is not multi-tenant and for a tenant the site does not hold as active. A tenant's names are recorded in `/home/t8k/sites/<site-id>/tenant-domains/<tenant>.env`; they have an nginx file of their own, `t8k-<site-id>-tenant-<tenant>.conf`, and a certificate of their own, handed to `/home/t8k/sites/<site-id>/certs/tenants/<tenant>/`. The site's own nginx files, certificate and `site.env` are never touched by a tenant's change. `--promote` for a tenant builds nothing and runs at once: it stops the site's Go server, registers the tenant under its new domain (`tractstack-go --set-tenant-domain <tenant>=<domain>`), writes the tenant's record and nginx file, starts the Go server and asks the tenant's site under its new domain; a failure puts back what was replaced. The tenant's first address, `<tenant>.<the site's domain>`, then redirects and stays in the list. `--forget` takes everything of a tenant's own names off the server (its nginx file, its certificate, its record), moving each to `/home/t8k/removed/`; it asks first, because a tenant on a domain of its own stops answering there. `--rewrite-nginx`, `--verify` and `--standby` are about a whole site and are not taken with `tenant`.
+
+A promote runs in three turns. The script checks the name, orders the certificate under its new name and writes the frontend's address of the Go server. The build concierge builds the frontend. The script then stops the Go server, moves its registered domains and `SITE_URL` (`tractstack-go --set-domain <old>=<new>`), writes `site.env` and both nginx files, starts the servers and asks the site under its new domain. A failure before the last turn leaves the site as it was; a failure in it puts back everything that was replaced, and the concierge puts the previous build back. Between the turns the script keeps what it needs in `/etc/t8k/domains/<site>/`; a folder left there means a promote stopped half-way, and no other is started until it is looked at.
 
 ## After a developer copy install
 

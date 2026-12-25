@@ -48,12 +48,12 @@ Read these before you start.
 
 A clean Debian 13 has none of the tools a site needs, and its own Go (1.24) and Node.js (20) packages are too old. On Debian 13 the installer therefore starts by listing what is missing and asking "Install these now? [y/N]". It installs nothing without a yes typed at the terminal: with `--non-interactive` it lists what is missing, installs none of it, and the check below stops the run. It installs only what is missing or too old, and leaves alone every tool the server already has in a new enough version:
 
-- **Debian packages**, with `apt-get`: `git`, `curl`, `ca-certificates`, `tar`, `openssl`, `cron`, `build-essential`, `python3`, `python3-bs4`, `nginx`.
+- **Debian packages**, with `apt-get`: `git`, `curl`, `ca-certificates`, `tar`, `openssl`, `cron`, `bind9-dnsutils`, `build-essential`, `python3`, `python3-bs4`, `nginx`.
 - **Go**, the version the installer requires, from `https://go.dev/dl/`, unpacked into `/usr/local/go`. A Go already in that folder is replaced. `go` and `gofmt` are linked in `/usr/local/bin`. Only on amd64 and arm64.
 - **Node.js 26**, from NodeSource's packages. Their set-up script adds `deb.nodesource.com` to the server's package sources.
 - **pnpm**, the latest release, with `npm install -g`.
 
-If you answer no, nothing is installed, and the check below reports what is missing. If a step fails, the installer stops and names it; what it had installed stays, and you can run it again. On any other system, Ubuntu included, the installer installs no tools: install them yourself. A quick install on Debian 13 is offered the same, without `openssl`, `cron` and `nginx`.
+If you answer no, nothing is installed, and the check below reports what is missing. If a step fails, the installer stops and names it; what it had installed stays, and you can run it again. On any other system, Ubuntu included, the installer installs no tools: install them yourself. A quick install on Debian 13 is offered the same, without `openssl`, `cron`, `bind9-dnsutils` and `nginx`.
 
 The installer needs `sudo` itself, and a user who may use it. As root on a server that has neither:
 
@@ -118,9 +118,9 @@ After it has created the `t8k` user, the installer checks once more that `t8k` c
    ./t8k-install.sh --dedicated shop --domain example.com
    ```
 
-   `--domain example.com` and `--domain=example.com` are both accepted; so are `--dedicated` and `--challenge` in either form.
+   `--domain example.com` and `--domain=example.com` are both accepted; so are `--dedicated`, `--challenge` and `--redirect-domain` in either form.
 
-   Other flags: `--examples` includes the example components (CodeHooks); without it they are left out. `--challenge <domain>` passes a DNS challenge alias to acme.sh. `--non-interactive` asks no questions. `--standby` is for a copy of a live site on another server: it skips the check that the domain reaches this server.
+   Other flags: `--examples` includes the example components (CodeHooks); without it they are left out. `--challenge <domain>` names the server's challenge domain, where the certificate of a name whose DNS is elsewhere is validated (see [A name whose DNS is elsewhere](/guides/operate/certificates-and-dns/#a-name-whose-dns-is-elsewhere)). `--redirect-domain <domain>` gives the site a redirect domain, a name that only sends the visitor to the site's domain; give it once for each (see [Redirect domains](/guides/operate/certificates-and-dns/#redirect-domains)). `--non-interactive` asks no questions. `--standby` is for a copy of a live site on another server: it skips the check that the domain reaches this server.
 
 5. **Answer the prompt.** On a new server an interactive install asks you to set a password for the `t8k` user ("Please set a password for the 't8k' user"). On a Debian 13 that lacks tools it first asks "Install these now? [y/N]". Nothing else is asked while it works.
 
@@ -203,7 +203,7 @@ Ports: the first site's Go server takes port 10000 and its Astro server port 200
 
 Each site's Go server, Astro server and build run in a box of their own: of everything under `/home` they see only their own site's folders (the Go server also the shared `/home/t8k/state` and, read-only, `/home/t8k/log`), they cannot see another site's processes, and they cannot use `sudo`. The Astro server sees only the site's frontend folder, read-only. See [The build system](/how-it-works/build-system/).
 
-The nginx site redirects HTTP to HTTPS, and `www.<domain>` to `<domain>`. It serves `/media/` with a 30-day cache. Uploaded SVG files, and HTML or SVG under `/custom/`, are sent with `Content-Security-Policy: sandbox`.
+The nginx site file is the installer's own: it is written whole, at install and again by `t8k-domains.sh` whenever it has to be, so do not edit it by hand. It redirects HTTP to HTTPS, and `www.<domain>` to `<domain>`. A site's redirect domains are in a second file beside it, `t8k-<site>-redirects.conf`. It serves `/media/` with a 30-day cache. Uploaded SVG files, and HTML or SVG under `/custom/`, are sent with `Content-Security-Policy: sandbox`.
 
 The Go and Astro services restart 5 seconds after they stop, and give up after 10 starts in 5 minutes.
 

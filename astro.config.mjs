@@ -149,6 +149,7 @@ export default defineConfig({
             { slug: "guides/site/site-url-language-and-structured-data" },
             { slug: "guides/site/features-and-services" },
             { slug: "guides/site/staff-accounts" },
+            { slug: "guides/site/redirect-domains" },
             { slug: "guides/site/google-analytics" },
           ],
         },
