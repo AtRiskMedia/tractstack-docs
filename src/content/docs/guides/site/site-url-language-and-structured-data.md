@@ -103,7 +103,7 @@ A field you leave empty is left out. No default text is filled in. The `Organiza
 :::caution[Not yet]
 
 - Only `WebSite`, `WebPage` and `Organization` are written. There is no `Article`, `BreadcrumbList`, `Product` or `VideoObject`, no search action, and no dates or language in the block.
-- A context page has no description or image of its own. Its `WebPage` item has a name and an address only.
+- Since 2.17.0 a context page that has a description of its own carries it in its `WebPage` item. One without has a name and an address only.
 - A `mailto:` social link is not listed among your profiles.
 - `/privacy`, `/terms`, the maintenance page, the not-found page, StoryKeep, the editors and `/sandbox` carry no structured data.
   :::

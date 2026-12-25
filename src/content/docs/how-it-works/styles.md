@@ -98,7 +98,7 @@ Full list: [Limits](/reference/limits/).
 - Version: brand key `STYLES_VER`; pages link `/media/css/frontend.css?v=<STYLES_VER>` and `/media/css/custom.css?v=<STYLES_VER>`. Before a site is set up, both come from `/styles/`.
 - StoryKeep: `/media/css/storykeep.css` (copied from the package's `templates/css/storykeep.css`), chosen in `templates/src/layouts/Layout.astro`.
 - Creative panes: Astro `POST /api/css` (10 MB limit), class prefix `t8k-`, editor snapshots at `xs`, `md` 801 px, `xl` 1367 px.
-- Breakpoints: `tailwind.config.cjs`. Editor style settings: 152 class settings in 32 panels.
+- Breakpoints: `tailwind.config.cjs`. Editor style settings: 152 keys in the class table (`utils/compositor/tailwindClasses.ts`), 112 of them offered, in 32 panels. A value is offered only when it is a real Tailwind class that the editor's prebuilt stylesheet (`storykeep.css`) holds for phones, tablet and desktop; a test fails otherwise. One function, `classNameFor`, turns a key and a value into a class for the editor, the save, the parser and the design library. No key is removed from the table, because a stored pane's class string is rebuilt from its keys and values at every save.
   :::
 
 ## Related

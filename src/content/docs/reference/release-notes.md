@@ -47,9 +47,9 @@ Each change below has been built and checked by tests. None has yet been run on 
 
 The full list of changes is in `CHANGELOG.md` in the `astro-tractstack` repository: https://github.com/AtRiskMedia/astro-tractstack
 
-## After Tract Stack 4: built, not yet released
+## 2.15.0
 
-These changes are on the `llm` branches of `tractstack-go` and `astro-tractstack`. They are checked by tests and by calls to the real services on a development copy. They are in no release yet, and the two halves must be installed together.
+Released 2026-12-24. `tractstack-go` and `astro-tractstack` must be upgraded together.
 
 | Change                       | What you see                                                                                                                                                                                                                                                                                                                                                                               |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -64,6 +64,46 @@ These changes are on the `llm` branches of `tractstack-go` and `astro-tractstack
 | Extend                       | The guide has a new block, "Creative pane HTML", for an agent that writes HTML to paste into a creative pane                                                                                                                                                                                                                                                                               |
 
 For anyone calling the HTTP API: `POST /api/v1/aai/aai` is gone. `POST /api/v1/llm/generate` replaces it, with `system` and `user` in place of `input_text` and `prompt`, and no model name or temperature. See [HTTP API](/reference/http-api/).
+
+## 2.17.0
+
+Released 2026-12-25. `tractstack-go` and `astro-tractstack` must be upgraded together.
+
+### Fixed
+
+| Change                                   | Before                                                                                                                                 | Now                                                                                                                                           |
+| ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| A creative pane's CSS stays in its pane  | Every creative pane on a page shared its class names, so a later pane's rule could switch off an earlier pane's tablet or desktop rule | Each pane's CSS applies inside that pane only, on the live page and in the editor. See [Design a pane with AI](/guides/pages/design-with-ai/) |
+| The editor's previews of a creative pane | A media query that is not about width was left out, and an animation could be cut                                                      | Each preview is what a screen of that width applies                                                                                           |
+| A sentence around a model's reply        | A tag named in the sentence could swallow the pane's outer element, with nothing reported                                              | The sentence is cut off before the reply is read                                                                                              |
+| Re-Style                                 | It could lose a link's action, and a long pane's reply was cut off at 8,000 tokens                                                     | A link or button that kept its place keeps what it does; the limit is 20,000 tokens                                                           |
+| Text made editable when a pane is made   | Lines that a column or a grid kept apart could be joined into one                                                                      | Each loose piece of text gets a paragraph of its own                                                                                          |
+| A phone link in a creative pane          | Removed; the number was left as plain text                                                                                             | Served. Write it as `tel:` and the number                                                                                                     |
+| A 1px border on a standard pane          | Written with a class name Tailwind does not have; it drew nothing                                                                      | Drawn                                                                                                                                         |
+| Negative margins in the editor           | A negative margin moved the element on the live page and not in the editor                                                             | The editor draws it as the page does                                                                                                          |
+| Editing text around a link               | Editing the words of a heading or list item that held a link left the link dead for visitors                                           | The link is saved as it was. A link already stored that way is repaired the next time its pane is edited or saved                             |
+| The ✎ handle of a link                   | Clicking it followed the link and left the editor                                                                                      | It opens the link panel                                                                                                                       |
+| Lists in the page text a model reads     | A bullet list was written as numbers                                                                                                   | Bullets for bullets, numbers for numbers                                                                                                      |
+
+### New
+
+| Change                       | What you see                                                                                                                                                                                                                                                                                                                                                                                |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Links inside text            | In a creative pane a link, button or image may sit inside a heading, a paragraph or a list item, and has its ✎ handle there. The link panel has a **Label** field for the words of a link or button                                                                                                                                                                                         |
+| What made a pane             | The **ID** panel of a pane shows which step made it, with which model and when, and the steps before that. Shown to signed-in admins and editors only. See [How panes work](/how-it-works/panes/)                                                                                                                                                                                           |
+| Search & Share               | **Content > Search & Share** lists every page and context page with its description, share image and topics and what is missing. **Write missing descriptions** writes a draft for every page with none; **Make missing cards** draws a share image for every page with none. Nothing is saved until you accept it. See [Search and share details](/guides/pages/search-and-share-details/) |
+| Context pages                | A context page can have a description and a share image of its own                                                                                                                                                                                                                                                                                                                          |
+| One social card for the site | **Branding > SEO & Open Graph > Social card** sets the colours of every title card and whether the logo is drawn on it. The sample there and the card in the **Page SEO** panel are the drawn card itself                                                                                                                                                                                   |
+
+### Changed
+
+| Change                                     | Before                                                                                | Now                                                                                                             |
+| ------------------------------------------ | ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| What the editor's style panels offer       | 152 settings, some of which the editor could not draw                                 | 112. A pane that already uses one of the others keeps it. See [Write and style](/guides/pages/write-and-style/) |
+| The Page SEO panel's title card            | Each page chose its own two colours                                                   | The site's social card design                                                                                   |
+| A creative pane stores only what is served | An element or attribute the page would remove was stored and removed at every request | It is left out when the pane is made, and named in the amber list as before                                     |
+
+For anyone calling the HTTP API: `POST /api/v1/fragments/ast-check` also answers `tree`; `PUT /api/v1/nodes/storyfragments/:id/seo` and `PUT /api/v1/nodes/panes/:id/seo` are new; a pane save takes `meta`; `POST /api/v1/recipes/run-section` also answers `vendor` and `model`. See [HTTP API](/reference/http-api/). Two tables are new, `pane_meta` and `pane_details`; both are made when the backend starts.
 
 ## Names
 

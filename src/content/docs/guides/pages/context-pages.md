@@ -56,7 +56,7 @@ On **Manage Content > Panes**, context pages are listed as unused, because no pa
 
 :::caution[Not yet]
 
-- A context page has no description or share image of its own. Its description is the site's **Open Graph Description**. Its structured data has a name and address only.
+- Since 2.17.0 a context page can have a description of its own. Set it in **Content > Search & Share**, where every context page is listed with the pages. Until it has one, its description is the site's **Open Graph Description**. A context page has no topics. It can also have a share image of its own: **Make missing cards** on the same screen draws a card with its title. Until it has one it shows the site's.
 - A context page cannot be shown or hidden by a visitor's answers: **Magic Paths** is not offered on context panes.
 - A context page is always exactly one pane.
   :::

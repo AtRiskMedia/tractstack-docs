@@ -78,8 +78,8 @@ The same path serves **Two-Column Grid**, turning your own Markdown into a style
 
 1. You choose the **Creative Design** card and write a brief.
 2. The model replies with HTML and Tailwind classes. Its system message carries the rules of a creative pane: which tags reach the page, and where text, links and images must sit for the editor to reach them.
-3. The editor repairs what it can without loss: `header`, `nav`, `main` and `footer` become `div` so their styling survives, and an `h1` becomes an `h2`. An icon's stroke attributes become classes, so an inline `svg` icon made of `path` elements is drawn as written. Text outside a heading, paragraph or list item is put into a paragraph, and a paragraph that holds a link becomes a block with the link beside its words.
-4. The editor compiles CSS for that pane alone, with hashed class names.
+3. The editor repairs what it can without loss: `header`, `nav`, `main` and `footer` become `div` so their styling survives, and an `h1` becomes an `h2`. An icon's stroke attributes become classes, so an inline `svg` icon made of `path` elements is drawn as written. Text outside a heading, paragraph or list item is put into a paragraph, each loose piece into one of its own. Until 2.17.0 a paragraph that held a link was also made a block with the link beside its words; the editor now reaches a link inside text, so that repair is gone. Before any of this, a model's reply is cut down to its section: a sentence the model wrote before or after it is dropped (new in 2.17.0).
+4. The editor compiles CSS for that pane alone, with hashed class names. When the pane is served, and when the editor mounts it, every rule is rewritten to apply inside that pane only (new in 2.17.0), so one pane's CSS cannot reach another pane or the page around it.
 5. The server checks the pane with the same HTML filter visitors get, and says what will be lost or out of the editor's reach. If the model could have avoided any of it, the editor asks once more and keeps the better reply.
 6. You see the preview, with an amber list above it of anything still lost, then choose **Accept**, **Back to the prompt** or **Cancel**.
 7. A link with no destination in the brief points to `#` and images are placeholders. You set them by hand. The list tells you how many links are waiting.
@@ -98,7 +98,7 @@ With `astro-tractstack` 2.13.0 and the matching backend, the filter keeps more o
 - An image's `srcset` is kept when every address in it is a path or an http(s) address.
 - `rel="nofollow"` is added only to links that name a host. Links to your own pages written as paths (`/about`) are followable.
 
-Still removed: `script`, `style` and `iframe` tags; every `on...` event attribute; `hx-*` attributes written by hand; `javascript:` addresses. Not kept: `sizes`, `loading`, `tabindex`, `type` on buttons, and `id`. The filter removes the tags `nav`, `main`, `header` and `footer` and keeps their contents; the editor now turns them into `div` before the pane is stored, so this only affects panes stored earlier.
+Still removed: `script`, `style` and `iframe` tags; every `on...` event attribute; `hx-*` attributes written by hand; `javascript:` addresses. A `tel:` address is served since 2.17.0. Not kept: `sizes`, `loading`, `tabindex`, `type` on buttons, and `id`. Since 2.17.0 the pane itself stores only what is served: the check sends back the tree with every removed element and attribute taken out, and the editor stores that tree. `type` is stored on a list or list item and `value` on a list item, where they are served; `placeholder` is not stored. A link is never taken out: one whose address is not served is stored with `#` and reported as having no destination yet. The filter removes the tags `nav`, `main`, `header` and `footer` and keeps their contents; the editor now turns them into `div` before the pane is stored, so this only affects panes stored earlier.
 
 A creative pane made before this release has no `role` or ARIA attributes stored. Make it again from its HTML to get them. A link written with your site's full address (`https://your-site/...`) counts as external and gets `nofollow`.
 
@@ -143,7 +143,7 @@ When you save, panes that still carry a system-made name get a title and an addr
 - Which panes a visitor sees. Show-or-hide rules are set by hand.
 - Which moments matter. You mark them.
 - Where links go and which images appear in a creative pane.
-- The social image of a page. The description and topics are written only when you click **Write from this page**, and saved only when you apply them.
+- The social image of a page. The description and topics are written only when you click **Write from this page**, or, since 2.17.0, **Write missing descriptions** on the Search & Share screen, which runs the same writer for every page with none. Either way they are saved only when you accept them. On that screen the page's text comes from its stored panes, in the page's order; in the page's own panel it comes from the open editor. The two were compared on three pages and gave descriptions of the same kind.
 
 ## Where your text goes
 
@@ -176,7 +176,7 @@ The word Claude is AssemblyAI when that is the service in use.
 - There is no assistant, no chat and no model that uses tools.
 - The model is asked for readable colour contrast. Nothing checks the result.
 - An inline `svg` icon keeps only `path` elements, with `viewBox`, `d` and `fill`. Other shapes are removed on display.
-- A creative pane cannot be changed in structure in the editor. What the check reports (a link inside a heading or list item, a form that was removed) can only be fixed by generating or pasting the pane again. Text outside a heading, paragraph or list item, and a link inside a paragraph, are put right when the pane is made.
+- A creative pane cannot be changed in structure in the editor. What the check reports (a form that was removed) can only be fixed by generating or pasting the pane again. Text outside a heading, paragraph or list item is put right when the pane is made. Since 2.17.0 a link, button or image inside a heading, paragraph or list item is nothing to report: the editor gives it a handle there.
 - A refined pane keeps the CSS you pasted with the original. The model returns what Tailwind classes cannot express in a style block, which is stored as the pane's own CSS. The editor then compares the pane's CSS before and after: an animation, a pseudo-element, a condition such as a reduced-motion query, or a rule that styles one element from another that is in the old CSS and not in the new is tried for once more, and listed if it is still missing.
 - When the AI styles your own Markdown, nothing checks that your words came back unchanged.
 - A second try costs one more generation. It happens only when the first reply had faults the model could have avoided.
@@ -189,7 +189,8 @@ Full list: [Limits](/reference/limits/).
 - Standard pane parser: `aiPaneParser.ts` (`parseAiCopyHtml`, `parseAiPane`). Both return the pane and a report of what was repaired and what was lost (`ingestReport.ts`). Kept tags: `ul ol li h2 h3 h4 p span em strong button a`. Classes are looked up at three breakpoints (no prefix, `md:`, `xl:`).
 - Prompts: `constants/prompts.json`. Each has a role, a request, and the name of a shared rule text (`rules.standard`, `rules.container`, `rules.shell`, `rules.creative`). Tests check that what the rules allow is what the parser keeps.
 - Second try: `generateChecked` in `aiGeneration.ts`.
-- Creative pane: stored as `htmlAst` (`css`, `viewportCss`, `tree`, `editableElements`); CSS from `POST /api/css`; served through a bluemonday policy in `hast_renderer.go`. Check before use: `POST /api/v1/fragments/ast-check` (`hast_check.go`), which finds what is removed by running the real policy.
+- What made a pane: `pane_meta`, key `made`, written by the editor on accept (`utils/compositor/paneMade.ts`) and sent with the pane's save; read by `PaneRepository.FindMeta` only, and sent to a signed-in admin or editor in the two editor payloads (`handlers.withPaneMeta`). Every generation step reports the vendor and model of each reply through `callLLM`'s `onReply`.
+- Creative pane: stored as `htmlAst` (`css`, `viewportCss`, `tree`, `editableElements`); CSS from `POST /api/css`; served through a bluemonday policy in `hast_renderer.go`. Check before use: `POST /api/v1/fragments/ast-check` (`hast_check.go`), which finds what is removed by running the real policy and returns the tree as served. What a creative pane can hold (editable tags, stored attributes, icon attributes, ARIA names, link schemes) is written once, in `pane_contract.json`, which the backend embeds and the editor carries a copy of.
 - Text calls: `POST /api/v1/llm/generate`, answered by `LLMService` (`llm_service.go`): Claude through the official Go SDK, AssemblyAI's gateway over HTTP. The model is chosen on the server: `claude-sonnet-5-5` on Claude.
 - Recipe call: `POST /api/v1/recipes/run-section`, once per section. Stale check: `POST /api/v1/recipes/input-hashes` (up to 500 sections, no model call).
 - Keys: `CLAUDE_API_KEY` and `AAI_API_KEY` per site. The browser sees `HAS_LLM` (designs and copy can be written) and `HAS_AAI` (the AssemblyAI key is set, which transcription needs).

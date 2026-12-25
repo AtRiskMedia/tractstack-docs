@@ -39,25 +39,27 @@ A site marked Turso with a missing URL or token fails to start. It does not fall
 
 ## Content
 
-| Table                     | Holds                                                                                                                            |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `tractstacks`             | Groups of pages. Internal; there is no screen for them                                                                           |
-| `storyfragments`          | Pages. Slug is unique. Also `social_image_path`, `tailwind_background_colour`, `menu_id`, `tractstack_id`                        |
-| `panes`                   | Panes (sections of a page). Slug is unique. Also `options_payload`, `is_context_pane`, `pane_type`                               |
-| `storyfragment_panes`     | Which panes are on which page; `weight` is the order                                                                             |
-| `markdowns`               | The text of panes                                                                                                                |
-| `menus`                   | Menus                                                                                                                            |
-| `beliefs`                 | Questions a visitor can answer                                                                                                   |
-| `epinets`                 | Funnels                                                                                                                          |
-| `files`                   | Uploaded images                                                                                                                  |
-| `file_panes`              | Which files a pane uses                                                                                                          |
-| `resources`               | Records of your own content types: `id`, `title`, `slug` (unique), `category_slug`, `oneliner`, `options_payload`, `action_lisp` |
-| `file_resources`          | Which files a resource uses                                                                                                      |
-| `storyfragment_topics`    | Topics                                                                                                                           |
-| `storyfragment_has_topic` | Which topics a page has                                                                                                          |
-| `storyfragment_details`   | Page descriptions                                                                                                                |
-| `storyfragment_meta`      | Page values by key. Keys in use: `striping` (public), `story` (admins and editors only)                                          |
-| `redirects`               | `New in 4`. Old page slugs and where they now lead: `from_slug` (unique), `to_slug`, `created_at`                                |
+| Table                     | Holds                                                                                                                                                            |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tractstacks`             | Groups of pages. Internal; there is no screen for them                                                                                                           |
+| `storyfragments`          | Pages. Slug is unique. Also `social_image_path`, `tailwind_background_colour`, `menu_id`, `tractstack_id`                                                        |
+| `panes`                   | Panes (sections of a page). Slug is unique. Also `options_payload`, `is_context_pane`, `pane_type`                                                               |
+| `storyfragment_panes`     | Which panes are on which page; `weight` is the order                                                                                                             |
+| `markdowns`               | The text of panes                                                                                                                                                |
+| `menus`                   | Menus                                                                                                                                                            |
+| `beliefs`                 | Questions a visitor can answer                                                                                                                                   |
+| `epinets`                 | Funnels                                                                                                                                                          |
+| `files`                   | Uploaded images                                                                                                                                                  |
+| `file_panes`              | Which files a pane uses                                                                                                                                          |
+| `resources`               | Records of your own content types: `id`, `title`, `slug` (unique), `category_slug`, `oneliner`, `options_payload`, `action_lisp`                                 |
+| `file_resources`          | Which files a resource uses                                                                                                                                      |
+| `storyfragment_topics`    | Topics                                                                                                                                                           |
+| `storyfragment_has_topic` | Which topics a page has                                                                                                                                          |
+| `storyfragment_details`   | Page descriptions                                                                                                                                                |
+| `storyfragment_meta`      | Page values by key. Keys in use: `striping` (public), `story` (admins and editors only)                                                                          |
+| `pane_meta`               | Pane values by key, kept beside the pane and never in its options. Key in use: `made`, the record of what made the pane (admins and editors only). New in 2.17.0 |
+| `pane_details`            | A context page's description and share image path, one row per pane. New in 2.17.0                                                                               |
+| `redirects`               | `New in 4`. Old page slugs and where they now lead: `from_slug` (unique), `to_slug`, `created_at`                                                                |
 
 ## Search
 

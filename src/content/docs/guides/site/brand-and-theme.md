@@ -83,6 +83,8 @@ The check is a warning. It does not stop you saving. It does not check text insi
 4. Pick a **Display Mode**: **Show Logo and Wordmark**, **Wordmark Only** or **Logo Only**.
 5. Click **Save Brand Config**.
 
+**Social card (new in 2.17.0).** Under **SEO & Open Graph**, **Social card** sets how the title card of a page with no share image is drawn: a **Background** colour, a **Text** colour, and **Draw the Open Graph logo on it**. The sample under the fields is the card as it will be drawn, logo and font included, and it changes as you change the fields, before you save. Every card of the site uses this design, whether it is made in a page's own **Page SEO** panel or by **Make missing cards** in **Content > Search & Share**. Changing the design does not redraw cards that are already stored.
+
 When you replace an image, the old file is deleted after the save.
 
 :::caution[Limit]

@@ -123,6 +123,16 @@ A context page (**Context Page**) is a single pane served on its own at `/contex
 - **Only part of a page needs to be rewritten.** One section of a video page can be rewritten from its moment. Your hand edits in other panes stay. See [How AI output becomes editable content](/how-it-works/ai-content/).
 - **Only part of a page is counted.** Reading time is recorded per pane, not per page. See [How measurement works](/how-it-works/measurement/).
 
+## What made a pane
+
+Since 2.17.0 a pane that an editor step made keeps a record of it: which step (Standard Design, Design Library, Creative Design, Re-Style, Re-Color, Paste HTML, a video page, Rewrite from the moment), which model answered each generation the step ran and whether it was asked a second time, which release's prompts ran, when, and what the check listed as lost. A step that asked no model, such as Paste HTML, is recorded with no model. The pane keeps the last ten, newest first.
+
+The record does not hold what you typed into the step. It says what made the pane, not what was asked.
+
+It is kept beside the pane, in its own table (`pane_meta`), not in the pane's options, because the pane reads are public and send the options whole. Only a signed-in admin or editor is sent it, with the page the editor loads. A pane reused on another page is the same stored pane, so it has the same record. A design saved to the library carries none.
+
+A hand edit does not remove the record. The pane's own changed date says it was touched since.
+
 ## Limits of this design
 
 - Show-or-hide rules are offered only on standard panes of pages. They are not offered on creative panes, context pages or templates.

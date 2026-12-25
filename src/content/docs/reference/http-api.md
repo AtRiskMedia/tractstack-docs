@@ -131,6 +131,8 @@ More public reads:
 | GET    | `/api/v1/fragments/panes/:id/static`                           | One pane's rendered HTML, not personalised.                                                           |
 | POST   | `/api/v1/fragments/panes`                                      | Rendered HTML for up to 200 panes.                                                                    |
 
+**A pane's private meta (new in 2.17.0).** For a signed-in admin or editor, each pane in the two payloads the editor loads, `/api/v1/nodes/storyfragments/slug/:slug/full-payload` and `/api/v1/nodes/panes/slug/:slug/full-payload`, carries `meta`: its rows of `pane_meta` by key. `meta.made` is the record of what made the pane, newest first, at most ten: `{step, calls: [{prompt, vendor, model, secondTry}], release, when, lost: [{kind, count}]}`. Anyone else gets the same panes without `meta`, and no other pane read ever carries it. `POST /api/v1/nodes/panes/bulk` takes a `meta` object beside a pane's fields: a key with a value is stored, a key sent as `null` is deleted, a key not sent is left as it is. Only the key `made` is accepted. `POST /api/v1/recipes/run-section` answers `vendor` and `model` beside `html`.
+
 `POST /api/v1/nodes/resources` also takes filters: `{"resourceIds": [...], "categories": [...], "slugs": [...]}`. It answers with a weak ETag and 304 when nothing changed. It has no pagination.
 
 A page's private meta (the `story` record of a video page) is returned only to a signed-in admin or editor.
@@ -139,22 +141,24 @@ A page's private meta (the `story` record of a video page) is returned only to a
 
 All signed in.
 
-| Method | Path                                        | Does                                                      |
-| ------ | ------------------------------------------- | --------------------------------------------------------- |
-| POST   | `/api/v1/nodes/storyfragments/create`       | Creates a page.                                           |
-| PUT    | `/api/v1/nodes/storyfragments/:id/complete` | Saves a whole page.                                       |
-| DELETE | `/api/v1/nodes/storyfragments/:id`          | Deletes a page.                                           |
-| POST   | `/api/v1/nodes/panes/bulk`                  | Saves panes.                                              |
-| DELETE | `/api/v1/nodes/panes/bulk`                  | Deletes panes.                                            |
-| POST   | `/api/v1/nodes/panes/files/bulk`            | Links images to panes.                                    |
-| POST   | `/api/v1/nodes/<type>/create`               | Creates a menu, resource, tract stack, belief or epinet.  |
-| PUT    | `/api/v1/nodes/<type>/:id`                  | Updates one.                                              |
-| DELETE | `/api/v1/nodes/<type>/:id`                  | Deletes one. A belief that a pane uses cannot be deleted. |
-| POST   | `/api/v1/nodes/files/create`                | Uploads an image.                                         |
-| DELETE | `/api/v1/nodes/files/:id`                   | Deletes an image.                                         |
-| POST   | `/api/v1/nodes/images/og`                   | Uploads a social share image.                             |
-| POST   | `/api/v1/tailwind/classes`                  | Style classes in use.                                     |
-| POST   | `/api/v1/tailwind/update`                   | Rebuilds the site stylesheet.                             |
+| Method | Path                                        | Does                                                                                                                                                   |
+| ------ | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| POST   | `/api/v1/nodes/storyfragments/create`       | Creates a page.                                                                                                                                        |
+| PUT    | `/api/v1/nodes/storyfragments/:id/complete` | Saves a whole page.                                                                                                                                    |
+| PUT    | `/api/v1/nodes/storyfragments/:id/seo`      | New in 2.17.0. Saves a page's `description`, `topics` and `socialImagePath`, whichever are sent, and its changed date, and nothing else. Signed in.    |
+| PUT    | `/api/v1/nodes/panes/:id/seo`               | New in 2.17.0. Saves a context page's `description` and `socialImagePath`. Refused for a pane that is not a context pane, and for `topics`. Signed in. |
+| DELETE | `/api/v1/nodes/storyfragments/:id`          | Deletes a page.                                                                                                                                        |
+| POST   | `/api/v1/nodes/panes/bulk`                  | Saves panes.                                                                                                                                           |
+| DELETE | `/api/v1/nodes/panes/bulk`                  | Deletes panes.                                                                                                                                         |
+| POST   | `/api/v1/nodes/panes/files/bulk`            | Links images to panes.                                                                                                                                 |
+| POST   | `/api/v1/nodes/<type>/create`               | Creates a menu, resource, tract stack, belief or epinet.                                                                                               |
+| PUT    | `/api/v1/nodes/<type>/:id`                  | Updates one.                                                                                                                                           |
+| DELETE | `/api/v1/nodes/<type>/:id`                  | Deletes one. A belief that a pane uses cannot be deleted.                                                                                              |
+| POST   | `/api/v1/nodes/files/create`                | Uploads an image.                                                                                                                                      |
+| DELETE | `/api/v1/nodes/files/:id`                   | Deletes an image.                                                                                                                                      |
+| POST   | `/api/v1/nodes/images/og`                   | Uploads a social share image.                                                                                                                          |
+| POST   | `/api/v1/tailwind/classes`                  | Style classes in use.                                                                                                                                  |
+| POST   | `/api/v1/tailwind/update`                   | Rebuilds the site stylesheet.                                                                                                                          |
 
 ## Site settings
 
@@ -254,7 +258,7 @@ Answers may carry `refreshing`, `userCountsTruncated` or `status: "loading"`. An
 
 A call that gives no usable reply answers `{success: false, error: "llm:<kind>:<vendor>"}`. The kinds are `truncated` (the reply stopped at the length limit), `refused`, `key`, `credit`, `busy`, `timeout`, `off` (the site has no key) and `failed`. The status is 409 for `key`, `credit` and `off`, and 502 for the rest. A cut-off or declined reply is never returned as a success.
 
-`/api/v1/fragments/ast-check` takes the body of `ast-preview` and answers `{html, report: {items: [{kind, count, detail}]}}`: the pane as it will be served, and what in it will be removed or out of the editor's reach (`element-removed`, `text-not-editable`, `link-not-configurable`, `link-unset`).
+`/api/v1/fragments/ast-check` takes the body of `ast-preview` and answers `{html, report: {items: [{kind, count, detail}]}, tree}`: the pane as it will be served, what in it will be removed or out of the editor's reach (`element-removed`, `text-not-editable`, `link-unset`; until 2.17.0 also `link-not-configurable`, which the editor now ignores), and, since 2.17.0, `tree`: the tree that was sent with every element and attribute the live page removes taken out. The editor stores that tree. A removed element's children take its place; a link is never removed, and an address that is not served becomes `#`.
 
 ## Store and bookings
 

@@ -92,7 +92,7 @@ Selecting needs a mouse and works inside one block only.
 2. The panel lists the classes the element has now. Add one from the search list or from **Recommended Styles**, change one, or remove one.
 3. Each value is set for mobile, tablet and desktop separately.
 
-The editor offers 152 style settings in 13 groups, each with a fixed list of values. For example, font weight is normal or bold.
+The editor offers 112 style settings in 13 groups, each with a fixed list of values. For example, font weight is normal or bold. Since 2.17.0 it offers only what it can draw: 40 settings that worked on the live page and showed nothing in the editor are no longer listed (filters and backdrop filters, blend modes, skew and translate, divide, accent and placeholder colour, animation, cursor, and the scroll, touch and select behaviours), and the brand colours are offered for text and backgrounds only. A pane that already uses one of them keeps it, on the page and when it is saved; you can remove it, not choose it again. Margins and the space between children can be negative, and since 2.17.0 the editor draws that as the page does. A 1px border now draws: until 2.17.0 it was written with a class name Tailwind does not have, and showed nothing.
 
 You can copy an element's styles and paste them on another element of the same kind.
 

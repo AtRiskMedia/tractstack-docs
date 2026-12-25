@@ -40,17 +40,34 @@ The pill in the page bar reads **SEO Ready** once the page has a description.
 **← Close Panel** closes the panel without applying your changes and without asking. Always click **Apply Changes** first. The description and topics are not part of undo.
 :::
 
+## See and fill what is missing, for the whole site
+
+New in 2.17.0. In StoryKeep, open **Content**, then the **Search & Share** tab. It lists every page and every context page with its description, where its share image comes from (its own, the site's, or the stock image) and its topics, and marks what is missing. Tick **Only rows with something missing** to see just those. The site-wide description and image are shown at the top, with a link to Branding.
+
+1. Click **Edit** on a row, type a description and, for a page, its topics separated by commas, and click **Save**.
+2. Or click **Write missing descriptions**. It says how many pages it will write for; each is one call to the site's text model. Nothing is saved by the run.
+3. Each description comes back as a draft in its row. Read it, change it if you want, and tick **Accept**, or click **Discard**. Suggested topics appear as buttons under a page's topics; click one to add it. None is added by itself.
+4. Click **Save accepted**.
+
+A page that already has a description is never rewritten by the run. A page with no text gets no draft.
+
+Saving a description does more than fill the page's head. The page enters the site's RSS feed, which lists only pages that have a description, and its changed date moves to now.
+
+A save from this screen changes the description, the topics, the share image and the changed date and nothing else: the page's panes, menu and colour are not touched.
+
+After a run the screen says how many tokens it used. On the 25 pages of one site the run took a minute and used about 45,000 tokens in and 2,400 out.
+
 ## Set the share image
 
 The share image is the picture shown when someone shares the page.
 
 - **Upload Image** (or **Replace Image**) takes a JPEG or PNG of at most 2048 KB. The browser resizes and crops it to 1200 × 630 px.
-- With no upload, the panel draws a title card: the page title on a 1200 × 630 px image, in the **Text Color** and **Background Color** you choose.
+- With no upload, the panel draws a title card: the page title on a 1200 × 630 px image, in the site's social card design. Since 2.17.0 that design is set once for the site, in **Branding > SEO & Open Graph > Social card**: a background colour, a text colour, and whether the Open Graph logo is drawn on it. The card is drawn with the site's own heading font, and the panel shows the card itself. Until 2.17.0 each page chose its own two colours in this panel.
 
 The image is uploaded when you save. The server also makes 1200, 600 and 300 px WebP copies.
 
 :::caution[Not yet]
-The title card is made only when someone opens the **Page SEO** panel for that page. A page whose panel was never opened uses the site's Open Graph image from **Branding**, or a default image.
+A page whose **Page SEO** panel was never opened has no card. It uses the site's Open Graph image from **Branding**, or a default image. Since 2.17.0 you can make the missing cards for the whole site in one go: in **Content > Search & Share**, click **Make missing cards**. It draws a card for every page and context page with no share image and shows each in its row. Tick **Accept** on the ones you want, or **Accept all**, and click **Save accepted cards**. Nothing is stored until then.
 :::
 
 ## What every page gets without setup
@@ -97,7 +114,7 @@ Every public page states the site's one language in `<html lang>`. Pages in the 
 :::caution[Not yet]
 
 - `og:image:width` and `og:image:height` always say 1200 × 630, whatever the image is.
-- A context page has no description or share image of its own. It uses the site's.
+- Since 2.17.0 a context page can have a description and a share image of its own, both set in **Content > Search & Share** (the image as a card from **Make missing cards**). Without them it uses the site's.
 - There is no way to keep a page out of the sitemap or out of search engines.
 - Every sitemap entry gets the change frequency `yearly`.
 - The structured data was not checked in Google's Rich Results Test or a schema.org validator on a live site.

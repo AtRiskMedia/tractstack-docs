@@ -32,7 +32,7 @@ In a standard pane:
 2. In its style panel, click **Configure Link Settings**.
 3. The builder appears under **Action Configuration**.
 
-In a creative pane, clicking a link opens **Link Destination** (field **Destination**, navigation only). Clicking a button opens **Button Action** (field **Interaction**, every action except navigation).
+In a creative pane, clicking a link opens **Link Destination** (field **Destination**, navigation only). Clicking a button opens **Button Action** (field **Interaction**, every action except navigation). Since 2.17.0 both panels have a **Label** field above it for the words of the link or button, shown when those words are one piece of plain text, and a link or button inside a heading, paragraph or list item has a ✎ handle like one that stands alone. Since 2.17.0 a creative pane serves a phone link: an address that starts with `tel:` and has no spaces, such as `tel:+14165550100`. Before 2.17.0 it was removed and the number was left as plain text.
 
 The same builder is used in three other places: the cards of an **Interactive Disclosure** control, **Link Action** in a menu (Manage Content, **Menus**), and **Actions** in **Impression Settings**.
 
