@@ -136,7 +136,7 @@ sudo -i -u t8k /usr/local/lib/t8k/t8k-upgrade.sh
 The script first says whether the scripts in `/usr/local/lib/t8k/` differ from those of the newest site checkout. If they do, it names the files and prints the command that refreshes them:
 
 ```sh
-sudo cp /home/t8k/sites/<site>/src/tractstack-go/pkg/scripts/* /usr/local/lib/t8k/
+sudo sh -c 'cp /home/t8k/sites/<site>/src/tractstack-go/pkg/scripts/* /usr/local/lib/t8k/'
 ```
 
 Then, for each site in the ports file, it shows:

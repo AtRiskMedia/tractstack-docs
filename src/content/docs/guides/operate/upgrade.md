@@ -47,7 +47,7 @@ An upgrade has two parts. The upgrade script queues a build. The build then upda
 The scripts in `/usr/local/lib/t8k/` (the build watcher's script, the site build script, the installer, the uninstaller and this upgrade script) belong to root, and no build changes them. A build pulls new Go code and still runs the scripts that are installed. When the upgrade script says they differ, run the command it prints, as a user with sudo:
 
 ```bash
-sudo cp /home/t8k/sites/<site>/src/tractstack-go/pkg/scripts/* /usr/local/lib/t8k/
+sudo sh -c 'cp /home/t8k/sites/<site>/src/tractstack-go/pkg/scripts/* /usr/local/lib/t8k/'
 ```
 
 Running the installer for a new site refreshes them too.
