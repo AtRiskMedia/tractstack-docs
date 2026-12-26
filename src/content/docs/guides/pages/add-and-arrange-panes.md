@@ -40,7 +40,7 @@ A pane is a section of a page. A page shows its panes in order, top to bottom.
 | **Paste HTML**       | A section from HTML of your own, with CSS if it needs any                                                                                              |
 | **Ready-made Block** | A ready-made block fed by live data, such as a page list. See [Add a page list, featured page or search box](/guides/pages/lists-search-and-featured/) |
 | **Visual Break**     | A decorative shape between panes. Pick a variant from the thumbnails                                                                                   |
-| **Re-use Pane**      | A pane that is already stored. Lists stored panes not on this page                                                                                     |
+| **Re-use Pane**      | A pane that is already stored. Lists stored panes not on this page, and is offered only when there is one                                              |
 
 Under the tiles, **Blank Slate** adds an empty pane. Inside a tile's own screen, **← All options** returns to the tiles and **< Cancel** closes the menu.
 

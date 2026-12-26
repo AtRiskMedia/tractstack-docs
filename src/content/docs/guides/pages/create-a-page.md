@@ -47,10 +47,10 @@ Clicking the dark area around the **Page Title** dialog closes the editor and re
 | A draft with everything saved           | **Save** (greyed) and **Publish**    |
 | A published page                        | **Save**, while something is unsaved |
 
-- **Save** alone never publishes a draft. On a published page a save is live at once.
+- **Save** alone never publishes a draft. When a draft with a title and at least one section is saved, the save window asks "Publish this page?" and has a **Publish** button. On a published page a save is live at once.
 - A page needs at least one section before it can be published.
 - To make a published page a draft again, open it in the editor and click **Unpublish** in the bar above the first pane. If a menu links to the page, you are told which one. The address stops at once. The sitemap, the feed and `/llms.txt` can list the page for up to an hour more.
-- The home page is always published.
+- A new site's home page is a draft too. Once it is published it stays published.
 - **Web Pages** and the **Story Fragments** tab mark each draft, and the tab can list **Drafts only**.
 - A draft can be edited and published by any admin or editor.
 
@@ -88,7 +88,7 @@ When you change a page's slug and save, the old address answers with a permanent
 
 1. Open the page in the editor.
 2. Click **Slug: …** and turn on **Set as Home Page**.
-3. Click **Save**. The last stage of the save is "Updating home page...". For a draft the only button is **Save and publish**, because the home page is always public.
+3. Click **Save**. The last stage of the save is "Updating home page...". For a draft the only button is **Save and publish**, because another page can only become the home page once it is public.
 
 The home page is the page whose slug matches the site setting `HOME_SLUG`. A new site starts with `hello`. Both admins and editors can change it.
 
@@ -114,7 +114,7 @@ Deleting a page removes its pane list, topics, description and search entry. The
 
 The not-found page is titled "404 - Page Not Found". It says "The page could not be found." and has a **Go to Home** link. It does not use your site's header, menu, footer or brand colours, and its text is fixed English.
 
-A page with no panes is not shown to visitors: its address answers 404. While the home page has no panes, visitors to the site see "This site is being set up".
+A page with no panes is not shown to visitors: its address answers 404. Until the home page is published and has a pane, visitors to the site see "This site is being set up".
 
 ## Check it worked
 

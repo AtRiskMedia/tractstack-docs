@@ -41,7 +41,7 @@ The tab bar is the same on every StoryKeep page. Each tab is a link to its own a
 | **YouTube**        | `/storykeep/youtube`     | Admins and editors              | YouTube is on (`FEATURE_YOUTUBE`)      |
 | **Account**        | `/storykeep/account`     | Every signed-in admin or editor | Always                                 |
 
-A new site opens on two screens instead (since 2.18.0). The first asks "What kind of story are you keeping?": **Website**, **Video**, **Booking**, **YouTube**, **Shop**, any number or none. Each names the outside services it needs, and any that are optional. **Website** needs nothing, and has no card of its own in Your StoryKeep: its steps are the ones every site has. The second, "Make it yours", asks for the site name, a set of colours, a logo (optional) and the site's address. **Open my StoryKeep** saves both. A site that was set up before 2.18.0 is not asked.
+A new site opens on two screens instead (since 2.18.0). The first asks "What kind of story are you keeping?": **Website**, always ticked, and any of **Video**, **Booking**, **YouTube** and **Shop**. Each names the outside services it needs, and any that are optional. **Website** needs nothing, and has no card of its own in Your StoryKeep: its steps are the ones every site has. The second, "Make it yours", asks for the site name, a set of colours, a logo (optional) and the site's address. **Open my StoryKeep** saves both. A site that was set up before 2.18.0 is not asked.
 
 ## Other StoryKeep addresses
 
@@ -62,19 +62,19 @@ A new site opens on two screens instead (since 2.18.0). The first asks "What kin
 
 On `/storykeep`, under the tabs, the card **Your StoryKeep** lists what the site still needs (new in 2.18.0; it replaces "Setup Progress"). On every other tab it is one line that leads there, until its first list is done.
 
-Each step is done when the site shows that it is. Nobody ticks it. **Not for me** sets a step aside, for everyone, and **Bring back** returns it. Steps can be done in any order. A step you may not do says who does it.
+Each step is done when the site shows that it is. Nobody ticks it. **Not for me** sets a step aside, for everyone, and **Bring back** returns it. Steps can be done in any order. A step you may not do says who does it. A step that needs a form from **Branding** or **Advanced** opens that form over the whole screen, and it closes by itself when the step is done.
 
-| Step                         | Button                                            | Who        |
-| ---------------------------- | ------------------------------------------------- | ---------- |
-| Add your logo                | **Upload Logo**                                   | Editor     |
-| Write your slogan and footer | **Write Them**                                    | Editor     |
-| Set your site's address      | **Set Address**                                   | Main admin |
-| Turn on drafting help        | **Add a Key**                                     | Main admin |
-| Write your home page         | **Edit Home Page**                                | Editor     |
-| Make a menu                  | **Create a Menu**, then **Add Menu to Home Page** | Editor     |
-| Describe your home page      | **Describe Home Page**                            | Editor     |
-| A domain named in your order | **Set up your domain**                            | Main admin |
-| Speak to different visitors  | **Ask a Question**                                | Editor     |
+| Step                         | Button                                                    | Who        |
+| ---------------------------- | --------------------------------------------------------- | ---------- |
+| Add your logo                | **Upload Logo**                                           | Editor     |
+| Write your slogan and footer | **Write Them**                                            | Editor     |
+| Set your site's address      | **Set Address**                                           | Main admin |
+| Turn on drafting help        | **Add a Key**                                             | Main admin |
+| Write your home page         | **Edit Home Page**, then **Open Home Page** to publish it | Editor     |
+| Make a menu                  | **Create a Menu**, then **Add Menu to Home Page**         | Editor     |
+| Describe your home page      | **Describe Home Page**                                    | Editor     |
+| A domain named in your order | **Set up your domain**                                    | Main admin |
+| Speak to different visitors  | **Ask a Question**                                        | Editor     |
 
 **Polish** holds eight more: wordmark, favicon, the title, author, description, picture and logo of shared links, and social accounts.
 

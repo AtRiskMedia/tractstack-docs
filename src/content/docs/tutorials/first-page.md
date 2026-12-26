@@ -48,7 +48,7 @@ You should see "What kind of story are you keeping?"
 
 ### 2. Set the site up
 
-Tick **Website** and click **Continue**. You can add another kind at any time.
+**Website** is already ticked, and stays so. Click **Continue**. You can add another kind at any time.
 
 You should see "Make it yours".
 
@@ -62,7 +62,7 @@ At **Write your home page**, click **Edit Home Page**.
 
 You should see the page editor with a **Page Title** dialog in front of it.
 
-A new site already has an empty home page at the address `hello`. If you click the dark area around the dialog, you go back to StoryKeep.
+A new site already has an empty home page, a draft, at the address `hello`. If you click the dark area around the dialog, you go back to StoryKeep.
 
 ### 4. Give the page a title
 
@@ -120,10 +120,12 @@ You should see the panel close.
 
 Click **Save** in the editor's header.
 
-You should see a progress window. When it ends, the **Save** button is gone, because nothing is unsaved.
+You should see a progress window. When it ends, it asks "Publish this page?" Click **Publish**.
+
+You should see "Published. Everyone can see this page now." Click **Keep Editing**.
 
 :::caution[Not yet]
-Your home page is always public, so a save of it is live at once. Any other new page is a draft until you publish it: see [Drafts and publishing](/guides/pages/create-a-page/#drafts-and-publishing). A page cannot be scheduled. Undo keeps 500 steps for the editing session and clears when you save. It cannot be changed. See [Limits](/reference/limits/).
+Every new page is a draft until you publish it, the home page too. After that, each save of the page is live at once: see [Drafts and publishing](/guides/pages/create-a-page/#drafts-and-publishing). A page cannot be scheduled. Undo keeps 500 steps for the editing session and clears when you save. It cannot be changed. See [Limits](/reference/limits/).
 :::
 
 ### 11. Make a menu
