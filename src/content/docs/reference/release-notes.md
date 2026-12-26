@@ -105,6 +105,39 @@ Released 2026-12-25. `tractstack-go` and `astro-tractstack` must be upgraded tog
 
 For anyone calling the HTTP API: `POST /api/v1/fragments/ast-check` also answers `tree`; `PUT /api/v1/nodes/storyfragments/:id/seo` and `PUT /api/v1/nodes/panes/:id/seo` are new; a pane save takes `meta`; `POST /api/v1/recipes/run-section` also answers `vendor` and `model`. See [HTTP API](/reference/http-api/). Two tables are new, `pane_meta` and `pane_details`; both are made when the backend starts.
 
+## 2.18.0
+
+`tractstack-go` and `astro-tractstack` must be upgraded together. **A site made before 2.18.0 needs one database change before the upgrade.** Run this once on its database, or every page fails:
+
+```sql
+ALTER TABLE storyfragments ADD COLUMN is_published BOOLEAN NOT NULL DEFAULT 1;
+```
+
+Every page the site has stays published. The running 2.17.0 is not disturbed by the column.
+
+| Change                        | What you see                                                                                                                                                                                                                                          |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The first question            | A new site asks "What kind of story are you keeping?": **Video**, **Booking**, **YouTube**, **Shop**, any number or none. A short screen then asks for a name, colours, a logo and the address. The slogan and footer can wait, and can be left empty |
+| Your StoryKeep                | It replaces "Setup Progress": every step in view, in any order, each with who can do it, **Not for me**, and a card for each kind of story from nothing to a published page. See [StoryKeep screens](/reference/storykeep-screens/#your-storykeep)    |
+| Draft pages                   | Every new page is a draft that visitors cannot see, until **Save and publish** or **Publish**. **Unpublish** takes a page back. See [Drafts and publishing](/guides/pages/create-a-page/#drafts-and-publishing)                                       |
+| Speak to different visitors   | **Ask a Question** makes a question, its answers and a section for each from one form. See [Ask visitors a question](/guides/adaptive/ask-a-question/#the-quick-way)                                                                                  |
+| Make the Page                 | A first page for Booking, YouTube or Shop, made as a draft for you to finish                                                                                                                                                                          |
+| Signed in after the install   | The install form signs you in to the account it makes                                                                                                                                                                                                 |
+| Before the home page is ready | Visitors see "This site is being set up". They were sent to the staff sign-in page                                                                                                                                                                    |
+| Bookings asks for your hours  | Switching Bookings on asks for opening hours with the time zone, so there are times to book                                                                                                                                                           |
+| Keys are checked              | A Resend or AssemblyAI key is tried with its service before it is saved                                                                                                                                                                               |
+| Fewer steps                   | The Bookings, Shopify, Transcripts and YouTube areas no longer ask you to click **Continue** the first time. A feature's tab appears as soon as it is switched on                                                                                     |
+
+| Changed or removed                      | Before                                | Now                                                     |
+| --------------------------------------- | ------------------------------------- | ------------------------------------------------------- |
+| The tab for questions                   | **Beliefs**                           | **Visitor questions**                                   |
+| A pane's rule                           | **No Magic Path**, **Has Magic Path** | **Everyone sees this**, **Only some visitors see this** |
+| A block of live data                    | **Code Hook**                         | **Ready-made Block**                                    |
+| The Email Sign-up widget and its design | Placeholder text on a live site       | Removed. Where one was placed, visitors see nothing     |
+| A form's errors                         | Shown before you typed                | Shown once you leave a field, or press Save             |
+
+For anyone calling the HTTP API: a request that is not signed in no longer gets drafts, nor panes that are on no published page. `PUT /api/v1/nodes/storyfragments/:id/published` is new. `PUT /api/v1/config/features` takes `businessHours`, and needs it to switch Bookings on where no hours are stored. An empty `SLOGAN` or `FOOTER` now clears it. See [HTTP API](/reference/http-api/).
+
 ## Names
 
 | Item            | Name                                            |

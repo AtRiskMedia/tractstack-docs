@@ -36,7 +36,7 @@ checked: 2026-12-13, branch four
 
 A visitor answers a question on your page: they pick from a dropdown, flip a switch, or click a persona button. The server records the answer and works out which panes (sections of a page) depend on it. It then tells the visitor's browser which panes changed. The browser fetches only those panes and swaps them in place. The rest of the page does not move, and nothing reloads.
 
-The questions are the ones you define as beliefs (**Beliefs** tab in **Manage Content**). The rules are the ones you set on each pane in the **Magic Paths** panel.
+The questions are the ones you define as beliefs (**Visitor questions** tab in **Manage Content**). The rules are the ones you set on each pane in the **Who sees this** panel.
 
 ```text
   Browser                                         Server

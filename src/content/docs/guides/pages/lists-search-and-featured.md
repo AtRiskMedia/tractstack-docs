@@ -18,17 +18,17 @@ checked: 2026-12-13, branch four, from the code audit (not walked on a running s
 **For:** site owners signed in as admin or editor.
 **Needs:** nothing beyond a site you can sign in to. The page list and featured page need at least one page with a description and a share image.
 
-A code hook (**Code Hook**; `codeHookTarget`) is a ready-made block fed by live data. It fills one pane. A pane is a section of a page. The block is part of the page's HTML when it is sent.
+A ready-made block (**Ready-made Block**; a code hook, `codeHookTarget`) is fed by live data. It fills one pane. A pane is a section of a page. The block is part of the page's HTML when it is sent.
 
 ## Add a code hook
 
-1. In the editor, click **Insert Pane here**, then **Code Hook**.
+1. In the editor, click **Insert Pane here**, then **Ready-made Block**.
 2. Type in **Search for a code hook...** and choose the hook by its name:
    - `list-content` for a list of pages;
    - `featured-article` for one promoted page;
    - `search-widget` for a search box;
    - `contact-form` for a contact form (new in Tract Stack 4; offered only while Resend is connected).
-3. Click **Configure Code Hook** on the pane bar to set it up (see below).
+3. Click **Set up this block** on the pane bar to set it up (see below).
 4. Click **Save**.
 
 `list-content` and `featured-article` cannot be chosen until the site has a page.

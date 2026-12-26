@@ -29,7 +29,7 @@ checked: 2026-12-13, branch four
 
 This page lists the answer scales a question can use, and the exact rules that decide whether a pane (a section of a page) is shown to a visitor.
 
-A question a visitor can answer is a belief (**Beliefs** tab in **Manage Content**; `belief`). The rules on a pane are set in the **Magic Paths** panel, with **Show Content When** and **Hide Content When** (`heldBeliefs`, `withheldBeliefs`).
+A question a visitor can answer is a belief (**Visitor questions** tab in **Manage Content**; `belief`). The rules on a pane are set in the **Who sees this** panel, with **Show Content When** and **Hide Content When** (`heldBeliefs`, `withheldBeliefs`).
 
 ## A belief
 
@@ -122,13 +122,13 @@ A pane stores its rules as belief slug to list of values: `heldBeliefs` for **Sh
 
 ## Where rules can be set
 
-| Pane                    | **Has Magic Path** / **No Magic Path** button |
-| ----------------------- | --------------------------------------------- |
-| Standard pane on a page | Yes                                           |
-| Code hook pane          | Yes                                           |
-| Context pane            | No                                            |
-| Creative (HTML) pane    | No                                            |
-| Template                | No                                            |
+| Pane                    | **Only some visitors see this** / **Everyone sees this** button |
+| ----------------------- | --------------------------------------------------------------- |
+| Standard pane on a page | Yes                                                             |
+| Code hook pane          | Yes                                                             |
+| Context pane            | No                                                              |
+| Creative (HTML) pane    | No                                                              |
+| Template                | No                                                              |
 
 There is no preview or simulation of a rule in the editor.
 

@@ -113,7 +113,7 @@ If the build fails, the window shows the last lines of the build log. Your runni
 
 ### 8. Put the hook on your home page
 
-Open the **Web Pages** tab. On the card marked **Home**, click **Edit**. Under the last pane, click **Insert Pane here**. Click **Code Hook**. Type `team-list` in "Search for a code hook..." and choose it.
+Open the **Web Pages** tab. On the card marked **Home**, click **Edit**. Under the last pane, click **Insert Pane here**. Click **Ready-made Block**. Type `team-list` in "Search the blocks..." and choose it.
 
 You should see a new pane at the end of the page. In the editor it shows a box with the hook's name, `team-list`, not the hook's output.
 
@@ -146,7 +146,7 @@ You should see the heading "Our team" again.
 ## What you made
 
 - A record type you defined (**Resources** tab, **New Category**; `resource`) with two records.
-- A ready-made block (**Code Hook**; `codeHookTarget`): a pane whose HTML the server builds from your records when the page is requested.
+- A ready-made block (**Ready-made Block**; `codeHookTarget`): a pane whose HTML the server builds from your records when the page is requested.
 - Two builds of the site, and a rollback from the second to the first.
 
 A site point holds your code, your uploaded assets and `custom.css`. It does not hold pages, records or settings. Three points are kept by default.

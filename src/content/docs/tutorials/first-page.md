@@ -33,9 +33,8 @@ A home page with three sections, a page title, a description for search results,
 
 ## Before you start
 
-- You have a new Tract Stack site. Nobody has saved its **Branding** yet.
+- You have a new Tract Stack site that nobody has set up yet.
 - You have the main admin's username and password. On a new site the main admin's username is `admin`.
-- You know the address the site will use, such as `https://example.com`.
 
 If you do not have a site yet, do [Install a development copy](/tutorials/install-dev-copy/) first.
 
@@ -43,25 +42,27 @@ If you do not have a site yet, do [Install a development copy](/tutorials/instal
 
 ### 1. Sign in
 
-Open your site's address followed by `/storykeep/login`. Type `admin` in **Username** and your password in **Password**. Click **Sign in**.
+Open your site's address followed by `/storykeep/login`. Type `admin` in **Username** and your password in **Password**. Click **Sign in**. (If you have just filled in the **Install Tract Stack** form, you are signed in already.)
 
-You should see "Welcome to your StoryKeep: Complete your site's branding configuration to get started."
+You should see "What kind of story are you keeping?"
 
-### 2. Save Branding once
+### 2. Set the site up
 
-Fill in **Site URL**, **Site Slogan**, **Footer Text**, **Admin Email** and **Admin Email Name**. The slogan and the footer text can each be up to 142 characters. Click **Save Brand Config**.
+Leave the four kinds as they are for now and click **Continue**. You can add one at any time.
 
-You should see StoryKeep with a card called **Setup Progress** at the top. Under **Next step:** it says "Make your first page!" and shows a **Get Crafting** button.
+You should see "Make it yours".
 
-StoryKeep, the back office of your site, stays closed until this first save. After it, every tab opens.
+Type a name in **Site name** and choose a set of colours. Leave the rest. Click **Open my StoryKeep**.
+
+You should see StoryKeep, the back office of your site, with a card called **Your StoryKeep** under the tabs. It lists what the site still needs.
 
 ### 3. Open your home page in the editor
 
-Click **Get Crafting**.
+At **Write your home page**, click **Edit Home Page**.
 
 You should see the page editor with a **Page Title** dialog in front of it.
 
-A new site already has an empty home page at the address `hello`. **Get Crafting** opens it. If you click the dark area around the dialog, you go back to StoryKeep.
+A new site already has an empty home page at the address `hello`. If you click the dark area around the dialog, you go back to StoryKeep.
 
 ### 4. Give the page a title
 
@@ -122,12 +123,12 @@ Click **Save** in the editor's header.
 You should see a progress window. When it ends, the **Save** button is gone, because nothing is unsaved.
 
 :::caution[Not yet]
-A save is live at once. There is no draft state and no way to schedule it. Undo keeps 500 steps for the editing session and clears when you save. It cannot be changed. See [Limits](/reference/limits/).
+Your home page is always public, so a save of it is live at once. Any other new page is a draft until you publish it: see [Drafts and publishing](/guides/pages/create-a-page/#drafts-and-publishing). A page cannot be scheduled. Undo keeps 500 steps for the editing session and clears when you save. It cannot be changed. See [Limits](/reference/limits/).
 :::
 
 ### 11. Make a menu
 
-Open your site's address followed by `/storykeep`. In **Setup Progress**, the next step reads "A menu helps visitors navigate. Let's create one now." Click **Create a Menu**.
+Open your site's address followed by `/storykeep`. In **Your StoryKeep**, at **Make a menu**, click **Create a Menu**.
 
 You should see the **Create Menu** form.
 
@@ -137,7 +138,7 @@ You should see "Main menu" in the list of menus.
 
 ### 12. Attach the menu to the page
 
-Open `/storykeep` again. In **Setup Progress**, click **Add Menu to Home Page**.
+Open `/storykeep` again. In **Your StoryKeep**, click **Add Menu to Home Page**.
 
 You should see the editor with the **Menu Configuration** panel open.
 

@@ -38,19 +38,21 @@ A home page that asks the visitor one question with two buttons. Each answer sho
 - You are signed in to StoryKeep as an admin or an editor.
 - Your browser can open a private window.
 
+This tutorial makes each part by hand, so you see how they fit. When you know them, **Ask a Question** in **Your StoryKeep** makes them all from one form: see [Ask visitors a question](/guides/adaptive/ask-a-question/#the-quick-way).
+
 ## Steps
 
 ### 1. Create a question
 
-In StoryKeep, open **Manage Content**, then the **Beliefs** tab. Click **Create Belief**.
+In StoryKeep, open **Manage Content**, then the **Visitor questions** tab. Click **New Question**.
 
-You should see the **Create Belief** form.
+You should see the **New Visitor Question** form.
 
-A belief is a question a visitor can answer. Type `Reader type` in **Title**. Type `readertype` in **Slug**; a slug is letters only. Set **Scale Type** to **Custom Values**.
+The server calls such a question a belief. Type `Reader type` in **Title**. Type `readertype` in **Slug**; a slug is letters only. Set **Scale Type** to **Custom Values**.
 
-Type `Writer` in the box that says "Enter custom value" and click the **+** button next to it. Type `Teacher` and click **+** again. Click **Save Belief**.
+Type `Writer` in the box that says "Enter custom value" and click the **+** button next to it. Type `Teacher` and click **+** again. Click **Save Question**.
 
-You should see "Reader type" in the list of beliefs.
+You should see "Reader type" in the list of questions.
 
 ### 2. Open the home page in the editor
 
@@ -72,19 +74,19 @@ This control is the **Identify As Widget**. It gives one button per value you ti
 
 ### 4. Show the second pane only to writers
 
-Find the bar of the second pane. Click **No Magic Path**.
+Find the bar of the second pane. Click **Everyone sees this**.
 
-You should see the **Magic Paths** panel, with **Show Content When** and **Hide Content When**.
+You should see the **Who sees this** panel, with **Show Content When** and **Hide Content When**.
 
-Under **Show Content When**, click the **+** button (its tooltip is "Add Show Condition"). In **Select a belief**, choose **Reader type**. Under **Select Values**, choose **Writer**. Click **← Go Back**.
+Under **Show Content When**, click the **+** button (its tooltip is "Add Show Condition"). In **Select a question**, choose **Reader type**. Under **Select Values**, choose **Writer**. Click **← Go Back**.
 
-You should see **Has Magic Path** in the bar of the second pane.
+You should see **Only some visitors see this** in the bar of the second pane.
 
 ### 5. Show the third pane only to teachers
 
-Find the bar of the third pane. Click **No Magic Path**. Under **Show Content When**, add a condition for **Reader type** with the value **Teacher**. Click **← Go Back**.
+Find the bar of the third pane. Click **Everyone sees this**. Under **Show Content When**, add a condition for **Reader type** with the value **Teacher**. Click **← Go Back**.
 
-You should see **Has Magic Path** in the bar of the third pane.
+You should see **Only some visitors see this** in the bar of the third pane.
 
 :::caution[Not yet]
 The editor cannot show you what a visitor with a given answer sees. It always shows every pane. To test the rules, you visit the page as a new visitor, as in the next steps. There is no workaround in the editor.
@@ -132,9 +134,9 @@ The funnel that every site starts with has steps for entering the site, viewing 
 
 ## What you made
 
-- A question for visitors: a belief (**Beliefs** tab in Manage Content; `belief`) with two custom values.
+- A question for visitors: a belief (**Visitor questions** tab in Manage Content; `belief`) with two custom values.
 - A row of persona buttons: the **Identify As Widget**.
-- Two visibility rules (the **Magic Paths** panel; `heldBeliefs`). Each pane shows only when the visitor's answer matches.
+- Two visibility rules (the **Who sees this** panel; `heldBeliefs`). Each pane shows only when the visitor's answer matches.
 - A **Go Back** button, which Tract Stack adds by itself to a pane that a rule revealed.
 
 When the visitor clicked a button, the server worked out which panes depend on that answer. The browser fetched only those panes.

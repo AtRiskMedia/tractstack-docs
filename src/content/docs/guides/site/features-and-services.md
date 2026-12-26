@@ -77,7 +77,7 @@ Google and YouTube connect by signing in to Google in a round trip from this scr
 2. At the top, find the **Capabilities** panel. It lists **Store**, **Bookings**, **Video** and **YouTube**, with the services each one needs.
 3. Turn on **Enable** for the feature.
 4. If a service is missing, the switch is refused, and the missing services are listed. Connect them first.
-5. For **Bookings** with no time zone stored, the **Choose your booking time zone** dialog opens. Pick a zone and click **Enable Bookings**.
+5. For **Bookings** with no time zone or no opening hours stored, **When can people book you?** opens. Pick a zone, set your hours and click **Enable Bookings**.
 
 Switching a feature off is always allowed.
 

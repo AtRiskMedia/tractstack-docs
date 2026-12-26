@@ -67,12 +67,10 @@ Quote warnings never block saving. Read each warning and fix the copy, or click 
 ## Review and save
 
 1. **Review the page** shows the whole page. Sections not written yet are listed; click one to go back to its step.
-2. Click **Accept and save**.
+2. Click **Save** or **Save and publish**.
 3. The page opens in the editor. It is linked to its video.
 
-:::caution[Limit]
-A saved page is public at once and is listed in the sitemap. There is no draft state.
-:::
+**Save** keeps the page as a draft that only people signed in to StoryKeep can see. **Save and publish** makes it public at once. Since 2.18.0 a new page is a draft until you publish it; see [Drafts and publishing](/guides/pages/create-a-page/#drafts-and-publishing).
 
 ## Fill in what the wizard leaves empty
 

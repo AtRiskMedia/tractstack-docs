@@ -41,7 +41,7 @@ The tab bar is the same on every StoryKeep page. Each tab is a link to its own a
 | **YouTube**        | `/storykeep/youtube`     | Admins and editors              | YouTube is on (`FEATURE_YOUTUBE`)      |
 | **Account**        | `/storykeep/account`     | Every signed-in admin or editor | Always                                 |
 
-Until the site is set up, the bar holds only "Welcome to your StoryKeep".
+A new site opens on two screens instead (since 2.18.0). The first asks "What kind of story are you keeping?": **Video**, **Booking**, **YouTube**, **Shop**, any number or none. The second, "Make it yours", asks for the site name, a set of colours, a logo (optional) and the site's address. **Open my StoryKeep** saves both. A site that was set up before 2.18.0 is not asked.
 
 ## Other StoryKeep addresses
 
@@ -58,52 +58,62 @@ Until the site is set up, the bar holds only "Welcome to your StoryKeep".
 | `/<slug>/edit`         | Edit a page                                               |
 | `/context/<slug>/edit` | Edit a context page                                       |
 
-## Setup checklist
+## Your StoryKeep
 
-Once the site is set up, a card above every tab shows "Setup Progress", "N of 14 complete" and "Next step:". **SKIP SETUP** hides it until the page is reloaded. The card goes away when all 14 steps are done.
+On `/storykeep`, under the tabs, the card **Your StoryKeep** lists what the site still needs (new in 2.18.0; it replaces "Setup Progress"). On every other tab it is one line that leads there, until its first list is done.
 
-| Step                            | Button                    |
-| ------------------------------- | ------------------------- |
-| 1. First page title             | **Get Crafting**          |
-| 2. Home page content            | **Edit Home Page**        |
-| 3. A menu exists                | **Create a Menu**         |
-| 4. The menu is on the home page | **Add Menu to Home Page** |
-| 5. Home page description        | **Describe Home Page**    |
-| 6. Logo                         | **Upload Logo**           |
-| 7. Wordmark                     | **Upload Wordmark**       |
-| 8. Open Graph title             | **Add OG Title**          |
-| 9. Open Graph author            | **Add OG Author**         |
-| 10. Open Graph description      | **Add OG Description**    |
-| 11. Open Graph image            | **Upload OG Image**       |
-| 12. Open Graph logo             | **Upload OG Logo**        |
-| 13. Favicon                     | **Upload Favicon**        |
-| 14. Social links                | **Add Social Links**      |
+Each step is done when the site shows that it is. Nobody ticks it. **Not for me** sets a step aside, for everyone, and **Bring back** returns it. Steps can be done in any order. A step you may not do says who does it.
+
+| Step                         | Button                                            | Who        |
+| ---------------------------- | ------------------------------------------------- | ---------- |
+| Add your logo                | **Upload Logo**                                   | Editor     |
+| Write your slogan and footer | **Write Them**                                    | Editor     |
+| Set your site's address      | **Set Address**                                   | Main admin |
+| Turn on drafting help        | **Add a Key**                                     | Main admin |
+| Write your home page         | **Edit Home Page**                                | Editor     |
+| Make a menu                  | **Create a Menu**, then **Add Menu to Home Page** | Editor     |
+| Describe your home page      | **Describe Home Page**                            | Editor     |
+| A domain named in your order | **Set up your domain**                            | Main admin |
+| Speak to different visitors  | **Ask a Question**                                | Editor     |
+
+**Polish** holds eight more: wordmark, favicon, the title, author, description, picture and logo of shared links, and social accounts.
+
+Under them is one card for each kind of story the site keeps, with its steps from nothing to a published page:
+
+| Card        | Its last step                                                                   |
+| ----------- | ------------------------------------------------------------------------------- |
+| **Video**   | A page made from a video's moments, published                                   |
+| **Booking** | A published page with the service list. **Make the Page** makes one, as a draft |
+| **YouTube** | A published page with a YouTube block. **Make the Page** makes one, as a draft  |
+| **Shop**    | A published page with the product grid. **Make the Page** makes one, as a draft |
+
+An admin adds a kind under **Also**, and removes one with **Take ... off this list**. A card is a list of steps and nothing more: features are switched on in **Advanced**. On a site that was never asked, each feature that is on has a card.
 
 ## Analytics (`/storykeep`)
 
 - Heading "Analytics Dashboard"; cards "Active Visitors", "Traffic Velocity", "Visitors (Last Full Hour)", "System Health", "Past 24 Hours", "Past 7 Days", "Past 28 Days", "Visitors", "Anonymous Visitors", "Known Leads", "Total Leads" (**View**, **Download** for admins).
 - "Time Range:" **24 Hours**, **7 Days**, **28 Days**; "Activity Over Time"; "User Journey Analytics" with **All Traffic**, **Anonymous**, **Known Leads**, "View Individual User Journey", **Show Table View**, **Apply Filters**.
 - Card **Site Build**: "Live (dev)", "Last rebuild:".
-- Until the home page has a title, the charts are replaced by "Complete the setup wizard above to unlock Analytics."
+- Until the home page has a title, the charts are replaced by "Analytics are shown here once your home page has a title."
 
 ## Web Pages (`/storykeep/pages`)
 
 - One card for each page and context page, 16 per screen.
 - "Showing visitors from:" **24 Hours**, **7 Days** (default), **28 Days**.
 - "Search pages...", **Sort by Most Active**.
-- On each card: **View**, **Edit**, "Home", "(Context Page)", "N visitors".
+- On each card: **View**, **Edit**, "Home", "Draft", "(Context Page)", "N visitors".
 
 ## Manage Content (`/storykeep/manage`)
 
-Sub-tabs: **Summary**, **Story Fragments**, **Menus**, **Resources**, **Beliefs**, **Panes**, **Redirects**, **Search & Share** (new in 2.17.0), then one tab per resource category with its record count.
+Sub-tabs: **Summary**, **Story Fragments**, **Menus**, **Resources**, **Visitor questions**, **Panes**, **Redirects**, **Search & Share** (new in 2.17.0), then one tab per resource category with its record count.
 
 | Sub-tab                     | Labels                                                                                                                                                                                                                                                                          |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Summary**                 | "Content Overview", "Total Content Items", "Quick Actions" (**+ New Story Fragment**, **+ New Context Page**), "System Health" ("Orphaned Content", "Cache Status")                                                                                                             |
-| **Story Fragments** (pages) | **Create Story Fragment**, "Search story fragments...", columns Title, Slug, Status, Usage; 20 rows per screen                                                                                                                                                                  |
+| **Story Fragments** (pages) | **Create Story Fragment**, "Search story fragments...", **Drafts only**, columns Title, Slug, Status, Usage; 20 rows per screen                                                                                                                                                 |
 | **Menus**                   | Menu Title, Theme, Menu Links, **Add Link**, Link Name, Description, Link Action, Featured link, **Save Menu**, **Discard Changes**, "← Back to Menu List". `/storykeep/manage?create-menu` opens the create form                                                               |
 | **Resources**               | "Resource Categories", **Bulk Import**, **New Category** ("Create Resource Category": Category Name, Fields, Type, Optional, "Reference Category?", Target Category, Min Value, Max Value)                                                                                      |
-| **Beliefs**                 | Title, Slug, Scale Type, Custom Values, "Belief In Use - Limited Editing", "What are Beliefs?"                                                                                                                                                                                  |
+| **Visitor questions**       | Title, Slug, Scale Type, Custom Values, "Belief In Use - Limited Editing", "How do visitor questions work?"                                                                                                                                                                     |
 | **Search & Share**          | Every page and context page: Page, Description, Social image, Topics; **Only rows with something missing**; **Edit** on a row; **Write missing descriptions**, then **Accept**, **Discard**, **Save accepted**; the site-wide description and image with **Change in Branding** |
 | **Panes**                   | "Search panes...", **Show Unused Only (N)**, **Select All Unused**, **Delete (N)**; 6 previews per screen                                                                                                                                                                       |
 | A category tab              | **Bulk Import**, **Create <Category>** (Title, Slug, One-liner, then the category's fields)                                                                                                                                                                                     |
@@ -141,7 +151,7 @@ Single-site installs only. Panels **Source** (Hooks, Routes, Files), **Assets**,
 
 ## Shopify (`/storykeep/shopify`)
 
-Sub-tabs **Dashboard**, **Sales**, **Products**, **Import Products**, **Emails**. Importing opens **Import as...** with **Product**, **Shared Canonical Product** and **Service (Bookable)**. First use runs **Shopify Setup**.
+Sub-tabs **Dashboard**, **Sales**, **Products**, **Import Products**, **Emails**. Importing opens **Import as...** with **Product**, **Shared Canonical Product** and **Service (Bookable)**.
 
 ## Bookings (`/storykeep/bookings`)
 
@@ -149,7 +159,7 @@ Sub-tabs **Dashboard**, **Bookings**, **Services**, **Schedule**, **Emails**.
 
 ## Transcripts (`/storykeep/transcripts`)
 
-Sub-tabs "Imported", "Library", "Upload", "Page recipes", "Recover transcripts" (with AssemblyAI), "Create Web Page" (when a recipe and a transcribed video with a moment exist). The first visit shows "Transcripts Setup". `?video=<resourceId>&moment=<momentId>` opens a transcript at a moment.
+Sub-tabs "Imported", "Library", "Upload", "Page recipes", "Recover transcripts" (with AssemblyAI), "Create Web Page" (when a recipe and a transcribed video with a moment exist). `?video=<resourceId>&moment=<momentId>` opens a transcript at a moment.
 
 ## YouTube (`/storykeep/youtube`)
 
@@ -161,11 +171,9 @@ Sub-tabs "Videos", "Imported", "Playlists", "Settings". Settings: "Auto-import n
 
 ## Known faults
 
-| Fault                                                                                                                         | Ledger         |
-| ----------------------------------------------------------------------------------------------------------------------------- | -------------- |
-| "Cache Status: Healthy" on the Summary is fixed text. Nothing checks the cache.                                               | C-STORYKEEP-07 |
-| Checklist steps link to `/hello/edit` even when the home page has another slug. The checks themselves use the real home page. | C-STORYKEEP-05 |
-| **SKIP SETUP** is forgotten on reload.                                                                                        | C-STORYKEEP-05 |
+| Fault                                                                           | Ledger         |
+| ------------------------------------------------------------------------------- | -------------- |
+| "Cache Status: Healthy" on the Summary is fixed text. Nothing checks the cache. | C-STORYKEEP-07 |
 
 ## Related
 

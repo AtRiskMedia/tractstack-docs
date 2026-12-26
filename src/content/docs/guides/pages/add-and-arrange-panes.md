@@ -31,16 +31,16 @@ A pane is a section of a page. A page shows its panes in order, top to bottom.
 2. Click **Insert Pane here** (the + circle) at the place you want the pane.
 3. Choose a tile:
 
-| Tile                | What it adds                                                                                                                                           |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Standard Layout** | A one-column pane written and styled by AI. Needs a Claude or AssemblyAI key                                                                           |
-| **Two-Column Grid** | A two-column pane written and styled by AI. Needs a key                                                                                                |
-| **Creative Design** | A free-form section coded by AI. Needs a key                                                                                                           |
-| **Design Library**  | A ready-made or saved design                                                                                                                           |
-| **Paste HTML**      | A section from HTML of your own, with CSS if it needs any                                                                                              |
-| **Code Hook**       | A ready-made block fed by live data, such as a page list. See [Add a page list, featured page or search box](/guides/pages/lists-search-and-featured/) |
-| **Visual Break**    | A decorative shape between panes. Pick a variant from the thumbnails                                                                                   |
-| **Re-use Pane**     | A pane that is already stored. Lists stored panes not on this page                                                                                     |
+| Tile                 | What it adds                                                                                                                                           |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Standard Layout**  | One column. Say what it is for and get a draft to edit. Needs a Claude or AssemblyAI key                                                               |
+| **Two-Column Grid**  | Two columns. Say what they are for and get a draft to edit. Needs a key                                                                                |
+| **Creative Design**  | A free-form section. Describe it and get a draft to edit. Needs a key                                                                                  |
+| **Design Library**   | A ready-made or saved design                                                                                                                           |
+| **Paste HTML**       | A section from HTML of your own, with CSS if it needs any                                                                                              |
+| **Ready-made Block** | A ready-made block fed by live data, such as a page list. See [Add a page list, featured page or search box](/guides/pages/lists-search-and-featured/) |
+| **Visual Break**     | A decorative shape between panes. Pick a variant from the thumbnails                                                                                   |
+| **Re-use Pane**      | A pane that is already stored. Lists stored panes not on this page                                                                                     |
 
 Under the tiles, **Blank Slate** adds an empty pane. Inside a tile's own screen, **← All options** returns to the tiles and **< Cancel** closes the menu.
 
@@ -104,7 +104,7 @@ A new pane gets a system name. Its title is the first 20 characters of the page 
 ## Where some options are missing
 
 - On a context page: no **Visual Break**, no **Re-use Pane**, and no move or delete buttons. A context page is exactly one pane.
-- While editing a template: no **Design Library**, **Re-use Pane** or **Code Hook**.
+- While editing a template: no **Design Library**, **Re-use Pane** or **Ready-made Block**.
 
 ## Check it worked
 

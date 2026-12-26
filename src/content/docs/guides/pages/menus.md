@@ -20,7 +20,7 @@ A menu is its own item in StoryKeep: a titled list of links. You make it once an
 
 ## Create a menu
 
-1. In StoryKeep, open **Manage Content** and the **Menus** tab. (The **Setup Progress** step **Create a Menu** opens the same form.)
+1. In StoryKeep, open **Manage Content** and the **Menus** tab. (The step **Make a menu** in **Your StoryKeep** opens the same form.)
 2. Click **Create Menu**.
 3. Fill **Menu Title**. **Theme** has one choice, **Default**.
 4. Under **Menu Links**, click **Add Link** for each link and fill:

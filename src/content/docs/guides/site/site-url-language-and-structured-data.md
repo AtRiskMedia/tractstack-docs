@@ -126,7 +126,7 @@ Open these addresses on your site:
 
 :::caution[Not yet]
 
-- A saved page is public at once and is listed in the sitemap. There is no draft state and no way to keep a page out of the sitemap.
+- Every published page is listed in the sitemap. A draft is not (since 2.18.0). There is no way to publish a page and keep it out of the sitemap.
 - Every sitemap entry says `changefreq` `yearly`, whatever the page's age.
 - A page with no saved change date is left out of the sitemap.
 - Tract Stack does not send or announce the sitemap to search engines.

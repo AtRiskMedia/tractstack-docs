@@ -48,7 +48,7 @@ Each call to the model is one request and one reply. Some steps make two or thre
 2. Choose **Standard Layout** (one column) or **Two-Column Grid**.
 3. Choose a **Section Type**: "Hero Section (Standard)", "Article Intro (Standard)", "Article Body (Standard)" or "Section Header (Standard)".
 4. Choose **Write a prompt** and type the topic. For **Two-Column Grid**, write a brief for each column.
-5. To let AI pick the colours and layout, turn on **Style with AI** and fill **Design Notes** and **Customize Colors**. With it off, the site's plain default style is used.
+5. To let AI pick the colours and layout, turn on **Draft the styling** and fill **Design Notes** and **Customize Colors**. With it off, the site's plain default style is used.
 6. Click **✨ Generate Pane** (or **Create Pane**).
 7. If the reply held something a standard pane cannot keep, the editor first asks the model once more ("Fixing 3 things in the first draft.").
 8. The pane is shown as a picture before it joins the page, with a list above it of anything that was still lost. Click **Accept** (✓) to insert it, **Back to the prompt** (↻) to return to the form with what you entered, or **Cancel** (✗) to drop it.
@@ -60,7 +60,7 @@ A two-column pane is one column on mobile and two from tablet width up.
 
 1. In **Standard Layout** or **Two-Column Grid**, choose **Provide Copy (Markdown)**.
 2. Paste your Markdown.
-3. Turn on **Style with AI** to have AI choose the styling. The request tells the model not to change the words. With **Style with AI** off, no outside call is made: your Markdown is converted in the browser.
+3. Turn on **Draft the styling** to have AI choose the styling. The request tells the model not to change the words. With **Draft the styling** off, no outside call is made: your Markdown is converted in the browser.
 
 Nothing checks that the words came back unchanged. Read the result.
 

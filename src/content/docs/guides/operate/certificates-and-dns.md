@@ -162,7 +162,7 @@ Two platform host patterns are fixed in the frontend: `<id>.freewebpress.com` an
 
 Every node of the service has the challenge domain `tractstack.com`: the node set-up (`t8k-saas-init.sh --node`) passes it to the installer, and the node's worker passes it on every dedicated install. So a customer whose DNS is elsewhere is always shown the same record, `_acme-challenge.<their name> CNAME _acme-challenge.tractstack.com`, whichever node their site is on, and it stays right if their site moves to another node. The node set-up ends by saying whether the node has the challenge domain, `dig`, and the `t8k` user's right to have a domains job run, with the command for whatever is missing.
 
-An order may name the domain the customer wants. The site is set up at `<tenant>.<node domain>` all the same, and offers the domain to its admin afterwards, in Setup Progress ([If you named a domain when you ordered](/guides/site/redirect-domains/#if-you-named-a-domain-when-you-ordered)).
+An order may name the domain the customer wants. The site is set up at `<tenant>.<node domain>` all the same, and offers the domain to its admin afterwards, in Your StoryKeep ([If you named a domain when you ordered](/guides/site/redirect-domains/#if-you-named-a-domain-when-you-ordered)).
 
 ## Related
 

@@ -27,12 +27,20 @@ checked: 2026-12-13, branch four (tractstack-go 90b4531, astro-tractstack d21497
 **For:** site owners who want a page to change with what a visitor tells it.
 **Needs:** a StoryKeep sign-in as admin or editor. Works in every install mode. No outside service.
 
-A question a visitor can answer is called a belief in StoryKeep (the **Beliefs** tab in Manage Content; `belief`). You make the question once. Then you place a control on a page where the visitor answers it. The answer can then show or hide panes (sections of a page) for that visitor.
+A question a visitor can answer is called a belief in StoryKeep (the **Visitor questions** tab in Manage Content; `belief`). Until 2.18.0 the tab was called **Beliefs**. You make the question once. Then you place a control on a page where the visitor answers it. The answer can then show or hide panes (sections of a page) for that visitor.
+
+## The quick way
+
+**New in 2.18.0.** On StoryKeep's first screen, **Your StoryKeep** has the step **Speak to different visitors**. Click **Ask a Question**. Type the question and two to four answers, choose the page, and click **Add It to the Page**. The editor opens with the question at the foot of the page and one section for each answer, shown only to visitors who gave it. Write each section, then save. One **Undo** takes all of it away again.
+
+An answer starts with a letter. After that it can hold letters, digits, single spaces, `?` and `!`. "I'm new" is refused; "New here" is fine.
+
+The rest of this guide makes the same things one at a time, which also gives you the other kinds of question.
 
 ## Create the question
 
-1. In StoryKeep, open **Manage Content**, then the **Beliefs** tab.
-2. Click **Create Belief**.
+1. In StoryKeep, open **Manage Content**, then the **Visitor questions** tab.
+2. Click **New Question**.
 3. Fill in **Title**. This is the name you see in StoryKeep.
 4. Fill in **Slug**. Use letters only: no digits, spaces or dashes. The server refuses anything else.
 5. Choose a **Scale Type**:
@@ -47,7 +55,7 @@ A question a visitor can answer is called a belief in StoryKeep (the **Beliefs**
    | **Custom Values**                        | the values you type in the **Custom Values** list         |
 
 6. For **Custom Values**, add each value. A value starts with a letter. It may contain letters, digits, `!`, `?` and single spaces. It can be at most 128 bytes long.
-7. Click **Save Belief**.
+7. Click **Save Question**.
 
 ## Choose the control
 

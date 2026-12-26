@@ -65,15 +65,14 @@ The steps for Google's and Resend's own consoles are inside StoryKeep, under **S
 ## Switch Bookings on
 
 1. In the **Capabilities** panel, turn on **Enable** for **Bookings**.
-2. If no booking time zone is stored, **Choose your booking time zone** opens. Pick your zone and click **Enable Bookings**.
+2. If no time zone or no opening hours are stored, **When can people book you?** opens. Pick your zone, set the days and hours you are open (it starts at Monday to Friday, 09:00 to 17:00) and click **Enable Bookings**. Hours are asked for since 2.18.0. A site that was switched on without them stays on, and the panel says "No opening hours: nobody can book." with **Set opening hours**.
 3. If Google Calendar or Resend is not fully connected, the switch is refused and the missing parts are listed.
 
 ## Define your services
 
 1. Go to the Bookings area (`/storykeep/bookings`). Admins and editors can use it.
-2. On the first visit, **Bookings Setup** asks you to click **Continue**. This adds the service record type to your site.
-3. Open the **Services** tab and click **Create Service**.
-4. Fill in the fields:
+2. Open the **Services** tab and click **Create Service**.
+3. Fill in the fields:
 
 | Field                  | What it does                                                      |
 | ---------------------- | ----------------------------------------------------------------- |
@@ -82,7 +81,7 @@ The steps for Google's and Resend's own consoles are inside StoryKeep, under **S
 | `remoteOnly`           | The appointment is always remote.                                 |
 | `group`                | A label to show this service in one service list and not another. |
 
-5. Save.
+4. Save.
 
 A service made this way is free. Visitors confirm it without paying.
 
@@ -113,9 +112,9 @@ While Store is off, the **Services** and **Bookings** tabs show "To take payment
 
 ## Place the service list
 
-The service list is a ready-made block (**Code Hook**), placed as a pane, a section of a page.
+The service list is a ready-made block (**Ready-made Block**), placed as a pane, a section of a page.
 
-1. Open the page in the editor. Add a section and choose **Code Hook**.
+1. Open the page in the editor. Add a section and choose **Ready-made Block**.
 2. Pick `service-list`. It is offered only while Bookings is on.
 3. Under **Options**, set `group` to show only one group of services, `title` for a heading, and `bgColor` for the background.
 4. Save the page.

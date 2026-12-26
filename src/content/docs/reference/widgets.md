@@ -23,7 +23,7 @@ needs: none; Bunny Video needs Bunny Stream connected
 checked: 2026-12-13, branch four
 ---
 
-This page lists the seven widgets you can add to a pane (a section of a page), with the parameters each takes.
+This page lists the six widgets you can add to a pane (a section of a page), with the parameters each takes.
 
 You add a widget in the page editor: choose the **Add** tool, then the widget in the **Add Elements** toolbar. Its settings open in a panel titled **Configure Widget**. A widget is always placed inside a list item.
 
@@ -37,7 +37,6 @@ You add a widget in the page editor: choose the **Add** tool, then the widget in
 | **Interactive Disclosure** | **Interactive Disclosure** | `interactiveDisclosure` | Each card's own action | Depends on the action |
 | **YouTube Video**          | **YouTube Video Embed**    | `youtube`               | nothing                | No                    |
 | **Bunny Video**            | **BunnyCDN Video Embed**   | `bunny`                 | nothing                | No                    |
-| **Email Sign-up Widget**   | **Email Sign Up Widget**   | `signup`                | nothing                | No                    |
 
 The toolbar spells it **Identity As**. The panel spells it **Identify As Widget**.
 
@@ -127,20 +126,9 @@ Chapters are edited as rows in the same panel (**Remove chapter** deletes one).
 - **Seek buttons:** a button with the `bunnyMoment` action makes the player jump and play.
 - **Sends:** nothing. Plays and seek clicks are not recorded.
 
-## Email Sign-up
-
-:::caution[Not yet]
-This widget does not work on the live site. A visitor sees the text `SignUp Widget: <persona> - <prompt> (consent: <true|false>)`, not a form. Visitors cannot sign up through it.
-:::
-
-| Parameter           | Default              |
-| ------------------- | -------------------- |
-| **Contact Persona** | `Major Updates Only` |
-| **Prompt Text**     | `Keep in touch!`     |
-| **Clarify Consent** | `false`              |
-
 ## How widget panes are served
 
+- A widget that no longer exists draws nothing for visitors, and the editor marks it so you can delete it. The Email Sign-up widget was removed in 2.18.0; it never worked on a live site.
 - A pane that holds a question widget is built again for each visitor, so it can show that visitor's current answer.
 - When an answer changes, every pane on the page that uses that belief is fetched again. The page does not reload.
 

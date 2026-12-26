@@ -88,7 +88,7 @@ The page arrives complete. A reader without JavaScript still gets the content of
 - **Standard pane.** Built in the visual editor from blocks: paragraphs, headings, lists, images, buttons, widgets, grids and background art. Each block is styled from a fixed list of style settings, per screen size.
 - **Creative pane.** Free-form HTML with its own CSS, made with **Creative Design** or pasted in. You edit its text, images, links and buttons in place. Its structure is fixed, and it has no style panels, no **Magic Paths** and no **Impression**.
 
-You add a pane from **Insert Pane here**, which opens one menu of tiles: **Standard Layout**, **Two-Column Grid**, **Creative Design**, **Design Library**, **Paste HTML**, **Code Hook**, **Visual Break** and **Re-use Pane**, with a **Blank Slate** link under them. The three AI tiles need a Claude or AssemblyAI key on the site.
+You add a pane from **Insert Pane here**, which opens one menu of tiles: **Standard Layout**, **Two-Column Grid**, **Creative Design**, **Design Library**, **Paste HTML**, **Ready-made Block**, **Visual Break** and **Re-use Pane**, with a **Blank Slate** link under them. The first three tiles need a Claude or AssemblyAI key on the site.
 
 ## The four things a pane can be on its own
 
@@ -96,11 +96,11 @@ You add a pane from **Insert Pane here**, which opens one menu of tiles: **Stand
 
 _Example:_ the intro of a video page is written from the whole transcript, and each later pane from one marked moment.
 
-**Fed.** A pane can be a code hook (**Code Hook**): a ready-made block whose content is fetched each time the page is requested. Built-in hooks show a list of pages, a featured page, a search box, a journey chart, Shopify products, bookable services and five YouTube views. Store, bookings and YouTube hooks work only while that feature is on.
+**Fed.** A pane can be a code hook (**Ready-made Block**): a ready-made block whose content is fetched each time the page is requested. Built-in hooks show a list of pages, a featured page, a search box, a journey chart, Shopify products, bookable services and five YouTube views. Store, bookings and YouTube hooks work only while that feature is on.
 
 _Example:_ a product grid pane shows your current Shopify products without you editing the page.
 
-**Shown or hidden.** A pane can carry visibility rules (the **Magic Paths** panel, with **Show Content When** and **Hide Content When**). The server applies them for each visitor before the page is sent.
+**Shown or hidden.** A pane can carry visibility rules (the **Who sees this** panel, with **Show Content When** and **Hide Content When**). The server applies them for each visitor before the page is sent.
 
 _Example:_ a "For teams" pane is shown only to visitors who chose "team" on a persona button.
 
@@ -137,7 +137,7 @@ A hand edit does not remove the record. The pane's own changed date says it was 
 
 - Show-or-hide rules are offered only on standard panes of pages. They are not offered on creative panes, context pages or templates.
 - The server does not check a pane's stored record against a schema. The save accepts any JSON.
-- There are no drafts and no revisions. A save is live at once. Nothing detects two people editing the same page.
+- There are no revisions. A new page is a draft until it is published (since 2.18.0); after that a save is live at once. Nothing detects two people editing the same page.
 - A page is one flat list. Pages do not nest, and a page address is one segment, such as `/workshop`.
 - A pane holds at most one code hook.
 - **Delete Pane** takes a pane off the page. The pane stays stored. **Manage Content** > **Panes** lists panes not linked to any page for deletion. Context pages are listed there as unused too, and can be selected and deleted with the rest.

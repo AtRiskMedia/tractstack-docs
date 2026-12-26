@@ -42,7 +42,7 @@ A site marked Turso with a missing URL or token fails to start. It does not fall
 | Table                     | Holds                                                                                                                                                            |
 | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `tractstacks`             | Groups of pages. Internal; there is no screen for them                                                                                                           |
-| `storyfragments`          | Pages. Slug is unique. Also `social_image_path`, `tailwind_background_colour`, `menu_id`, `tractstack_id`                                                        |
+| `storyfragments`          | Pages. Slug is unique. Also `social_image_path`, `tailwind_background_colour`, `menu_id`, `tractstack_id`, `is_published` (new in 2.18.0; 0 is a draft)          |
 | `panes`                   | Panes (sections of a page). Slug is unique. Also `options_payload`, `is_context_pane`, `pane_type`                                                               |
 | `storyfragment_panes`     | Which panes are on which page; `weight` is the order                                                                                                             |
 | `markdowns`               | The text of panes                                                                                                                                                |

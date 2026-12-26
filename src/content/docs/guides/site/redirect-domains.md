@@ -84,7 +84,7 @@ Some servers hold many sites in one install; each is a tenant, and begins at `<y
 
 Your site is set up at its own address first, whatever you named. The domain you named is offered afterwards:
 
-- **In Setup Progress,** on the dashboard, once your home page has content, a menu and a description: "You asked for `<your domain>`. Point it at your site." The button opens **Manage domains** with the name already in the list. Press **Next** for the records to create.
+- **In Your StoryKeep,** on StoryKeep's first screen: "You asked for `<your domain>`. Point it at your site." The button opens **Manage domains** with the name already in the list. Press **Next** for the records to create.
 - When the name redirects to your site, the step becomes "`<your domain>` is ready. Make it your site's address." Its button opens straight on **Change the site's domain** for that name.
 - **In the Domains section,** the same offer with **Set it up** and **I don't want it**. Declining only stops the offer: you can still add the name later, like any other.
 

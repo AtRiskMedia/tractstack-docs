@@ -25,7 +25,7 @@ sidebar:
 **For:** developers who want a section of a page to show records from their own content types.
 **Needs:** a single-site install. A StoryKeep sign-in as admin or editor. At least one category with records ([Define your own content types](/guides/extend/content-types/)).
 
-A code hook is a ready-made block (**Code Hook**; `codeHookTarget`) placed in a page as one pane, a section of a page. The hook is an Astro file in your site. The server renders it and puts its HTML into the page before the page is sent.
+A code hook is a ready-made block (**Ready-made Block**; `codeHookTarget`) placed in a page as one pane, a section of a page. The hook is an Astro file in your site. The server renders it and puts its HTML into the page before the page is sent.
 
 :::note[Single-site only]
 **Extend** is switched off on a multi-site server. There, every `/api/v1/extend/*` route answers 403 and the **Extend** tab is hidden. Sites on a shared server get the built-in hooks only.
@@ -127,13 +127,13 @@ A new hook, and every change to its file, takes effect only after a rebuild. See
 ## Place it on a page
 
 1. Open the page in the editor.
-2. Where you want the section, click **Code Hook**.
+2. Where you want the section, click **Ready-made Block**.
 3. In "Search for a code hook...", find your hook id and pick it.
 4. In the pane's settings, check **Target** shows your hook id.
 5. Under **Options**, click **Add Option** and enter a key and a value, for example `category` and `event`.
 6. Click **Save** in the editor header.
 
-Options are flat pairs of text. The editor does not offer **Code Hook** in template mode.
+Options are flat pairs of text. The editor does not offer **Ready-made Block** in template mode.
 
 ## Show it only to some visitors
 

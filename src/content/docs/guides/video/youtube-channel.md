@@ -111,7 +111,7 @@ An upcoming broadcast with no scheduled time is never shown as the next one.
 
 The videos appear on pages through five ready-made blocks (code hooks). Each one is a pane (a section of a page).
 
-1. In the page editor, click **Insert Pane here**, then **Code Hook**.
+1. In the page editor, click **Insert Pane here**, then **Ready-made Block**.
 2. Pick one of these:
 
 | Code hook            | What it shows                                 | Settings                                                                                                                                       |

@@ -34,7 +34,7 @@ checked: 2026-12-13, branch four
 
 This page lists the built-in code hooks, the options each takes, and how a code hook is placed in a page.
 
-A code hook is a ready-made block (**Code Hook**; `codeHookTarget`): a pane whose content comes from live data, such as your pages, products, services or videos.
+A code hook is a ready-made block (**Ready-made Block**; `codeHookTarget`): a pane whose content comes from live data, such as your pages, products, services or videos.
 
 ## Built-in hooks
 
@@ -54,7 +54,7 @@ A code hook is a ready-made block (**Code Hook**; `codeHookTarget`): a pane whos
 | `contact-form`         | A contact form: Name, Email, Message and a "Send message" button. Each message is emailed to the site's **From Email**. New in Tract Stack 4. | Resend connected                                                              |
 | `custom-hero`          | An example hook.                                                                                                                              | Installed with the examples option only (`npx create-tractstack --examples`). |
 
-The **Code Hook** picker leaves out hooks whose feature is off. A hook already placed renders nothing while its feature is off.
+The **Ready-made Block** picker leaves out hooks whose feature is off. A hook already placed renders nothing while its feature is off.
 
 ## Options
 
@@ -130,7 +130,7 @@ Services are sorted by title. Each shows its length in minutes, an **In Cart** b
 
 New in Tract Stack 4. Takes no options documented here.
 
-- Offered in the **Code Hook** picker only while Resend is connected (**Advanced** > **Resend (Transactional Email)**). Without Resend the pane renders nothing and `POST /api/v1/contact` answers 404.
+- Offered in the **Ready-made Block** picker only while Resend is connected (**Advanced** > **Resend (Transactional Email)**). Without Resend the pane renders nothing and `POST /api/v1/contact` answers 404.
 - The browser posts to `POST /api/v1/contact` (JSON `name`, `email`, `message`, and a hidden trap field `website`; header `X-Tenant-ID`).
 - Each message is emailed to the **From Email** (`ADMIN_EMAIL`) with the email template **Contact Message** (`system/contact-message`), subject "New message from your contact form". The visitor's email address is in the message body. There is no Reply-To header.
 - Limits: 5 requests per hour per visitor address, counted in memory and reset when the server restarts. Name up to 100 characters, email up to 254, message up to 5,000.

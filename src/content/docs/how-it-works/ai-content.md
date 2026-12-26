@@ -64,7 +64,7 @@ No model calls tools, and no model decides what happens next.
 
 1. In the editor, you choose **Insert Pane here**, then **Standard Layout**.
 2. You write a short brief: the topic, the kind of section, and optional design notes and colours.
-3. The editor sends its request. With **Style with AI** on, that is two calls: one for a design shell (background, wrapper classes and default classes per tag), then one for the copy. With it off, the editor uses its own default shell and makes one call. Each call carries the rules of a standard pane (which tags and classes it can hold) as its system message. You can see and change the role and the request first under **Advanced: Edit Full Prompts**; the rules are always sent.
+3. The editor sends its request. With **Draft the styling** on, that is two calls: one for a design shell (background, wrapper classes and default classes per tag), then one for the copy. With it off, the editor uses its own default shell and makes one call. Each call carries the rules of a standard pane (which tags and classes it can hold) as its system message. You can see and change the role and the request first under **Advanced: Edit Full Prompts**; the rules are always sent.
 4. The model replies to the copy call with HTML.
 5. The editor reads the reply and keeps only paragraphs, headings, lists, links, buttons and inline emphasis. A level-1 heading becomes level 2. Levels 5 and 6 become level 4. Text that is not in a block is put in a paragraph. A wrapper such as `div` is removed and its text kept. An image, a form field or a `style` block is left out.
 6. Each class in the reply is checked against the editor's own list of style settings. A class that is not on the list is dropped.

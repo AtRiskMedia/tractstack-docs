@@ -48,11 +48,11 @@ The server enforces these rules. Hiding a tab is not the only guard.
 
 Each key in `brand.json` has a lowest role that may change it.
 
-| Lowest role | Keys                                                                                                                                                                                                                                           |
-| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Editor      | `THEME`, `BRAND_COLOURS`, `WORDMARK_MODE`, `SLOGAN`, `FOOTER`, `OGTITLE`, `OGAUTHOR`, `OGDESC`, `SOCIALS`, `LOGO`, `WORDMARK`, `FAVICON`, `OG`, `OGLOGO`, `KNOWN_RESOURCES`, `DESIGN_LIBRARY`, `SHOW_SHOPIFY_HELPER`, `HOME_SLUG`, `SITE_LANG` |
-| Admin       | `TRACTSTACK_HOME_SLUG`, `GTAG`, `OPEN_DEMO`, `SCHEDULING`                                                                                                                                                                                      |
-| Main admin  | `SITE_URL`, `ADMIN_EMAIL`, `ADMIN_EMAIL_NAME`                                                                                                                                                                                                  |
+| Lowest role | Keys                                                                                                                                                                                                                                                            |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Editor      | `THEME`, `BRAND_COLOURS`, `WORDMARK_MODE`, `SLOGAN`, `FOOTER`, `OGTITLE`, `OGAUTHOR`, `OGDESC`, `SOCIALS`, `LOGO`, `WORDMARK`, `FAVICON`, `OG`, `OGLOGO`, `KNOWN_RESOURCES`, `DESIGN_LIBRARY`, `SHOW_SHOPIFY_HELPER`, `SETUP_SKIPPED`, `HOME_SLUG`, `SITE_LANG` |
+| Admin       | `TRACTSTACK_HOME_SLUG`, `GTAG`, `OPEN_DEMO`, `SCHEDULING`                                                                                                                                                                                                       |
+| Main admin  | `SITE_URL`, `ADMIN_EMAIL`, `ADMIN_EMAIL_NAME`                                                                                                                                                                                                                   |
 
 `SITE_LANG` (**Site Language**) is new in Tract Stack 4.
 

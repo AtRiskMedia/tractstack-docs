@@ -56,7 +56,7 @@ A web page written from one of your videos. It has an introduction, the video pl
 
 In StoryKeep, open the **Transcripts** tab.
 
-On the first visit you should see a setup step: "Configure how your Bunny Stream videos are kept in StoryKeep." Click **Continue**. This adds a record type for your videos.
+The first time this tab is opened it adds a record type for your videos.
 
 You should see the tabs **Imported**, **Library**, **Upload**, **Page recipes** and **Recover transcripts**.
 
@@ -126,7 +126,7 @@ You should see each section being written, one model call per section. When all 
 
 ### 10. Save the page
 
-Click **Accept and save**.
+Click **Save and publish**.
 
 You should see the new page open in the page editor.
 

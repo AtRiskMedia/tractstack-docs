@@ -33,9 +33,28 @@ A page is called a **Story Fragment** in Manage Content (`storyfragment` in the 
 3. The editor opens at `/create/edit` with a **Page Title** dialog. Type a title of at least 5 characters.
 4. Confirm the title. The editor makes an address (the slug) from the title. It checks the slug against every page and pane on the site.
 5. The empty page opens on the **Add a Pane** menu. Add at least one pane. See [Add and arrange panes](/guides/pages/add-and-arrange-panes/).
-6. Click **Save** in the editor header. **Save** shows only when something is unsaved.
+6. Click **Save** to keep the page as a draft, or **Save and publish** to make it public at once.
 
 Clicking the dark area around the **Page Title** dialog closes the editor and returns you to `/storykeep`.
+
+## Drafts and publishing
+
+**New in 2.18.0.** Every new page is a draft. Only people signed in to StoryKeep can see it: at its own address, under a bar that says "Draft". For everyone else the address answers "404 - Page Not Found", as if the page had never been made. A draft is not in the sitemap, the RSS feed, `/llms.txt`, page lists or site search.
+
+| The page                                | Buttons in the editor                |
+| --------------------------------------- | ------------------------------------ |
+| A draft with changes that are not saved | **Save** and **Save and publish**    |
+| A draft with everything saved           | **Save** (greyed) and **Publish**    |
+| A published page                        | **Save**, while something is unsaved |
+
+- **Save** alone never publishes a draft. On a published page a save is live at once.
+- A page needs at least one section before it can be published.
+- To make a published page a draft again, open it in the editor and click **Unpublish** in the bar above the first pane. If a menu links to the page, you are told which one. The address stops at once. The sitemap, the feed and `/llms.txt` can list the page for up to an hour more.
+- The home page is always published.
+- **Web Pages** and the **Story Fragments** tab mark each draft, and the tab can list **Drafts only**.
+- A draft can be edited and published by any admin or editor.
+
+A draft hides a whole page. It is not a private copy of a page that is already live. A context page has no draft: it is public once saved.
 
 ## Change the address
 
@@ -69,7 +88,7 @@ When you change a page's slug and save, the old address answers with a permanent
 
 1. Open the page in the editor.
 2. Click **Slug: …** and turn on **Set as Home Page**.
-3. Click **Save**. The last stage of the save is "Updating home page...".
+3. Click **Save**. The last stage of the save is "Updating home page...". For a draft the only button is **Save and publish**, because the home page is always public.
 
 The home page is the page whose slug matches the site setting `HOME_SLUG`. A new site starts with `hello`. Both admins and editors can change it.
 
@@ -95,17 +114,17 @@ Deleting a page removes its pane list, topics, description and search entry. The
 
 The not-found page is titled "404 - Page Not Found". It says "The page could not be found." and has a **Go to Home** link. It does not use your site's header, menu, footer or brand colours, and its text is fixed English.
 
-A page with no panes is not shown to visitors. Its address sends the visitor to `/storykeep`.
+A page with no panes is not shown to visitors: its address answers 404. While the home page has no panes, visitors to the site see "This site is being set up".
 
 ## Check it worked
 
-- Open `/<slug>` in a private window. You should see the page.
+- Publish the page, then open `/<slug>` in a private window. You should see the page.
 - Open the old slug after a rename. You should see the not-found page.
-- In **Manage Content > Story Fragments**, the **Status** column reads **Home** for the home page and **Published** for every other page.
+- In **Manage Content > Story Fragments**, the **Status** column reads **Home**, **Published** or **Draft**.
 
 :::caution[Not yet]
 
-- A saved page is public at once and is listed in `/sitemap.xml`. There is no draft state and no workaround.
+- A page cannot be scheduled, and a published page has no draft copy: saving it changes it live.
 - There is no revision history. A save replaces the previous version.
 - Two people saving the same page overwrite each other. Nothing warns either of them.
 - There is no duplicate or archive action for pages.

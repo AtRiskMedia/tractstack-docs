@@ -91,19 +91,21 @@ Open `http://localhost:4321` in your browser.
 
 You should see the **Install Tract Stack** form at `/storykeep/init`.
 
-Leave **Setup Code** empty: a development copy has none. Type your email in **Email Address**. Type a password of at least 8 characters in **Admin Password** and again in **Confirm Password**. Leave **Enable Turso Database** off. Click **Install**.
+Type your email in **Email Address**. Type a password of at least 8 characters in **Admin Password** and again in **Confirm Password**. Leave **Enable Turso Database** off. Click **Install**.
 
-You should see the browser move to **Sign in to your Storykeep** after a second. The form does not sign you in.
+You should see "What kind of story are you keeping?". The form signs you in to the account it made. (If it cannot, the sign-in page opens with the username filled in.)
 
 :::caution[Not yet]
 Until someone fills in this form, anyone who can reach the site can claim it. There is no rate limit. On your own machine the backend listens only on `127.0.0.1`. On a server, claim the site as soon as it is up.
 :::
 
-### 5. Sign in
+### 5. Set the site up
 
-Type `admin` in **Username** and the password you chose in **Password**. Click **Sign in**. The main admin's username is always `admin`.
+Tick any kinds of story that fit, or none, and click **Continue**. Type a name in **Site name** and click **Open my StoryKeep**.
 
-You should see "Welcome to your StoryKeep". The rest of StoryKeep opens after you save **Branding** once.
+You should see StoryKeep, with the card **Your StoryKeep** under the tabs.
+
+The next time you sign in, the username is `admin`. The main admin's username is always `admin`.
 
 ## What you made
 

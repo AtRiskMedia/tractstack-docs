@@ -99,7 +99,7 @@ The **Video** card also shows a **Transcripts:** line. It says whether AssemblyA
 ## Check it worked
 
 - In **Capabilities**, the **Video** card's switch is on and its **Transcripts:** line shows AssemblyAI as connected.
-- **Transcripts** appears as a tab in StoryKeep. On the first visit it shows **Transcripts Setup**. Click **Continue** to add the `bunny-video` content type the video tools need.
+- **Transcripts** appears as a tab in StoryKeep. The first time it is opened it adds the `bunny-video` content type the video tools need.
 
 :::caution[Limit]
 A switch stays on if you later remove a service's key. The feature then reads as off until the key is back.

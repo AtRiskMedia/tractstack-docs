@@ -90,7 +90,7 @@ The file has the columns `ID`, `First Name`, `Email` and `Created At`, newest fi
 - Signing in on a second device does not bring the answers given on the first.
 - The **Known Leads** figures in analytics show few or none of your leads. Use **Total Leads**.
 - Ten wrong codewords for one email within 15 minutes lock that email for everyone who tries it, until 15 minutes after the first wrong codeword. The count is kept in server memory and clears on a restart.
-- The **Email Sign-up Widget** in the editor's **Add Elements** toolbar shows only placeholder text on the live site. It is not a sign-up form. A button with the **Concierge** `profile` target leads to a page that does not exist. Point visitors to the header link instead.
+- There is no sign-up form to place on a page. A button with the **Concierge** `profile` target leads to a page that does not exist. Point visitors to the header link instead.
 - See [Limits](/reference/limits/).
   :::
 

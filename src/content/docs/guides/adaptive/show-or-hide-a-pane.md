@@ -23,17 +23,17 @@ checked: 2026-12-13, branch four (tractstack-go 90b4531, astro-tractstack d21497
 **For:** site owners who want a pane (a section of a page) to appear only for visitors who gave a certain answer.
 **Needs:** a StoryKeep sign-in as admin or editor. At least one question, made in [Ask visitors a question](/guides/adaptive/ask-a-question/). Works in every install mode.
 
-Visibility rules live on each pane, in the **Magic Paths** panel (`heldBeliefs` for show rules, `withheldBeliefs` for hide rules). The server checks them for each visitor before the page is sent, and again each time the visitor answers.
+Visibility rules live on each pane, in the **Who sees this** panel (`heldBeliefs` for show rules, `withheldBeliefs` for hide rules). The server checks them for each visitor before the page is sent, and again each time the visitor answers.
 
 ## Set a show rule
 
 1. Open the page in the editor.
-2. On the pane's bar, click **No Magic Path**. The **Magic Paths** panel opens.
+2. On the pane's bar, click **Everyone sees this**. The **Who sees this** panel opens.
 3. Under **Show Content When**, click the add button (**Add Show Condition**).
 4. In **Select Belief**, choose the question.
 5. In **Select Values**, choose the answer that shows the pane. **Match Any Value** shows the pane for any answer to that question.
 6. To accept more than one answer, click **Add value** and choose another. The pane shows when the visitor holds any one of the values (OR).
-7. Click **← Go Back** to close the panel. The pane's bar now reads **Has Magic Path**.
+7. Click **← Go Back** to close the panel. The pane's bar now reads **Only some visitors see this**.
 8. Click **Save** in the editor.
 
 ## Set a hide rule
@@ -81,7 +81,7 @@ Search engines and first-time visitors see the "no answers" version of each page
 - **A hidden pane is still in the page source.** Its full HTML is sent inside a wrapper that hides it with a style. Anyone can read it with "view source", and crawlers can read it. The same HTML is served by `GET /api/v1/fragments/panes/:id`. Do not use this to hide anything secret. There is no workaround.
 - An answer matches by exact value only. Scales have no order, so a rule such as "agree or stronger" is not possible. List each value instead.
 - The panel has no preview and no way to simulate a visitor. Test in a private window.
-- **No Magic Path** is offered only on standard panes of pages. It is not offered on creative panes, context panes or templates.
+- **Everyone sees this** is offered only on standard panes of pages. It is not offered on creative panes, context panes or templates.
 - A pane with only a hide rule gets no **Go Back** button.
 - When one answer reveals several panes at once, the page scrolls to one of them. It is not always the topmost.
 - The **Go Back** button has a `title` and no other label for screen readers.

@@ -11,7 +11,7 @@ checked: 2026-12-13, branch four
 **For:** admins and editors who want a video and its transcript in the site.
 **Needs:** Bunny Stream connected and **Video** switched on. An AssemblyAI key to transcribe. See [Connect Bunny Stream and AssemblyAI](/guides/video/connect-bunny-and-assemblyai/).
 
-All of this happens in the **Transcripts** tab of StoryKeep (`/storykeep/transcripts`). On your first visit it shows **Transcripts Setup**. Click **Continue** once. It adds the `bunny-video` content type that holds each video.
+All of this happens in the **Transcripts** tab of StoryKeep (`/storykeep/transcripts`). The first time it is opened it adds the `bunny-video` content type that holds each video.
 
 Each video becomes a record (a `bunny-video` resource) listed in the **Imported** tab.
 

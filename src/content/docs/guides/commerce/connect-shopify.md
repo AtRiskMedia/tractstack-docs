@@ -78,15 +78,14 @@ While Store is off, Shopify's webhooks are answered and thrown away. An order pa
 ## Import products
 
 1. Go to the Shopify area of StoryKeep (`/storykeep/shopify`). Admins and editors can use it.
-2. On the first visit, **Shopify Setup** asks you to click **Continue**. This adds the product record type to your site.
-3. Open the **Import Products** tab. Type in the search box ("Search products..."). The search matches product titles only, and shows 25 products per page.
-4. Beside a product, click the plus button (**Create Resource**). The **Import as...** window opens.
-5. Choose one:
+2. Open the **Import Products** tab. Type in the search box ("Search products..."). The search matches product titles only, and shows 25 products per page.
+3. Beside a product, click the plus button (**Create Resource**). The **Import as...** window opens.
+4. Choose one:
    - **Product**: a thing visitors buy.
    - **Shared Canonical Product**: one fee line that several bookable services share at checkout.
    - **Service (Bookable)**: a service visitors book and pay for. This also creates the linked product. See [Take bookings](/guides/commerce/bookings/).
-6. If the product has no `Mode` option, **Missing Smart Cart Architecture** appears. Click **Acknowledge & Import** to import it as ship-only, or **Cancel**. See [Offer local pickup](#offer-local-pickup).
-7. Check the fields in the form and save.
+5. If the product has no `Mode` option, **Missing Smart Cart Architecture** appears. Click **Acknowledge & Import** to import it as ship-only, or **Cancel**. See [Offer local pickup](#offer-local-pickup).
+6. Check the fields in the form and save.
 
 On import, Tract Stack stores the product in your site's own database. It downloads the product's images from Shopify and stores WebP copies in several sizes.
 

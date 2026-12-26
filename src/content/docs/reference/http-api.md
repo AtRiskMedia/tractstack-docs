@@ -112,24 +112,26 @@ All public. Each content type has the same three reads.
 
 More public reads:
 
-| Method | Path                                                           | Returns                                                                                               |
-| ------ | -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| GET    | `/api/v1/nodes/storyfragments/slug/:slug`                      | A page by slug.                                                                                       |
-| GET    | `/api/v1/nodes/storyfragments/slug/:slug/full-payload`         | A page with its panes.                                                                                |
-| GET    | `/api/v1/nodes/storyfragments/slug/:slug/personalized-payload` | A page as the current visitor sees it. Keys include `fragments`, `impressions`, `codeHookVisibility`. |
-| GET    | `/api/v1/nodes/storyfragments/home`                            | The home page.                                                                                        |
-| GET    | `/api/v1/nodes/storyfragments/home/personalized-payload`       | The home page as the current visitor sees it.                                                         |
-| GET    | `/api/v1/nodes/panes/slug/:slug`                               | A pane by slug.                                                                                       |
-| GET    | `/api/v1/nodes/panes/:id/template`                             | A pane as a reusable template.                                                                        |
-| GET    | `/api/v1/nodes/panes/context`                                  | All context panes.                                                                                    |
-| GET    | `/api/v1/nodes/panes/slug/:slug/full-payload`                  | A context pane with its content.                                                                      |
-| GET    | `/api/v1/nodes/resources/slug/:slug`                           | A resource by slug.                                                                                   |
-| GET    | `/api/v1/nodes/tractstacks/slug/:slug`                         | A tract stack by slug.                                                                                |
-| GET    | `/api/v1/nodes/beliefs/slug/:slug`                             | A belief by slug.                                                                                     |
-| GET    | `/api/v1/content/full-map`                                     | One map of the whole site's content.                                                                  |
-| GET    | `/api/v1/fragments/panes/:id`                                  | One pane's rendered HTML for the current visitor.                                                     |
-| GET    | `/api/v1/fragments/panes/:id/static`                           | One pane's rendered HTML, not personalised.                                                           |
-| POST   | `/api/v1/fragments/panes`                                      | Rendered HTML for up to 200 panes.                                                                    |
+| Method | Path                                                           | Returns                                                                                                           |
+| ------ | -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| GET    | `/api/v1/nodes/storyfragments/slug/:slug`                      | A page by slug.                                                                                                   |
+| GET    | `/api/v1/nodes/storyfragments/slug/:slug/full-payload`         | A page with its panes.                                                                                            |
+| GET    | `/api/v1/nodes/storyfragments/slug/:slug/personalized-payload` | A page as the current visitor sees it. Keys include `fragments`, `impressions`, `codeHookVisibility`.             |
+| GET    | `/api/v1/nodes/storyfragments/home`                            | The home page.                                                                                                    |
+| GET    | `/api/v1/nodes/storyfragments/home/personalized-payload`       | The home page as the current visitor sees it.                                                                     |
+| GET    | `/api/v1/nodes/panes/slug/:slug`                               | A pane by slug.                                                                                                   |
+| GET    | `/api/v1/nodes/panes/:id/template`                             | A pane as a reusable template.                                                                                    |
+| GET    | `/api/v1/nodes/panes/context`                                  | All context panes.                                                                                                |
+| GET    | `/api/v1/nodes/panes/slug/:slug/full-payload`                  | A context pane with its content.                                                                                  |
+| GET    | `/api/v1/nodes/resources/slug/:slug`                           | A resource by slug.                                                                                               |
+| GET    | `/api/v1/nodes/tractstacks/slug/:slug`                         | A tract stack by slug.                                                                                            |
+| GET    | `/api/v1/nodes/beliefs/slug/:slug`                             | A belief by slug.                                                                                                 |
+| GET    | `/api/v1/content/full-map`                                     | One map of the whole site's content. Since 2.18.0 a pane's row carries `codeHook`, the ready-made block it shows. |
+| GET    | `/api/v1/fragments/panes/:id`                                  | One pane's rendered HTML for the current visitor.                                                                 |
+| GET    | `/api/v1/fragments/panes/:id/static`                           | One pane's rendered HTML, not personalised.                                                                       |
+| POST   | `/api/v1/fragments/panes`                                      | Rendered HTML for up to 200 panes.                                                                                |
+
+**Drafts (new in 2.18.0).** A page made with `/create` is a draft, whatever the request says, and no save publishes it. To a request with no admin or editor sign-in, a draft does not exist: its addresses answer 404 as for a page that was never made, and it is left out of every list, of `/api/v1/content/full-map` and of search. The same holds for a pane that is not on a published page and is not a context page. A redirect that leads to a draft answers 404. A signed-in admin or editor is given all of them, with `isPublished` on each page.
 
 **A pane's private meta (new in 2.17.0).** For a signed-in admin or editor, each pane in the two payloads the editor loads, `/api/v1/nodes/storyfragments/slug/:slug/full-payload` and `/api/v1/nodes/panes/slug/:slug/full-payload`, carries `meta`: its rows of `pane_meta` by key. `meta.made` is the record of what made the pane, newest first, at most ten: `{step, calls: [{prompt, vendor, model, secondTry}], release, when, lost: [{kind, count}]}`. Anyone else gets the same panes without `meta`, and no other pane read ever carries it. `POST /api/v1/nodes/panes/bulk` takes a `meta` object beside a pane's fields: a key with a value is stored, a key sent as `null` is deleted, a key not sent is left as it is. Only the key `made` is accepted. `POST /api/v1/recipes/run-section` answers `vendor` and `model` beside `html`.
 
@@ -141,24 +143,25 @@ A page's private meta (the `story` record of a video page) is returned only to a
 
 All signed in.
 
-| Method | Path                                        | Does                                                                                                                                                   |
-| ------ | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| POST   | `/api/v1/nodes/storyfragments/create`       | Creates a page.                                                                                                                                        |
-| PUT    | `/api/v1/nodes/storyfragments/:id/complete` | Saves a whole page.                                                                                                                                    |
-| PUT    | `/api/v1/nodes/storyfragments/:id/seo`      | New in 2.17.0. Saves a page's `description`, `topics` and `socialImagePath`, whichever are sent, and its changed date, and nothing else. Signed in.    |
-| PUT    | `/api/v1/nodes/panes/:id/seo`               | New in 2.17.0. Saves a context page's `description` and `socialImagePath`. Refused for a pane that is not a context pane, and for `topics`. Signed in. |
-| DELETE | `/api/v1/nodes/storyfragments/:id`          | Deletes a page.                                                                                                                                        |
-| POST   | `/api/v1/nodes/panes/bulk`                  | Saves panes.                                                                                                                                           |
-| DELETE | `/api/v1/nodes/panes/bulk`                  | Deletes panes.                                                                                                                                         |
-| POST   | `/api/v1/nodes/panes/files/bulk`            | Links images to panes.                                                                                                                                 |
-| POST   | `/api/v1/nodes/<type>/create`               | Creates a menu, resource, tract stack, belief or epinet.                                                                                               |
-| PUT    | `/api/v1/nodes/<type>/:id`                  | Updates one.                                                                                                                                           |
-| DELETE | `/api/v1/nodes/<type>/:id`                  | Deletes one. A belief that a pane uses cannot be deleted.                                                                                              |
-| POST   | `/api/v1/nodes/files/create`                | Uploads an image.                                                                                                                                      |
-| DELETE | `/api/v1/nodes/files/:id`                   | Deletes an image.                                                                                                                                      |
-| POST   | `/api/v1/nodes/images/og`                   | Uploads a social share image.                                                                                                                          |
-| POST   | `/api/v1/tailwind/classes`                  | Style classes in use.                                                                                                                                  |
-| POST   | `/api/v1/tailwind/update`                   | Rebuilds the site stylesheet.                                                                                                                          |
+| Method | Path                                         | Does                                                                                                                                                                                  |
+| ------ | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| POST   | `/api/v1/nodes/storyfragments/create`        | Creates a page.                                                                                                                                                                       |
+| PUT    | `/api/v1/nodes/storyfragments/:id/complete`  | Saves a whole page.                                                                                                                                                                   |
+| PUT    | `/api/v1/nodes/storyfragments/:id/seo`       | New in 2.17.0. Saves a page's `description`, `topics` and `socialImagePath`, whichever are sent, and its changed date, and nothing else. Signed in.                                   |
+| PUT    | `/api/v1/nodes/storyfragments/:id/published` | New in 2.18.0. `{"published": true}` publishes a page; `false` makes it a draft again. It changes nothing else but the changed date. The home page answers 409 to `false`. Signed in. |
+| PUT    | `/api/v1/nodes/panes/:id/seo`                | New in 2.17.0. Saves a context page's `description` and `socialImagePath`. Refused for a pane that is not a context pane, and for `topics`. Signed in.                                |
+| DELETE | `/api/v1/nodes/storyfragments/:id`           | Deletes a page.                                                                                                                                                                       |
+| POST   | `/api/v1/nodes/panes/bulk`                   | Saves panes.                                                                                                                                                                          |
+| DELETE | `/api/v1/nodes/panes/bulk`                   | Deletes panes.                                                                                                                                                                        |
+| POST   | `/api/v1/nodes/panes/files/bulk`             | Links images to panes.                                                                                                                                                                |
+| POST   | `/api/v1/nodes/<type>/create`                | Creates a menu, resource, tract stack, belief or epinet.                                                                                                                              |
+| PUT    | `/api/v1/nodes/<type>/:id`                   | Updates one.                                                                                                                                                                          |
+| DELETE | `/api/v1/nodes/<type>/:id`                   | Deletes one. A belief that a pane uses cannot be deleted.                                                                                                                             |
+| POST   | `/api/v1/nodes/files/create`                 | Uploads an image.                                                                                                                                                                     |
+| DELETE | `/api/v1/nodes/files/:id`                    | Deletes an image.                                                                                                                                                                     |
+| POST   | `/api/v1/nodes/images/og`                    | Uploads a social share image.                                                                                                                                                         |
+| POST   | `/api/v1/tailwind/classes`                   | Style classes in use.                                                                                                                                                                 |
+| POST   | `/api/v1/tailwind/update`                    | Rebuilds the site stylesheet.                                                                                                                                                         |
 
 ## Site settings
 
