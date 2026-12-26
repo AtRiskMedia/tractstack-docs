@@ -41,7 +41,7 @@ The tab bar is the same on every StoryKeep page. Each tab is a link to its own a
 | **YouTube**        | `/storykeep/youtube`     | Admins and editors              | YouTube is on (`FEATURE_YOUTUBE`)      |
 | **Account**        | `/storykeep/account`     | Every signed-in admin or editor | Always                                 |
 
-A new site opens on two screens instead (since 2.18.0). The first asks "What kind of story are you keeping?": **Video**, **Booking**, **YouTube**, **Shop**, any number or none. The second, "Make it yours", asks for the site name, a set of colours, a logo (optional) and the site's address. **Open my StoryKeep** saves both. A site that was set up before 2.18.0 is not asked.
+A new site opens on two screens instead (since 2.18.0). The first asks "What kind of story are you keeping?": **Website**, **Video**, **Booking**, **YouTube**, **Shop**, any number or none. Each names the outside services it needs, and any that are optional. **Website** needs nothing, and has no card of its own in Your StoryKeep: its steps are the ones every site has. The second, "Make it yours", asks for the site name, a set of colours, a logo (optional) and the site's address. **Open my StoryKeep** saves both. A site that was set up before 2.18.0 is not asked.
 
 ## Other StoryKeep addresses
 

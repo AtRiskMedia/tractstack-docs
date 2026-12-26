@@ -48,7 +48,7 @@ You should see "What kind of story are you keeping?"
 
 ### 2. Set the site up
 
-Leave the four kinds as they are for now and click **Continue**. You can add one at any time.
+Tick **Website** and click **Continue**. You can add another kind at any time.
 
 You should see "Make it yours".
 
