@@ -148,7 +148,7 @@ Not released yet. `tractstack-go` and `astro-tractstack` must be upgraded togeth
 | Change                                                                            | What you see                                                                                                                                                                             |
 | --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [Start from what you have](/guides/pages/first-draft/)                            | A start screen that reads your website, your YouTube channel, your own words or three answers, deals it back as cards, and drafts up to ten pages. **Change this section** in the editor |
-| [Magic paths](/guides/adaptive/magic-paths/) with a draft                         | When your visitors come for different reasons, the draft asks them one question and has a section for each answer. You check the paths first                                             |
+| [Magic paths](/guides/adaptive/magic-paths/) with a draft                         | When your visitors come for different reasons, the draft asks them one question and has a section for each answer. **Who comes to you** is yours to change                               |
 | [The sandbox](/guides/operate/sandbox/)                                           | Makes a draft for anyone, with no account. It is kept for a week and can be downloaded                                                                                                   |
 | [People, news, events and questions](/guides/pages/people-news-events-questions/) | Four blocks that show lists you keep in Content, in your own colours and fonts                                                                                                           |
 | [Bring a draft](/guides/pages/bring-a-draft/)                                     | Opens a downloaded draft on your own site                                                                                                                                                |
@@ -174,6 +174,25 @@ Not released yet. `tractstack-go` and `astro-tractstack` must be upgraded togeth
 For anyone calling the HTTP API: `GET /api/v1/setup/suitcase` is now a `POST`, and `POST /api/v1/setup/complete` is gone. See [HTTP API](/reference/http-api/).
 
 If your own code imports `saasModalOpenStore`, it still builds in this release, and nothing sets it any more.
+
+## 2.20.0
+
+`astro-tractstack` 2.20.0 with the matching `tractstack-go`. Points and plans are for sites that `tractstack-saas` sets up. A site on a server of your own gets the other changes. No table of a site changes.
+
+### New
+
+- **Included with your site.** A hosted site drafts and rewrites with no key of its own, on the points of its plan. You can choose your own key instead. See [Plans and points](/guides/site/plans-and-points/).
+- **Get Starter**, **Get more points** and **Card, invoices and cancelling** are in **Advanced**, for the main admin.
+- A free site shows its main admin how its free days stand. Once a hosted site's time is over, visitors see "This site is temporarily unavailable."
+- `t8k-uninstall.sh tenant <id>` removes sites of a multi-site install.
+
+### Changed
+
+- **You check the magic paths first.** They are taken from what your site already says. A draft stops and shows them before its cards: uncheck one, **Refine with feedback**, **Look for another path**, or **Continue**. This takes the place of **Who comes to you**. See [Magic paths](/guides/adaptive/magic-paths/).
+- A draft shows each step, and how long it has taken.
+- **Skip this wizard** is the new name of **Later**, on the start screen of a new site.
+- **Make it yours** always asks for the slogan and the line at the foot of every page.
+- On the free plan, **Domains** says that a domain comes with Starter.
 
 ## Names
 
