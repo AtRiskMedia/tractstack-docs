@@ -13,7 +13,7 @@ sources:
     C-STORYKEEP-10,
   ]
 needs: none; all install modes
-checked: 2026-12-13, branch four
+checked: 2026-12-26, branch storyinit (the parts 2.19.0 changed); the rest as before
 ---
 
 **For:** site owners and developers who want records with fixed fields, such as people, events or places.
@@ -21,26 +21,26 @@ checked: 2026-12-13, branch four
 
 A record type you define is a category (**Resources** tab, **New Category**; stored in `KNOWN_RESOURCES` in the code). Each category has a list of typed fields. Each record in it is a resource (`resource` in the code).
 
-This guide makes the category and fills it. To show the records on a page, see [Show resources with a code hook](/guides/extend/show-resources-with-a-hook/) or [Create a family of pages from one content type](/guides/extend/collection-routes/).
+For people, news, events and questions there are ready-made lists and blocks: see [Show your people, news, events and questions](/guides/pages/people-news-events-questions/). This guide makes a category of your own and fills it. To show the records on a page, see [Show resources with a code hook](/guides/extend/show-resources-with-a-hook/) or [Create a family of pages from one content type](/guides/extend/collection-routes/).
 
 ## Create a category
 
-1. In StoryKeep, open **Manage Content**, then the **Resources** tab.
+1. In StoryKeep, open **Content**, then the **Kinds of thing** tab.
 2. Click **New Category**. The form "Create Resource Category" opens.
 3. Enter the **Category Name**. Use lowercase letters, digits and hyphens only (for example `team-members`). The name cannot be changed after the category is created.
 4. Click **Add field** for each field you need. For each field, choose a **Type**:
 
-   | Type            | What it holds                                                    |
-   | --------------- | ---------------------------------------------------------------- |
-   | Text            | one line of text (`string`)                                      |
-   | Number          | a number; set **Min Value** and **Max Value** if you need bounds |
-   | True/False      | a switch                                                         |
-   | Multiple Values | a list of paragraphs (`multi`)                                   |
-   | Date/Time       | a date and time                                                  |
-   | Image           | an uploaded image                                                |
+   | Type            | What it holds                                                                |
+   | --------------- | ---------------------------------------------------------------------------- |
+   | Text            | text (`string`); a field named `text` or `answer` has a box of several lines |
+   | Number          | a number; set **Min Value** and **Max Value** if you need bounds             |
+   | True/False      | a switch                                                                     |
+   | Multiple Values | a list of paragraphs (`multi`)                                               |
+   | Date/Time       | a date and time                                                              |
+   | Image           | an uploaded image                                                            |
 
 5. Tick **Optional** on any field a record may leave empty.
-6. Save the category. A new tab with the category's name appears in **Manage Content**.
+6. Save the category. A new tab with the category's name appears in **Content**.
 
 ## Point a field at another category
 
@@ -58,7 +58,7 @@ One reference per field. A category cannot point at itself. Nothing checks that 
 
 ## Add a record
 
-1. Open the category's tab in **Manage Content**.
+1. Open the category's tab in **Content**.
 2. Click **Create <Category>** (the button carries the category's name).
 3. Fill **Title**, **Slug** and **One-liner**, then one input per field.
 4. Save.

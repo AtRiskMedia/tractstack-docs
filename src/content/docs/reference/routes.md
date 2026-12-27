@@ -32,7 +32,7 @@ sources:
     fix A5 as built,
   ]
 needs: none
-checked: 2026-12-20, branch installer
+checked: 2026-12-26, branch storyinit (the parts 2.19.0 changed); the rest as before
 ---
 
 This page lists the addresses a site answers in a browser. The JSON routes of the backend are on [HTTP API](/reference/http-api/).
@@ -48,9 +48,9 @@ This page lists the addresses a site answers in a browser. The JSON routes of th
 | `/cart/reset`        | Clears the cart.                                                                                                                                                                                                                                                                                                                           |
 | `/privacy`           | Privacy page. Fixed text.                                                                                                                                                                                                                                                                                                                  |
 | `/terms`             | Terms page. Fixed text.                                                                                                                                                                                                                                                                                                                    |
-| `/storykeep/profile` | The visitor's own profile, titled "Configure your Session".                                                                                                                                                                                                                                                                                |
+| `/storykeep/profile` | The visitor's own profile, titled "You and this site".                                                                                                                                                                                                                                                                                     |
 | `/maint?from=<path>` | Shown when the backend cannot be reached. Title "Service Temporarily Unavailable". It checks every 30 seconds and sends the visitor back when the backend answers. A page that fails its first health check is sent with `from=/`, so the visitor comes back to the home page, not the page asked for. It stops after 240 tries (2 hours). |
-| `/sandbox`           | A no-login editor on an empty page. Single-site installs with the sandbox secrets set only. Saving does nothing there.                                                                                                                                                                                                                     |
+| `/sandbox`           | Makes a draft from a visitor's own website or channel, with no account. `?from=` fills in the address; `?edit=<page>` opens a page of their draft. Single-site installs with the sandbox secrets set only. See [The sandbox](/guides/operate/sandbox/).                                                                                    |
 | `/<route>/<slug>`    | A page in a family of pages made in Extend from one content type (collection route). Single-site installs only.                                                                                                                                                                                                                            |
 
 Every visitor page is complete server-rendered HTML.
@@ -97,7 +97,7 @@ The not-found page is `src/pages/404.astro`. It is titled "404 - Page Not Found"
 | A deleted page                                                 | Redirects aimed at it lead to the not-found page.                      |
 
 :::note
-Admins and editors list, add and remove redirects in StoryKeep > **Manage Content**, sub-tab **Redirects**: fields **Old path** and **Target page**, button **Add Redirect**, and a trash button on each row. Scripts can also use the backend routes under `/api/v1/admin/redirects`. See [HTTP API](/reference/http-api/).
+Admins and editors list, add and remove redirects in StoryKeep > **Content**, sub-tab **Redirects**: fields **Old path** and **Target page**, button **Add Redirect**, and a trash button on each row. Scripts can also use the backend routes under `/api/v1/admin/redirects`. See [HTTP API](/reference/http-api/).
 :::
 
 ## Generated files
@@ -135,24 +135,25 @@ An id with no hook file answers "CodeHook not activated for this install." See [
 
 All StoryKeep pages need a staff sign-in, except the sign-in pages themselves.
 
-| Address                  | Tab or page                   | Who sees it                                      |
-| ------------------------ | ----------------------------- | ------------------------------------------------ |
-| `/storykeep`             | **Analytics** (the dashboard) | Admins and editors                               |
-| `/storykeep/pages`       | **Web Pages**                 | Admins and editors                               |
-| `/storykeep/manage`      | **Manage Content**            | Admins and editors                               |
-| `/storykeep/branding`    | **Branding**                  | Admins and editors                               |
-| `/storykeep/advanced`    | **Advanced**                  | Admins. Editors are sent to `/storykeep`.        |
-| `/storykeep/extend`      | **Extend**                    | Admins and editors, single-site installs only    |
-| `/storykeep/shopify`     | **Shopify**                   | When Store is on                                 |
-| `/storykeep/bookings`    | **Bookings**                  | When Bookings is on                              |
-| `/storykeep/transcripts` | **Transcripts**               | When Video is on                                 |
-| `/storykeep/youtube`     | **YouTube**                   | When YouTube is on                               |
-| `/storykeep/account`     | **Account**                   | Any signed-in staff member                       |
-| `/storykeep/init`        | **Install Tract Stack** form  | A site not yet set up, single-site installs only |
-| `/storykeep/login`       | Sign in                       | Anyone                                           |
-| `/storykeep/logout`      | Sign out                      | Anyone                                           |
-| `/storykeep/forgot`      | Forgotten password            | Anyone                                           |
-| `/storykeep/reset`       | Password reset                | Anyone with a reset link                         |
+| Address                  | Tab or page                                                                                 | Who sees it                                              |
+| ------------------------ | ------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| `/storykeep`             | **Analytics** (the dashboard)                                                               | Admins and editors                                       |
+| `/storykeep/pages`       | **Content**                                                                                 | Admins and editors                                       |
+| `/storykeep/start`       | The start screen: a draft from what you have. Open before the site is set up. New in 2.19.0 | Admins and editors; admins only until the site is set up |
+| `/storykeep/manage`      | Sends you to `/storykeep/pages` since 2.19.0                                                | Admins and editors                                       |
+| `/storykeep/branding`    | **Branding**                                                                                | Admins and editors                                       |
+| `/storykeep/advanced`    | **Advanced**                                                                                | Admins. Editors are sent to `/storykeep`.                |
+| `/storykeep/extend`      | **Extend**                                                                                  | Admins and editors, single-site installs only            |
+| `/storykeep/shopify`     | **Shopify**                                                                                 | When Store is on                                         |
+| `/storykeep/bookings`    | **Bookings**                                                                                | When Bookings is on                                      |
+| `/storykeep/transcripts` | **Transcripts**                                                                             | When Video is on                                         |
+| `/storykeep/youtube`     | **YouTube**                                                                                 | When YouTube is on                                       |
+| `/storykeep/account`     | **Account**                                                                                 | Any signed-in staff member                               |
+| `/storykeep/init`        | **Install Tract Stack** form                                                                | A site not yet set up, single-site installs only         |
+| `/storykeep/login`       | Sign in                                                                                     | Anyone                                                   |
+| `/storykeep/logout`      | Sign out                                                                                    | Anyone                                                   |
+| `/storykeep/forgot`      | Forgotten password                                                                          | Anyone                                                   |
+| `/storykeep/reset`       | Password reset                                                                              | Anyone with a reset link                                 |
 
 ## Page editor
 

@@ -20,7 +20,7 @@ sources:
     TENANCY FTD,
   ]
 needs: [shell with sudo, multi-site or dedicated install, provisioning secret]
-checked: 2026-12-20, branch installer
+checked: 2026-12-26, branch storyinit (the parts 2.19.0 changed); the rest as before
 sidebar:
   badge: Multi-site only
 ---
@@ -92,6 +92,7 @@ Without the code the server answers 403. The code works once; it is also `SETUP_
    | `adminPassword` or `adminPasswordHash` | The main admin's password, or its bcrypt hash.                                                                                                                                                                                                                                                                                     |
    | `tursoDatabaseURL`, `tursoAuthToken`   | Optional. Put the site's database on Turso instead of a local SQLite file.                                                                                                                                                                                                                                                         |
    | `aaiApiKey`                            | Optional. The site's AssemblyAI key.                                                                                                                                                                                                                                                                                               |
+   | `claudeApiKey`                         | Optional. The site's Claude key. New in 2.19.0.                                                                                                                                                                                                                                                                                    |
    | `hydrationToken`                       | Optional. A lowercase UUID that names a suitcase (below).                                                                                                                                                                                                                                                                          |
    | `wantedDomain`                         | Optional. A domain the site's owner named when they ordered. The site is not set up under it and nothing is registered for it: it is kept as a note, and the site offers it to its main admin in Your StoryKeep ([If you named a domain when you ordered](/guides/site/redirect-domains/#if-you-named-a-domain-when-you-ordered)). |
 
@@ -125,22 +126,22 @@ At start, each site runs its start-up steps: load its settings, create missing t
 
 The list of sites set aside is printed at start and logged. StoryKeep does not show it. See [Troubleshoot](/guides/operate/troubleshoot/).
 
-## The suitcase: one page to start with
+## The suitcase: a draft to start with
 
-A new site can arrive with one page already built. This needs a hub service that is not part of Tract Stack's two code repositories.
+A new site can arrive with a draft of its pages, made in a [sandbox](/guides/operate/sandbox/) and ordered from there. This needs a hub service that is not part of Tract Stack's two code repositories. **Rewritten in 2.19.0.**
 
-1. The hub stores the page as `/home/t8k/suitcases/<hydrationToken>.json` and passes `hydrationToken` in the provisioning call.
-2. The first time an admin opens **Branding** on the new site, StoryKeep fetches the suitcase from the hub's local agent at `127.0.0.1:8081` (10-second timeout).
-3. The wizard shows "Preparing installation..." and "Unpacking suitcase content". The page replaces the starter `hello` page and becomes the home page. The normal save dialog opens.
-4. After the save, the token is cleared.
+1. The hub leaves the file on the node as `/home/t8k/suitcases/<hydrationToken>.json` and passes `hydrationToken` in the provisioning call.
+2. The first time the main admin opens the start screen (`/storykeep/start`), the Go server asks the node's agent at `127.0.0.1:8081` for it, with a limit of 60 seconds and 10 MB. The file is checked like [any other](/reference/suitcase/).
+3. It becomes a draft that is ready to save. The site tells the agent to delete its copy and clears the token, so it is taken in once.
+4. The admin sees the pages, clicks **Save these drafts**, and publishes them when ready. This works before or after **Make it yours**.
 
-If the hub agent is not running, the wizard is skipped without a message.
+If the agent does not answer, the start screen opens without the draft, and asks again at the next visit. An order with no draft in it is fine.
 
 :::note[Not yet]
 
 - No API call removes a site. See [Remove a site](/guides/operate/uninstall/) for what the uninstaller does.
 - Extend is off on a multi-site install. Sites there get the shared set of code hooks only.
-- A suitcase holds exactly one page. It is not a whole-site export.
+- A suitcase holds pages and what they use. It is not a whole-site export: there are no visitors, leads, settings or accounts in it.
 - The hub that sends provisioning calls and packs suitcases is outside the Tract Stack repositories. Its use is not documented here.
   :::
 

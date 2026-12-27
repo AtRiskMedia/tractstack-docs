@@ -16,12 +16,12 @@ sources:
     C-VIDEO-13,
   ]
 needs: none
-checked: 2026-12-13, branch four
+checked: 2026-12-26, branch storyinit (the parts 2.19.0 changed); the rest as before
 ---
 
 This page lists the parts of a content type you define (a **Resource Category**; `resource` in the API), the field types, the bulk import format, and the categories Tract Stack creates itself.
 
-Where to find it: StoryKeep > **Manage Content** > **Resources** > **New Category** ("Create Resource Category"). Admins and editors. All install modes.
+Where to find it: StoryKeep > **Content** > **Kinds of thing** > **New Category** ("Create Resource Category"). Admins and editors. All install modes.
 
 ## Category
 
@@ -74,7 +74,7 @@ Every resource has these fields, plus one per field of its category:
 | `categorySlug` | (the category tab) | Required                                           |
 | `actionLisp`   | (none)             | Optional action                                    |
 
-Create and edit: StoryKeep > **Manage Content** > the category's own tab > **Create <Category>**.
+Create and edit: StoryKeep > **Content** > the category's own tab > **Create <Category>**.
 
 ## Image fields
 

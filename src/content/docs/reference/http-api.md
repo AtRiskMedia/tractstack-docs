@@ -33,7 +33,7 @@ sources:
     routes.go re-checked on branch four,
   ]
 needs: none
-checked: 2026-12-20, branch installer; route list checked against tractstack-go routes.go
+checked: 2026-12-26, branch storyinit (the parts 2.19.0 changed); the rest as before
 ---
 
 This page lists every route of the Go backend, grouped by area, with who may call it. Addresses a browser opens are on [Routes](/reference/routes/).
@@ -75,21 +75,20 @@ This page lists every route of the Go backend, grouped by area, with who may cal
 
 ## Health and setup
 
-| Method | Path                                 | Access                                                                                                                    | Does                                                                                                                                                                                              |
-| ------ | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| GET    | `/health`                            | Public, no site needed                                                                                                    | Answers `{"status":"alive"}`.                                                                                                                                                                     |
-| GET    | `/api/v1/health`                     | Public                                                                                                                    | `healthy` for an active site; `needsSetup: true` for a site not yet set up; otherwise 503.                                                                                                        |
-| POST   | `/api/v1/setup/initialize`           | Public, or `X-Provisioning-Secret` when `PROVISIONING_SECRET` is set, or `setupCode` in the body when `SETUP_CODE` is set | Sets up a site. Body: `setupCode`, `tenantId`, `adminEmail`, `adminPassword`, `adminPasswordHash`, `hydrationToken`, `tursoDatabaseURL`, `tursoAuthToken`, `domain`, `aaiApiKey`, `wantedDomain`. |
-| GET    | `/api/v1/setup/suitcase`             | Admin                                                                                                                     |                                                                                                                                                                                                   |
-| POST   | `/api/v1/setup/complete`             | Admin                                                                                                                     |                                                                                                                                                                                                   |
-| GET    | `/api/v1/tenant/capacity`            | Public. Multi-site servers only.                                                                                          |                                                                                                                                                                                                   |
-| GET    | `/api/v1/resolve-domain?host=<host>` | Public, no site needed                                                                                                    | Returns the site id registered for a hostname.                                                                                                                                                    |
-| GET    | `/api/v1/admin/db/stats`             | Signed in                                                                                                                 | Database connection counts.                                                                                                                                                                       |
-| GET    | `/api/v1/admin/orphan-analysis`      | Signed in                                                                                                                 | Content that nothing uses.                                                                                                                                                                        |
+| Method | Path                                 | Access                                                                                                                    | Does                                                                                                                                                                                                              |
+| ------ | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GET    | `/health`                            | Public, no site needed                                                                                                    | Answers `{"status":"alive"}`.                                                                                                                                                                                     |
+| GET    | `/api/v1/health`                     | Public                                                                                                                    | `healthy` for an active site; `needsSetup: true` for a site not yet set up; otherwise 503.                                                                                                                        |
+| POST   | `/api/v1/setup/initialize`           | Public, or `X-Provisioning-Secret` when `PROVISIONING_SECRET` is set, or `setupCode` in the body when `SETUP_CODE` is set | Sets up a site. Body: `setupCode`, `tenantId`, `adminEmail`, `adminPassword`, `adminPasswordHash`, `hydrationToken`, `tursoDatabaseURL`, `tursoAuthToken`, `domain`, `aaiApiKey`, `claudeApiKey`, `wantedDomain`. |
+| POST   | `/api/v1/setup/suitcase`             | Main admin                                                                                                                | Takes in the draft a hosted site was ordered with, once, and answers `{"id"}` of a draft ready to save, or 404. Until 2.19.0 this was a `GET`, with `/api/v1/setup/complete` to end it; both are gone.            |
+| GET    | `/api/v1/tenant/capacity`            | Public. Multi-site servers only.                                                                                          |                                                                                                                                                                                                                   |
+| GET    | `/api/v1/resolve-domain?host=<host>` | Public, no site needed                                                                                                    | Returns the site id registered for a hostname.                                                                                                                                                                    |
+| GET    | `/api/v1/admin/db/stats`             | Signed in                                                                                                                 | Database connection counts.                                                                                                                                                                                       |
+| GET    | `/api/v1/admin/orphan-analysis`      | Signed in                                                                                                                 | Content that nothing uses.                                                                                                                                                                                        |
 
 ## Redirects
 
-**New in 4.** Redirects from the old slug of a renamed page to its current slug. They can also be managed in StoryKeep > **Manage Content**, sub-tab **Redirects**. See [Routes](/reference/routes/#redirects-for-moved-pages).
+**New in 4.** Redirects from the old slug of a renamed page to its current slug. They can also be managed in StoryKeep > **Content**, sub-tab **Redirects**. See [Routes](/reference/routes/#redirects-for-moved-pages).
 
 | Method | Path                            | Access    | Does                                                                                                                            |
 | ------ | ------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------- |
@@ -226,25 +225,34 @@ For a site's main admin only, and only on a production install; elsewhere they a
 
 ## Analytics and leads
 
-| Method | Path                                | Access                                                                          |
-| ------ | ----------------------------------- | ------------------------------------------------------------------------------- |
-| GET    | `/api/v1/analytics/dashboard`       | Signed in, or public when `EXPOSE_ANALYTICS=true`                               |
-| GET    | `/api/v1/analytics/content-summary` | Same                                                                            |
-| GET    | `/api/v1/analytics/epinet/:id`      | Same                                                                            |
-| GET    | `/api/v1/analytics/all`             | Same                                                                            |
-| GET    | `/api/v1/admin/pulse`               | Signed in                                                                       |
-| GET    | `/api/v1/admin/leads`               | Admin                                                                           |
-| GET    | `/api/v1/admin/leads/download`      | Admin. A file `leads.csv` with the columns `ID, First Name, Email, Created At`. |
+| Method    | Path                                | Access                                                                                                                                                                                  |
+| --------- | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GET       | `/api/v1/analytics/dashboard`       | Signed in, or public when `EXPOSE_ANALYTICS=true`                                                                                                                                       |
+| GET       | `/api/v1/analytics/content-summary` | Same                                                                                                                                                                                    |
+| GET       | `/api/v1/analytics/epinet/:id`      | Same                                                                                                                                                                                    |
+| GET       | `/api/v1/analytics/all`             | Same                                                                                                                                                                                    |
+| GET       | `/api/v1/analytics/pages`           | Signed in, whatever `EXPOSE_ANALYTICS` says: it names drafts                                                                                                                            |
+| GET       | `/api/v1/admin/pulse`               | Signed in                                                                                                                                                                               |
+| GET       | `/api/v1/admin/leads`               | Admin                                                                                                                                                                                   |
+| GET       | `/api/v1/admin/leads/download`      | Admin. A file `leads.csv` with the columns `ID, First Name, Email, Created At, Preference, Joined From`.                                                                                |
+| POST      | `/api/v1/admin/leads/:id/remove`    | Admin. Sets the preference to None                                                                                                                                                      |
+| GET, POST | `/api/v1/admin/campaigns`           | Signed in                                                                                                                                                                               |
+| PUT       | `/api/v1/admin/campaigns/:id`       | Signed in. Everything but the link's ending                                                                                                                                             |
+| POST      | `/api/v1/list/join`                 | Public. Body `firstName`, `email`, `source` (`list` or `sandbox`), `page`, `note`, `sessionId`. The answer is the same whether or not the email was known. 404 on a shop without Resend |
+| POST      | `/api/v1/list/leave`                | Public. Body `token`, from the link in the welcome email                                                                                                                                |
 
 Analytics query parameters:
 
-| Parameter        | Value                                                 |
-| ---------------- | ----------------------------------------------------- |
-| `startHour`      | Hours ago the range starts. Default 168, at most 673. |
-| `endHour`        | Hours ago the range ends. Default 0, at most 672.     |
-| `visitorType`    | `all`, `known` or `anonymous`.                        |
-| `userId`         | A visitor alias.                                      |
-| `appliedFilters` | JSON list of `{beliefSlug, value}`.                   |
+| Parameter        | Value                                                                                           |
+| ---------------- | ----------------------------------------------------------------------------------------------- |
+| `startHour`      | Hours ago the range starts. Default 168, at most 673.                                           |
+| `endHour`        | Hours ago the range ends. Default 0, at most 672.                                               |
+| `visitorType`    | `all`, `known` or `anonymous`.                                                                  |
+| `userId`         | A visitor alias.                                                                                |
+| `appliedFilters` | JSON list of `{beliefSlug, value}`.                                                             |
+| `arrival`        | `new` or `returning`.                                                                           |
+| `campaign`       | A campaign's id.                                                                                |
+| `split`          | `arrival`, `known`, `campaign` or `q:<question slug>`: the group the journey chart starts with. |
 
 Answers may carry `refreshing`, `userCountsTruncated` or `status: "loading"`. An unknown epinet answers 404. A bad hour answers 400. While the analytics service is backing off after a failure, the answer is 503 (the back-off is 60 seconds).
 
@@ -262,6 +270,41 @@ Answers may carry `refreshing`, `userCountsTruncated` or `status: "loading"`. An
 A call that gives no usable reply answers `{success: false, error: "llm:<kind>:<vendor>"}`. The kinds are `truncated` (the reply stopped at the length limit), `refused`, `key`, `credit`, `busy`, `timeout`, `off` (the site has no key) and `failed`. The status is 409 for `key`, `credit` and `off`, and 502 for the rest. A cut-off or declined reply is never returned as a success.
 
 `/api/v1/fragments/ast-check` takes the body of `ast-preview` and answers `{html, report: {items: [{kind, count, detail}]}, tree}`: the pane as it will be served, what in it will be removed or out of the editor's reach (`element-removed`, `text-not-editable`, `link-unset`; until 2.17.0 also `link-not-configurable`, which the editor now ignores), and, since 2.17.0, `tree`: the tree that was sent with every element and attribute the live page removes taken out. The editor stores that tree. A removed element's children take its place; a link is never removed, and an address that is not served becomes `#`.
+
+## First drafts
+
+New in 2.19.0. For a signed-in admin or editor, or for a sandbox visitor through `/api/sandbox`. Each sees only their own; another's answers 404.
+
+| Method | Path                                             | Does                                                                                                                                                                    |
+| ------ | ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| POST   | `/api/v1/builds`                                 | Starts one. Body `source` (`kind`: `website`, `youtube`, `words` or `answers`; `address`, `words`, `answers`, `videos`, `type`) and `blocks`. 409 when one is under way |
+| GET    | `/api/v1/builds/current`                         | `id` of the one under way, `saved` (the last one saved, when none is), `channels` (`any`, `own` or `none`) and `writes`                                                 |
+| GET    | `/api/v1/builds/:id?since=<version>`             | How it stands. Short when nothing changed since that version                                                                                                            |
+| DELETE | `/api/v1/builds/:id`                             | Deletes it                                                                                                                                                              |
+| PUT    | `/api/v1/builds/:id/understanding`               | Changes the card: `name`, `oneLine`, `language`, `visitors`                                                                                                             |
+| PUT    | `/api/v1/builds/:id/cards`                       | Keeps the cards as the author left them (`cards`), and starts the build (`build`)                                                                                       |
+| POST   | `/api/v1/builds/:id/retry`                       | Goes on after a failure. `again: "plan"` plans the pages anew                                                                                                           |
+| POST   | `/api/v1/builds/:id/panes/:pane/draft`           | Hands a section over to be drafted                                                                                                                                      |
+| PUT    | `/api/v1/builds/:id/panes/:pane`, `/pages/:page` | Keeps a finished section, or a page changed by hand                                                                                                                     |
+| POST   | `/api/v1/builds/:id/change`                      | Changes a section, for the sandbox                                                                                                                                      |
+| GET    | `/api/v1/builds/:id/pictures/:picture?size=full` | A picture, as base64 in JSON                                                                                                                                            |
+| POST   | `/api/v1/builds/:id/pictures/full`               | Fetches the pictures in use at full size                                                                                                                                |
+| GET    | `/api/v1/builds/:id/suitcase`                    | The finished draft as one [file](/reference/suitcase/)                                                                                                                  |
+| POST   | `/api/v1/builds/:id/saved`                       | Notes that its pages are on the site                                                                                                                                    |
+| POST   | `/api/v1/suitcases`                              | Takes a file in. Signed in only                                                                                                                                         |
+| POST   | `/api/v1/sandbox/said`                           | Counts a step of the sandbox                                                                                                                                            |
+| GET    | `/api/v1/sandbox/days?days=28`                   | The sandbox's counts. Signed in only                                                                                                                                    |
+
+## Fonts
+
+New in 2.19.0.
+
+| Method | Path                                                                                          | Access                                   |
+| ------ | --------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| GET    | `/api/v1/config/fonts`                                                                        | Signed in                                |
+| PUT    | `/api/v1/config/fonts`                                                                        | Admin                                    |
+| GET    | `/api/v1/config/fonts/find?q=`; POST `/install`, `/upload`; DELETE `/api/v1/config/fonts/:id` | Admin. Not on a multi-site server        |
+| GET    | `/api/v1/fonts/core/:file`                                                                    | Public. A file of the ten built-in pairs |
 
 ## Store and bookings
 
@@ -385,20 +428,20 @@ Called by outside services. Each takes `?tenantId=<site>`. While the feature is 
 
 The Astro site has its own `/api/` routes. Most pass a call on to the backend.
 
-| Path                                                                                   | Use                                                                                                                      |
-| -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `/api/auth/profile`, `/api/auth/decode`, `/api/auth/login`, `/api/auth/logout`         | Sign-in                                                                                                                  |
-| `/api/booking/availability`, `hold`, `release`, `confirm`, `cancel`, `list`, `metrics` | Bookings                                                                                                                 |
-| `/api/shopify/createCart`, `/api/shopify/getProducts`                                  | Store                                                                                                                    |
-| `/api/sales/list`, `/api/sales/metrics`                                                | Store                                                                                                                    |
-| `/api/google/oauth/start`, `callback`, `disconnect`                                    | Google sign-in                                                                                                           |
-| `/api/bunny/getVideos`                                                                 | Video                                                                                                                    |
-| `/api/youtube/getVideos`, `/api/youtube/getCurrentBroadcast`                           | YouTube. Public, not cached.                                                                                             |
-| `/api/css`                                                                             | Compiles a creative pane's CSS. Body up to 10 MB.                                                                        |
-| `/api/tailwind`                                                                        | Rebuilds the stylesheet on save.                                                                                         |
-| `/api/sandbox`                                                                         | Sandbox relay. Actions `preview`, `ast-preview`, `aai`. Needs the `X-Sandbox-Token` header and the `sandbox_sid` cookie. |
-| `/api/extend/stamp`                                                                    | Which build is live.                                                                                                     |
-| `/api/orphan-analysis`                                                                 | Relays the orphan scan. 30-second timeout.                                                                               |
+| Path                                                                                   | Use                                                                                                                                                                                                             |
+| -------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/api/auth/profile`, `/api/auth/decode`, `/api/auth/login`, `/api/auth/logout`         | Sign-in                                                                                                                                                                                                         |
+| `/api/booking/availability`, `hold`, `release`, `confirm`, `cancel`, `list`, `metrics` | Bookings                                                                                                                                                                                                        |
+| `/api/shopify/createCart`, `/api/shopify/getProducts`                                  | Store                                                                                                                                                                                                           |
+| `/api/sales/list`, `/api/sales/metrics`                                                | Store                                                                                                                                                                                                           |
+| `/api/google/oauth/start`, `callback`, `disconnect`                                    | Google sign-in                                                                                                                                                                                                  |
+| `/api/bunny/getVideos`                                                                 | Video                                                                                                                                                                                                           |
+| `/api/youtube/getVideos`, `/api/youtube/getCurrentBroadcast`                           | YouTube. Public, not cached.                                                                                                                                                                                    |
+| `/api/css`                                                                             | Compiles a creative pane's CSS. Body up to 10 MB.                                                                                                                                                               |
+| `/api/tailwind`                                                                        | Rebuilds the stylesheet on save.                                                                                                                                                                                |
+| `/api/sandbox`                                                                         | Sandbox relay. Actions `preview`, `ast-preview`, `ast-check`, `llm`, `press` (a draft's own requests, each by name) and `renew` (a new token). Needs the `X-Sandbox-Token` header and the `sandbox_sid` cookie. |
+| `/api/extend/stamp`                                                                    | Which build is live.                                                                                                                                                                                            |
+| `/api/orphan-analysis`                                                                 | Relays the orphan scan. 30-second timeout.                                                                                                                                                                      |
 
 ## Related
 

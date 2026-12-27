@@ -47,7 +47,7 @@ sources:
     "01 What is unusual item 1",
   ]
 needs: nothing; applies to every install mode
-checked: 2026-12-13, branch four
+checked: 2026-12-26, branch storyinit (the parts 2.19.0 changed); the rest as before
 ---
 
 **For:** site owners first, then developers. **Needs:** nothing.
@@ -56,7 +56,7 @@ checked: 2026-12-13, branch four
 
 A page in Tract Stack is an ordered list of sections. Each section is a pane (**Pane** on screen, as in **Insert Pane here** and **Re-use Pane**). A pane is self-contained: its words, its layout, its show-or-hide rule and its widgets are stored together as one record. So each pane can be written, fed with live data, shown or hidden for a visitor, and measured on its own.
 
-In StoryKeep, a page is listed as a **Story Fragment** under **Manage Content**, and as a card under **Web Pages**. These docs say "page".
+In StoryKeep, pages are the first list under **Content**. These docs say "page".
 
 ```text
 One page, five panes
@@ -88,7 +88,7 @@ The page arrives complete. A reader without JavaScript still gets the content of
 - **Standard pane.** Built in the visual editor from blocks: paragraphs, headings, lists, images, buttons, widgets, grids and background art. Each block is styled from a fixed list of style settings, per screen size.
 - **Creative pane.** Free-form HTML with its own CSS, made with **Creative Design** or pasted in. You edit its text, images, links and buttons in place. Its structure is fixed, and it has no style panels, no **Magic Paths** and no **Impression**.
 
-You add a pane from **Insert Pane here**, which opens one menu of tiles: **Standard Layout**, **Two-Column Grid**, **Creative Design**, **Design Library**, **Paste HTML**, **Ready-made Block**, **Visual Break** and **Re-use Pane**, with a **Blank Slate** link under them. The first three tiles need a Claude or AssemblyAI key on the site.
+You add a pane from **Insert Pane here**, which opens one menu of tiles: **Standard Layout**, **Two-Column Grid**, **Creative Design**, **Design Library**, **Paste HTML**, **Ready-made Block**, **Visual Break** and **Re-use Pane**, with a **Blank Slate** link under them. The first three tiles need a key for Claude, ChatGPT, Gemini or AssemblyAI on the site.
 
 ## The four things a pane can be on its own
 
@@ -133,6 +133,8 @@ It is kept beside the pane, in its own table (`pane_meta`), not in the pane's op
 
 A hand edit does not remove the record. The pane's own changed date says it was touched since.
 
+A section of a first draft also keeps its brief: its part of the plan, its facts, and what was asked since. **Change this section** works from it. Like the record above, it is sent only to a signed-in admin or editor. New in 2.19.0.
+
 ## Limits of this design
 
 - Show-or-hide rules are offered only on standard panes of pages. They are not offered on creative panes, context pages or templates.
@@ -140,7 +142,7 @@ A hand edit does not remove the record. The pane's own changed date says it was 
 - There are no revisions. A new page is a draft until it is published (since 2.18.0); after that a save is live at once. Nothing detects two people editing the same page.
 - A page is one flat list. Pages do not nest, and a page address is one segment, such as `/workshop`.
 - A pane holds at most one code hook.
-- **Delete Pane** takes a pane off the page. The pane stays stored. **Manage Content** > **Panes** lists panes not linked to any page for deletion. Context pages are listed there as unused too, and can be selected and deleted with the rest.
+- **Delete Pane** takes a pane off the page. The pane stays stored. **Content** > **Sections** lists panes not linked to any page for deletion. Context pages are listed there as unused too, and can be selected and deleted with the rest.
 - A hidden pane's full HTML is in the page source, so hidden text can be read in view-source and by crawlers.
 
 Full list: [Limits](/reference/limits/).

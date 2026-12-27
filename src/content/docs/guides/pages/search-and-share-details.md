@@ -27,7 +27,7 @@ checked: 2026-12-24, branch llm (built, not released), from the code and its tes
 2. In the page bar, click **SEO Ready?** (or **Title: …**). The **Page SEO** panel opens. Adding `?seo` to the editor address opens it on load.
 3. Fill **Page Title**. 35 to 60 characters is marked valid; 70 is the most.
 4. Fill **Page Description**. The counter under the box shows its length against 155 characters.
-   - On a site with a Claude or AssemblyAI key, **Write from this page** writes it for you from the page's title and text. It replaces what is in the box; **Undo** puts the previous text back. The button is disabled until the page has some text.
+   - On a site with a key for Claude, ChatGPT, Gemini or AssemblyAI, **Write from this page** writes it for you from the page's title and text. It replaces what is in the box; **Undo** puts the previous text back. The button is disabled until the page has some text.
 5. Add **Topics**. Pick existing topics or type new ones. Topics are shared across the site; visitors can search by them.
    - After **Write from this page**, up to five topics are offered under **Suggested from this page**. Click the ones you want; none is added by itself.
 6. Set the **Social Share Image** (see below).

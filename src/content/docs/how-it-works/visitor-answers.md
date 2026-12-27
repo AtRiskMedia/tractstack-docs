@@ -27,7 +27,7 @@ sources:
     "ADAPT For the docs",
   ]
 needs: nothing; applies to every install mode
-checked: 2026-12-13, branch four
+checked: 2026-12-26, branch storyinit (the parts 2.19.0 changed); the rest as before
 ---
 
 **For:** site owners. **Needs:** nothing.
@@ -36,7 +36,7 @@ checked: 2026-12-13, branch four
 
 A visitor answers a question on your page: they pick from a dropdown, flip a switch, or click a persona button. The server records the answer and works out which panes (sections of a page) depend on it. It then tells the visitor's browser which panes changed. The browser fetches only those panes and swaps them in place. The rest of the page does not move, and nothing reloads.
 
-The questions are the ones you define as beliefs (**Visitor questions** tab in **Manage Content**). The rules are the ones you set on each pane in the **Who sees this** panel.
+The questions are the ones you define as beliefs (**Visitor questions** tab in **Content**). The rules are the ones you set on each pane in the **Who sees this** panel.
 
 ```text
   Browser                                         Server
@@ -75,7 +75,7 @@ A crawler arrives with no answers. It gets the page a first-time visitor gets.
 
 A pane that is not shown is still in that HTML. It is wrapped in a block the browser does not display (`display:none`). So a crawler, or anyone who views the page source, can read hidden panes.
 
-A crawler that sends no cookies starts a new visitor session on every page it fetches.
+A crawler that sends no cookies starts a new visitor session on every page it fetches. Since 2.19.0 the session is kept in memory only, and nothing is written to the database until the page reports an event.
 
 ## When the connection drops
 

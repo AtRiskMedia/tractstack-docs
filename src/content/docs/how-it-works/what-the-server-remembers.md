@@ -36,7 +36,7 @@ sources:
     "SESSION For the docs",
   ]
 needs: nothing; applies to every install mode
-checked: 2026-12-13, branch four
+checked: 2026-12-26, branch storyinit (the parts 2.19.0 changed); the rest as before
 ---
 
 **For:** site owners, buyers, and anyone writing a privacy notice for a Tract Stack site. **Needs:** nothing.
@@ -54,37 +54,37 @@ The code calls the visitor id a "fingerprint". It is a random id made by the ser
 1. A visitor opens a page.
 2. The site asks its server for a new session.
 3. The server makes a random session id and a random visitor id.
-4. The server writes one visitor row and one visit row to the database.
-5. The browser stores two cookies, `tractstack_session_id` and `tractstack_fingerprint`. They last 24 hours.
+4. The browser stores two cookies, `tractstack_session_id` and `tractstack_fingerprint`. They last 24 hours.
+5. When the page reports its first event, the server writes one visitor row and one visit row to the database.
 
-There is no consent step before this. It happens for every visitor, and for crawlers that reach the site too.
+There is no consent step before this. **Changed in 2.19.0:** a crawler that runs no script sends no event, so it leaves no rows. Before, every request with no cookies made two.
 
 ## The cookies
 
-| Cookie                   | What it holds                         | How long                                               |
-| ------------------------ | ------------------------------------- | ------------------------------------------------------ |
-| `tractstack_session_id`  | The session id                        | 24 hours; 365 days with **Remember my preferences** on |
-| `tractstack_fingerprint` | The visitor id, signed by the site    | 24 hours; 365 days with **Remember my preferences** on |
-| `tractstack_profile`     | A flag that the visitor has a profile | 24 hours                                               |
+| Cookie                   | What it holds                         | How long                                                   |
+| ------------------------ | ------------------------------------- | ---------------------------------------------------------- |
+| `tractstack_session_id`  | The session id                        | 24 hours; 365 days with **Remember me in this browser** on |
+| `tractstack_fingerprint` | The visitor id, signed by the site    | 24 hours; 365 days with **Remember me in this browser** on |
+| `tractstack_profile`     | A flag that the visitor has a profile | 24 hours                                                   |
 
 These cookies are set by the site itself, on its own domain. Tract Stack sets no third-party cookie. Page scripts can read these cookies (they are not HttpOnly). They are sent only to the same site (SameSite Lax) and only over HTTPS in production.
 
-The browser also keeps some values in local storage, such as the **Remember my preferences** setting and, for visitors with a profile, their name and email. The full list is in [Cookies and browser storage](/reference/cookies-and-storage/).
+The browser also keeps some values in local storage, such as the **Remember me in this browser** setting and, for visitors with a profile, their name and email. The full list is in [Cookies and browser storage](/reference/cookies-and-storage/).
 
 ## What is written to the site's database
 
 For every visitor, whatever they chose:
 
-- **Visits.** One row per visit.
+- **Visits.** One row per visit, with the campaign it came by. For someone who followed a link from another website, that is the website's host name, such as `example.org`; the page they were on is not kept. A site keeps 200 such names at most.
 - **The visitor row.** One row per visitor id.
 - **Page events.** Each page view, and the first entry to the site from that browser.
 - **Pane events.** How long each pane (a section of a page) was on screen, once it passes 7 seconds. 7 seconds counts as glossed, 42 seconds as read. The duration is stored.
 - **Clicks.** Clicks on buttons and links that carry an action, impression clicks, and plays started from the YouTube blocks.
 - **Answers.** Every change to an answer, as one more row in a history. A repeated identical answer adds no row.
 
-## What "Remember my preferences" changes
+## What "Remember me in this browser" changes
 
-A visitor reaches this switch from the lightning-bolt link in the site header, which opens **Configure your Session** (`/storykeep/profile`).
+A visitor reaches this switch from the lightning-bolt link in the site header, which opens **You and this site** (`/storykeep/profile`). The bar that asks "May we remember you for your next visit?" does the same as turning it on.
 
 - **On:** the two cookies last 365 days instead of 24 hours. A visitor who returns within that time is recognised and gets their earlier answers back.
 - **Off:** the browser deletes its own copy: the cookies, the profile values in local storage, and the cart. Then the page reloads.
@@ -97,15 +97,17 @@ What it does not change:
 
 ## What a profile adds
 
-A visitor can create a profile from **Configure your Session**, or during a booking checkout. The profile is a lead in your database. It holds:
+A visitor can create a profile from **You and this site**, or during a booking checkout. The profile is a lead in your database. It holds:
 
 - first name, email and an optional short bio;
 - a codeword (the visitor's password), which the server stores only as a one-way hash;
-- a contact preference: **Major Updates Only**, **All Updates**, **DMs open** or **None**. Nothing in the product reads this value.
+- a contact preference: **Major Updates Only**, **All Updates**, **DMs open** or **None**, with the date and place of each change.
 
 The email is stored as typed, and also as an encrypted copy. There is no email check: nothing confirms the address belongs to the visitor. The browser keeps a sign-in token and an encrypted copy of the email and codeword, so the visitor is signed in again on return.
 
-As an admin, you can list leads and download them as a CSV file (`leads.csv`: ID, First Name, Email, Created At). You cannot edit or delete a lead from StoryKeep.
+A person who joins the mailing list is a lead too, with a first name, an email and a preference. From 2.19.0 the lead is linked to the visitor's record in that browser, so their visits are known to be theirs in the counts of **Known Leads**.
+
+As an admin, you can list leads, take one off the list, and download them as a CSV file (`leads.csv`: ID, First Name, Email, Created At, Preference, Joined From). You cannot delete a lead from StoryKeep.
 
 ## How a restart is survived
 
@@ -144,7 +146,7 @@ In your site's own database. That is a SQLite file on your server, or a Turso da
 
 ## What you must decide
 
-- Whether your site needs a cookie notice or a consent step, and what it says. Tract Stack has no built-in consent banner.
+- Whether your site needs a cookie notice or a consent step, and what it says. Tract Stack asks a visitor once whether to remember them, after they first answer a question. That is about how long the cookies last. It is not a cookie banner, and the records are kept whatever they say.
 - How long to keep visitor records, and how to remove them. Today that means removing rows from the database yourself.
 - How to answer a person who asks for their records to be deleted. There is no built-in path.
 - Whether to set a Google Analytics tag.
@@ -153,7 +155,7 @@ In your site's own database. That is a SQLite file on your server, or a Turso da
 
 Analytics are first-party and are stored in your site's own database. There is no tag to install. Pages change only on what a visitor chooses to tell them. Reading time is measured, and it never decides what anyone sees. Reports show visitors by alias, not by stored id. YouTube players load only on click.
 
-The site records visits, reading time, clicks and answers for every visitor, sets two first-party cookies on the first page view, and keeps those records until you remove them from the database. The "Remember my preferences" switch changes how long the cookies last. It does not stop or delete what the server stores.
+The site records visits, reading time, clicks and answers for every visitor, sets two first-party cookies on the first page view, and keeps the records of what they do until you remove them from the database. The "Remember me in this browser" switch changes how long the cookies last. It does not stop or delete what the server stores.
 
 ## Limits of this design
 
@@ -161,13 +163,13 @@ The site records visits, reading time, clicks and answers for every visitor, set
 - Events and answers are stored for every visitor, whatever the switch says.
 - Nothing is purged, and there is no per-person erase.
 - A pane that is not shown to a visitor is still in the page source.
-- The lead record is usually not linked to the visitor's browser record. So a visitor who signs in on a second device does not get their answers there, and **Known Leads** counts show few or none of your real leads.
+- A visitor who signs in on a second device does not get the answers they gave on the first. Leads made before 2.19.0 were usually not linked to their visits, so **Known Leads** counts them only once they come back signed in.
 
 Full list: [Limits](/reference/limits/).
 
 :::note[In the code]
 
-- Tables: `fingerprints` (visitor rows), `visits`, `actions` (page and pane events), `heldbeliefs` (answers), `leads`.
+- Tables: `fingerprints` (visitor rows), `visits`, `actions` (page and pane events), `heldbeliefs` (answers), `leads`, `lead_consents` (each change to a preference), `campaigns` and `campaign_links`.
 - Session start: `POST /api/v1/auth/visit`. Profile: `POST /api/v1/auth/profile`.
 - Visitor id cookie format: `<ULID>.<HMAC>`, keyed by the site's `JWT_SECRET`.
 - The switch is stored in local storage as `tractstack_consent`. The server does not receive it.

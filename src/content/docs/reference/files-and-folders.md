@@ -28,7 +28,7 @@ sources:
     fix real-404 as built,
   ]
 needs: a shell on the host
-checked: 2026-12-20, branch installer
+checked: 2026-12-26, branch storyinit (the parts 2.19.0 changed); the rest as before
 ---
 
 This page lists where each part of Tract Stack lives on disk, for a production install and for a developer copy.
@@ -93,31 +93,34 @@ The installer takes the first port that is not in the file and that nothing on t
 | `src/pages/<route>/[param1].astro`              | Collection routes made in Extend.                                                                                                                                   |
 | `src/pages/404.astro`                           | The not-found page.                                                                                                                                                 |
 
-At every `astro dev` and `astro build`, the package rewrites the site's code under `src/`, `public/client/` and `tailwind.config.cjs`. Edits to those files are lost, apart from five protected files: `src/generated/buildStamp.ts`, `src/custom/HeaderWidget.astro`, `src/custom/customHelpers.ts`, and the two example files (`src/custom/CustomHero.astro`, `src/pages/codehooks/custom-hero.astro`). `src/pages/404.astro` is not protected.
+At every `astro dev` and `astro build`, the package rewrites the site's code under `src/`, `public/client/` and `tailwind.config.cjs`. Edits to those files are lost, apart from six protected files: `src/generated/buildStamp.ts`, `src/custom/sandbox.ts` (new in 2.19.0), `src/custom/HeaderWidget.astro`, `src/custom/customHelpers.ts`, and the two example files (`src/custom/CustomHero.astro`, `src/pages/codehooks/custom-hero.astro`). `src/pages/404.astro` is not protected.
 
 ## Backend data folder (`GO_BACKEND_PATH`)
 
-| Path                                                             | Holds                                                                                                    |
-| ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `config/t8k/tenants.json`                                        | Registry of sites: `tenantId`, `domains`, `status` (`inactive`, `reserved` or `active`), `databaseType`. |
-| `config/<site>/env.json`                                         | Secrets, service keys and feature switches. See [Site settings](/reference/site-settings/).              |
-| `config/<site>/brand.json`                                       | Brand and site-wide settings.                                                                            |
-| `config/<site>/knownResources.json`                              | Your content types.                                                                                      |
-| `config/<site>/designLibrary.json`                               | Saved pane designs.                                                                                      |
-| `config/<site>/tailwindWhitelist.json`                           | Style classes kept in the stylesheet.                                                                    |
-| `config/<site>/media/css/frontend.css`                           | The site stylesheet, served at `/media/css/frontend.css`.                                                |
-| `config/<site>/media/css/custom.css`                             | Your own CSS, served at `/media/css/custom.css`.                                                         |
-| `config/<site>/media/fonts/`                                     | `Inter-Regular.woff2`, `Inter-Bold.woff2`, `Inter-Black.woff2`.                                          |
-| `config/<site>/media/images/YYYY-MM/<id>_{1920,1080,600}px.webp` | Uploaded images, in three widths.                                                                        |
-| `config/<site>/media/` brand files                               | `logo.<ext>`, `wordmark.<ext>`, `favicon.<ext>`, `og-v<N>.<ext>`, `oglogo-v<N>.<ext>`.                   |
-| `config/<site>/custom/`                                          | Files uploaded in Extend, served at `/custom/`.                                                          |
-| `config/<site>/extend.json`                                      | Registry of hooks and routes made in Extend.                                                             |
-| `config/<site>/extend-history/`                                  | Earlier versions of Extend files.                                                                        |
-| `config/<site>/emails/<category>/<name>.json`                    | Your edited email templates.                                                                             |
-| `config/<site>/emails/manifest.json`                             | Your email template list.                                                                                |
-| `config/<site>/recipes/<category>/<name>.json`                   | Your page recipes, with a manifest.                                                                      |
-| `db/<site>/tractstack.db`                                        | The site's SQLite database, when the site does not use Turso.                                            |
-| `log/<channel>.log`                                              | Logs, one file per channel. Not rotated.                                                                 |
+| Path                                                             | Holds                                                                                                                                        |
+| ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `config/t8k/tenants.json`                                        | Registry of sites: `tenantId`, `domains`, `status` (`inactive`, `reserved` or `active`), `databaseType`.                                     |
+| `config/<site>/env.json`                                         | Secrets, service keys and feature switches. See [Site settings](/reference/site-settings/).                                                  |
+| `config/<site>/brand.json`                                       | Brand and site-wide settings.                                                                                                                |
+| `config/<site>/knownResources.json`                              | Your content types.                                                                                                                          |
+| `config/<site>/designLibrary.json`                               | Saved pane designs.                                                                                                                          |
+| `config/<site>/tailwindWhitelist.json`                           | Style classes kept in the stylesheet.                                                                                                        |
+| `config/<site>/media/css/frontend.css`                           | The site stylesheet, served at `/media/css/frontend.css`.                                                                                    |
+| `config/<site>/media/css/custom.css`                             | Your own CSS, served at `/media/css/custom.css`.                                                                                             |
+| `config/<site>/media/css/fonts.css`                              | The fonts chosen in Branding. Absent until a choice is made. Rewritten at each choice. New in 2.19.0.                                        |
+| `config/<site>/media/fonts/`                                     | `Inter-Regular.woff2`, `Inter-Bold.woff2`, `Inter-Black.woff2`, and the files of chosen and added fonts.                                     |
+| `config/<site>/fonts.json`                                       | The fonts this site added. New in 2.19.0.                                                                                                    |
+| `config/<site>/builds/<id>/`                                     | A draft that is being made: small copies of the pictures that were read. Readable by the server only. Deleted with the draft. New in 2.19.0. |
+| `config/<site>/media/images/YYYY-MM/<id>_{1920,1080,600}px.webp` | Uploaded images, in three widths.                                                                                                            |
+| `config/<site>/media/` brand files                               | `logo.<ext>`, `wordmark.<ext>`, `favicon.<ext>`, `og-v<N>.<ext>`, `oglogo-v<N>.<ext>`.                                                       |
+| `config/<site>/custom/`                                          | Files uploaded in Extend, served at `/custom/`.                                                                                              |
+| `config/<site>/extend.json`                                      | Registry of hooks and routes made in Extend.                                                                                                 |
+| `config/<site>/extend-history/`                                  | Earlier versions of Extend files.                                                                                                            |
+| `config/<site>/emails/<category>/<name>.json`                    | Your edited email templates.                                                                                                                 |
+| `config/<site>/emails/manifest.json`                             | Your email template list.                                                                                                                    |
+| `config/<site>/recipes/<category>/<name>.json`                   | Your page recipes, with a manifest.                                                                                                          |
+| `db/<site>/tractstack.db`                                        | The site's SQLite database, when the site does not use Turso.                                                                                |
+| `log/<channel>.log`                                              | Logs, one file per channel. Not rotated.                                                                                                     |
 
 Social images are stored under `images/og/`, with thumbnails in `images/thumbs/<name>_{1200,600,300}px.webp`.
 

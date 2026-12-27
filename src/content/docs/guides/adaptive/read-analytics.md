@@ -34,7 +34,7 @@ sources:
     C-ANALYTICS-18,
   ]
 needs: signed in to StoryKeep as admin or editor; all install modes
-checked: 2026-12-13, branch four (tractstack-go 90b4531, astro-tractstack d21497e)
+checked: 2026-12-26, branch storyinit (the parts 2.19.0 changed); the rest as before
 ---
 
 **For:** site owners who want to see what visitors do on the site.
@@ -50,7 +50,7 @@ Analytics are first-party and are stored in your site's own database. There is n
 - plays of a video in the YouTube code hooks (`WATCHED`);
 - every change to an answer. Giving the same answer again adds no record.
 
-Reading time is measured, and it never decides what anyone sees. The site records visits, reading time, clicks and answers for every visitor, sets two first-party cookies on the first page view, and keeps those records until you remove them from the database. The **Remember my preferences** switch changes how long the cookies last. It does not stop or delete what the server stores.
+Reading time is measured, and it never decides what anyone sees. The site records visits, reading time, clicks and answers for every visitor, sets two first-party cookies on the first page view, and keeps the records of what they do until you remove them from the database. The **Remember me in this browser** switch changes how long the cookies last. It does not stop or delete what the server stores.
 
 Recording needs JavaScript in the visitor's browser. Context pages send no page view.
 
@@ -69,6 +69,17 @@ A count of 0 is shown as "-".
 
 After a server restart, the dashboard shows **(Loading data...)** while the site rebuilds its figures from the database. While it refreshes figures it already has, it shows **(Updating data...)**.
 
+## Choose which visitors
+
+**New in 2.19.0.** The bar at the top has **Everyone** and a row for each thing you can look at your visitors by:
+
+- **Visits:** new or returning;
+- **Leads:** known leads or anonymous;
+- **Came from:** your [campaigns](/guides/adaptive/campaigns/), and the sites that linked to you;
+- each question you ask, with its answers.
+
+Choose one from each row, and everything below follows, the counts in **Content** too. **Everyone** clears it. See [One site, many identities](/how-it-works/identities/).
+
 ## Activity over time
 
 1. Choose a **Time Range:** **24 Hours**, **7 Days** or **28 Days**.
@@ -83,11 +94,9 @@ After a server restart, the dashboard shows **(Loading data...)** while the site
 - **Previously Entered** holds visitors who reached a later step with no entry in the range.
 - **Anonymous Traffic** holds visitors who passed a question step without answering it.
 
-Filter the chart, then click **Apply Filters**:
-
-- by visitor type: **All Traffic**, **Anonymous** or **Known Leads**;
-- by one visitor, with **View Individual User Journey**. Visitors are listed by alias, not by their stored id;
-- by the answer given at a question step.
+- To put a group in front as the first column, choose it under **Start the journey chart with**.
+- To follow one visitor, use **View Individual User Journey** and click **Apply Filters**. Visitors are listed by alias, not by their stored id.
+- To change what the chart follows, click **Edit the steps** ([how](/guides/adaptive/edit-your-epinet/)).
 
 Click **Show Table View** to see the same data hour by hour, under **Hourly Activity**. The list of visitors stops at 1,000.
 
@@ -95,9 +104,11 @@ Every site starts with one funnel, **My Tract Stack**, with three steps: **Enter
 
 ## Visitors per page
 
-1. Open the **Web Pages** tab (`/storykeep/pages`).
-2. Under **Showing visitors from:**, choose **24 Hours**, **7 Days** or **28 Days**. Each card shows **N visitors**.
-3. Turn on **Sort by Most Active** to put the most visited pages first. It is off by default.
+1. Open the **Content** tab (`/storykeep/pages`).
+2. Choose the dates. Each page shows its visitors, how many read something and how many clicked, where most came from, and which answers its sections speak to.
+3. **Most visited** or **By name** sets the order.
+
+When visitors are chosen in **Analytics**, a line says the numbers are for them, with **Count everyone**.
 
 ## Put the journey chart on a page
 
@@ -118,10 +129,10 @@ The chart shows the last 7 days. Visitors see data in it only when the server se
 
 :::caution[Not yet]
 
-- **Known Leads shows few or none of your real leads.** When a visitor makes a profile, the link between the profile and the visitor is usually not written. The **Known Leads** counts and the **Known Leads** filter depend on that link. Use **Total Leads** for the number of profiles.
+- **Known Leads** counts leads by the browser they came with. Until 2.19.0 that link was usually not written, so older leads are missing until they come back. Use **Total Leads** for how many you have.
 - After a restart, or after 24 hours with no one viewing analytics, the **Past 7 Days** and **Past 28 Days** cards can undercount. They are complete again once a 28-day range has been loaded, for example by choosing **28 Days** under **Time Range:**.
 - The journey chart shows no time order and no drop-off rate.
-- The dashboard uses one funnel. There is no screen to make or edit a funnel; a site uses **My Tract Stack**.
+- A site has one journey. There is no second one to switch to.
 - **Activity Over Time** shows only kinds of event that a funnel step names.
 - Charts cover the last 674 hours (28 days and 2 hours). The data stays in the database for good. There is no retention setting and no way to erase one visitor's rows.
 - The glossed and read thresholds (7 and 42 seconds) cannot be changed.

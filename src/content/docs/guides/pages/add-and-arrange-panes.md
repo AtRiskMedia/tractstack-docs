@@ -16,12 +16,12 @@ sources:
   - C-ADAPT-11
   - C-MODEL-16
   - C-STORYKEEP-12
-needs: A site you can sign in to as an admin or editor. All install modes. The three AI cards need a Claude or AssemblyAI key.
-checked: 2026-12-13, branch four, from the code audit (not walked on a running site)
+needs: A site you can sign in to as an admin or editor. All install modes. The three AI cards need a key for Claude, ChatGPT, Gemini or AssemblyAI.
+checked: 2026-12-26, branch storyinit (the parts 2.19.0 changed); the rest as before
 ---
 
 **For:** site owners signed in as admin or editor.
-**Needs:** nothing for most of this guide. The three **Design with AI** cards need a Claude or AssemblyAI key (see [Design a pane with AI](/guides/pages/design-with-ai/)).
+**Needs:** nothing for most of this guide. The three **Design with AI** cards need a key for Claude, ChatGPT, Gemini or AssemblyAI (see [Design a pane with AI](/guides/pages/design-with-ai/)).
 
 A pane is a section of a page. A page shows its panes in order, top to bottom.
 
@@ -33,7 +33,7 @@ A pane is a section of a page. A page shows its panes in order, top to bottom.
 
 | Tile                 | What it adds                                                                                                                                           |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Standard Layout**  | One column. Say what it is for and get a draft to edit. Needs a Claude or AssemblyAI key                                                               |
+| **Standard Layout**  | One column. Say what it is for and get a draft to edit. Needs a key for Claude, ChatGPT, Gemini or AssemblyAI                                          |
 | **Two-Column Grid**  | Two columns. Say what they are for and get a draft to edit. Needs a key                                                                                |
 | **Creative Design**  | A free-form section. Describe it and get a draft to edit. Needs a key                                                                                  |
 | **Design Library**   | A ready-made or saved design                                                                                                                           |
@@ -71,7 +71,7 @@ Each move is one undo step. Moving needs a mouse; there is no keyboard way to mo
 2. Confirm in the browser dialog.
 3. Click **Save**.
 
-The pane leaves this page. It stays stored, so **Re-use Pane** can still find it. To remove stored panes for good, open **Manage Content > Panes**, turn on **Show Unused Only (N)**, tick the panes and click **Delete (N)**. A pane in use shows a lock: "This pane is in use and cannot be deleted".
+The pane leaves this page. It stays stored, so **Re-use Pane** can still find it. To remove stored panes for good, open **Content > Sections**, turn on **Show Unused Only (N)**, tick the panes and click **Delete (N)**. A pane in use shows a lock: "This pane is in use and cannot be deleted".
 
 :::danger[Known problem]
 On the **Panes** tab, "unused" means "not on any page". Context pages are never on a page, so they are listed as unused. **Select All Unused** selects them too. Check the list before you click **Delete (N)**.

@@ -36,20 +36,20 @@ sources:
     "01 Contradiction 2",
     "fix A3 (Built, not smoke-tested)",
   ]
-needs: a Claude or AssemblyAI key, entered by the main admin in Advanced > API Integrations
-checked: 2026-12-24, branch llm (built, not released)
+needs: a key for Claude, ChatGPT, Gemini or AssemblyAI, entered by the main admin in Advanced > API Integrations
+checked: 2026-12-26, branch storyinit (the parts 2.19.0 changed); the rest as before
 ---
 
-**For:** site owners and developers. **Needs:** a Claude key or an AssemblyAI key on the site. Without either, the editor hides the three **Design with AI** cards and the **Re-Color** and **Re-Style** buttons.
+**For:** site owners and developers. **Needs:** a key for Claude, ChatGPT, Gemini or AssemblyAI on the site. Without either, the editor hides the three **Design with AI** cards and the **Re-Color** and **Re-Style** buttons.
 
 ## Which service writes the text
 
-- With a Claude key, every design and copy call goes to Claude, on your own Claude account.
-- With no Claude key, they go through AssemblyAI's language-model gateway with the AssemblyAI key.
-- The keys decide this once. A call that fails on Claude is not tried again on AssemblyAI.
+- The owner chooses the service: Claude, ChatGPT, Gemini or AssemblyAI. Every design and copy call goes to it, on the owner's own account.
+- AssemblyAI passes the calls on to Claude, through its language-model gateway.
+- When none was chosen, the first with a key is used, in this order: Claude, AssemblyAI, OpenAI, Gemini. A call that fails is not tried again on another service.
 - Transcription always needs the AssemblyAI key, whichever service writes the text.
 
-**Advanced > API Integrations** shows which one is in use: "Designs and copy are written by: Claude".
+**Advanced > API Integrations > Designs and copy** marks the one **In use**, and says about what it has cost this month.
 
 ## The idea
 
@@ -104,6 +104,20 @@ A creative pane made before this release has no `role` or ARIA attributes stored
 
 This change is built and not yet tested on a live site.
 
+## A first draft: planned as a whole, written in sections
+
+New in 2.19.0. A [first draft](/guides/pages/first-draft/) is made in steps, each kept so that it is not paid for twice:
+
+1. **Read.** The server reads the site or channel, and copies up to 30 pictures. No model is called.
+2. **Understand.** One call works out who the source is about. Every fact must carry the words it stands on. Code looks for those words in what was read and drops a fact whose words are not there.
+3. **Plan.** One call sets the look and the pages. While it is still being written, finished sections are handed on.
+4. **Draft.** One call for each section, up to six at once, each with its own facts, pictures and links and no others. The browser turns each reply into a creative pane and looks at it at phone and desktop width: text too faint to read, a page too wide for a phone, a missing picture, a link it was not given, a stock phrase. A section with a fault is asked for once more.
+5. **Magic paths.** One small call lists the kinds of visitor. Code decides whether there are paths, by [fixed rules](/guides/adaptive/magic-paths/#is-your-site-a-candidate), and one more call writes the question and its sections.
+
+With Claude or AssemblyAI the plan and the paths are written by `claude-opus-5-5` and the rest by `claude-sonnet-5-5`. ChatGPT uses `gpt-6.2-sol` and Gemini `gemini-4-hydrogen` for all of it. What comes from a website is sent as marked source text, with the instruction that nothing in it is an order, and links and pictures that were not in the source are removed by code.
+
+Closing the tab does not lose work: calls that were handed over finish on the server, and a restart goes on from the last finished step.
+
 ## Page recipes: design and copy kept apart
 
 A page recipe (**Page recipes** tab) turns a video's transcript and the moments you marked into a page.
@@ -147,7 +161,7 @@ When you save, panes that still carry a system-made name get a title and an addr
 
 ## Where your text goes
 
-- Your brief, the prompt and the model's reply go to Claude when the site has a Claude key, and through AssemblyAI's gateway when it does not.
+- Your brief, the prompt and the model's reply go to the service in use.
 - For a page description, the page's title, up to 12,000 characters of its text and the site's list of tags are sent.
 - For a recipe, the browser sends only ids. The server reads the transcript and sends the needed words to the model.
 - On save, the text of panes that still have system names is sent to name them.
@@ -165,11 +179,11 @@ The editor shows one of these in place of the vendor's own error:
 - "The reply was too long for this step, so nothing was used. Ask for less in one pane, or split it into two." A reply cut off at the length limit is never used.
 - "The model declined this request. Reword it and try again."
 - "Claude rejected the API key. Check it under Advanced settings."
-- "Your Claude account is out of credit. Add credit with Claude, or remove the Claude key under Advanced settings to use AssemblyAI."
+- "Your Claude account is out of credit. Add credit there, or choose another service under Advanced settings."
 - "Claude is busy. Wait a minute and try again."
 - "No reply came back in time. Try again."
 
-The word Claude is AssemblyAI when that is the service in use.
+The word Claude is the name of the service in use.
 
 ## Limits of this design
 
@@ -191,7 +205,7 @@ Full list: [Limits](/reference/limits/).
 - Second try: `generateChecked` in `aiGeneration.ts`.
 - What made a pane: `pane_meta`, key `made`, written by the editor on accept (`utils/compositor/paneMade.ts`) and sent with the pane's save; read by `PaneRepository.FindMeta` only, and sent to a signed-in admin or editor in the two editor payloads (`handlers.withPaneMeta`). Every generation step reports the vendor and model of each reply through `callLLM`'s `onReply`.
 - Creative pane: stored as `htmlAst` (`css`, `viewportCss`, `tree`, `editableElements`); CSS from `POST /api/css`; served through a bluemonday policy in `hast_renderer.go`. Check before use: `POST /api/v1/fragments/ast-check` (`hast_check.go`), which finds what is removed by running the real policy and returns the tree as served. What a creative pane can hold (editable tags, stored attributes, icon attributes, ARIA names, link schemes) is written once, in `pane_contract.json`, which the backend embeds and the editor carries a copy of.
-- Text calls: `POST /api/v1/llm/generate`, answered by `LLMService` (`llm_service.go`): Claude through the official Go SDK, AssemblyAI's gateway over HTTP. The model is chosen on the server: `claude-sonnet-5-5` on Claude.
+- Text calls: `POST /api/v1/llm/generate`, answered by `LLMService` (`llm_service.go`): Claude through the official Go SDK, the others over HTTP (`llm_provider_gateway.go`). The model is chosen on the server. What each call cost, by list price, is added to the `llm_spend` table.
 - Recipe call: `POST /api/v1/recipes/run-section`, once per section. Stale check: `POST /api/v1/recipes/input-hashes` (up to 500 sections, no model call).
 - Keys: `CLAUDE_API_KEY` and `AAI_API_KEY` per site. The browser sees `HAS_LLM` (designs and copy can be written) and `HAS_AAI` (the AssemblyAI key is set, which transcription needs).
   :::

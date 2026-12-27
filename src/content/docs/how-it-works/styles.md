@@ -20,7 +20,7 @@ sources:
     "templates/src/layouts/Layout.astro:68-80 (StoryKeep stylesheet)",
   ]
 needs: nothing; applies to every install mode. Editing custom.css in Extend is single-site only.
-checked: 2026-12-13, branch four
+checked: 2026-12-26, branch storyinit (the parts 2.19.0 changed); the rest as before
 ---
 
 **For:** developers. **Needs:** nothing.
@@ -54,7 +54,7 @@ When you make or change a creative pane, the editor compiles Tailwind for that p
 
 Your brand colours are eight CSS variables, `--brand-1` to `--brand-8`, in the site's `custom.css`. Saving brand colours in **Branding** rewrites those eight values, and the colours apply across the site through them.
 
-The fonts are Inter, served from your own site, not from a font service.
+The fonts are Inter until you choose others in **Branding > Fonts** (new in 2.19.0). A choice is written to its own stylesheet, `media/css/fonts.css`, loaded after `custom.css`, so `custom.css` is not touched. All fonts are served from your own site, not from a font service.
 
 ## Three screen sizes
 

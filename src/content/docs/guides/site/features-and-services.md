@@ -14,7 +14,7 @@ sources:
   - TENANCY For the docs (features and modules, UI labels)
   - STORYKEEP For the docs (routes, UI labels)
 needs: an admin account; keys need the main admin. All install modes.
-checked: 2026-12-13, branch four
+checked: 2026-12-26, branch storyinit (the parts 2.19.0 changed); the rest as before
 ---
 
 **For:** admins. Entering most service keys needs the main admin.
@@ -24,13 +24,13 @@ Four parts of Tract Stack are off until you switch them on: **Store**, **Booking
 
 ## The features and what they need
 
-| Feature                                  | What it does (text on the **Capabilities** panel)                                                               | Services it needs                                              | While a service is missing                                                                                                                   |
-| ---------------------------------------- | --------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Store**                                | "Sell products from your Shopify store: the product grid, the cart and checkout."                               | Shopify                                                        | The feature reads as off. The **Shopify** tab is hidden. Product blocks on pages show nothing.                                               |
-| **Bookings**                             | "Let visitors book a time for a service. Each booking is added to your Google Calendar and confirmed by email." | Google Calendar, Resend, and a booking time zone               | The feature reads as off. The **Bookings** tab is hidden. Service blocks on pages show nothing.                                              |
-| **Video**                                | "Host videos on Bunny Stream: the Transcripts area, uploads and the Bunny video widget."                        | Bunny Stream                                                   | The feature reads as off. The **Transcripts** tab is hidden.                                                                                 |
-| **YouTube**                              | "Show videos, playlists and live streams from your YouTube channel."                                            | YouTube channel                                                | The feature reads as off. The **YouTube** tab is hidden.                                                                                     |
-| AI writing and transcription (no switch) | Transcribes video and writes pane drafts                                                                        | AssemblyAI for transcription; Claude or AssemblyAI for writing | With neither key the editor hides the three "Design with AI" cards when you add a pane. Without the AssemblyAI key transcription is refused. |
+| Feature                                  | What it does (text on the **Capabilities** panel)                                                               | Services it needs                                              | While a service is missing                                                                                                                                                                  |
+| ---------------------------------------- | --------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Store**                                | "Sell products from your Shopify store: the product grid, the cart and checkout."                               | Shopify                                                        | The feature reads as off. The **Shopify** tab is hidden. Product blocks on pages show nothing.                                                                                              |
+| **Bookings**                             | "Let visitors book a time for a service. Each booking is added to your Google Calendar and confirmed by email." | Google Calendar, Resend, and a booking time zone               | The feature reads as off. The **Bookings** tab is hidden. Service blocks on pages show nothing.                                                                                             |
+| **Video**                                | "Host videos on Bunny Stream: the Transcripts area, uploads and the Bunny video widget."                        | Bunny Stream                                                   | The feature reads as off. The **Transcripts** tab is hidden.                                                                                                                                |
+| **YouTube**                              | "Show videos, playlists and live streams from your YouTube channel."                                            | YouTube channel                                                | The feature reads as off. The **YouTube** tab is hidden.                                                                                                                                    |
+| AI writing and transcription (no switch) | Transcribes video, writes pane drafts, and makes [first drafts](/guides/pages/first-draft/) of pages            | AssemblyAI for transcription; Claude or AssemblyAI for writing | With neither key the editor hides the three "Design with AI" cards when you add a pane, and the start screen offers a sandbox instead. Without the AssemblyAI key transcription is refused. |
 
 While a feature is off, its server routes and webhooks are refused too. Shopify's order messages are the exception: see the limit under [Switch a feature on](#switch-a-feature-on).
 
@@ -50,7 +50,7 @@ Resend counts as connected only when **Admin Email** and **Admin Email Name** ar
 1. As the main admin, open StoryKeep > **Advanced** (`/storykeep/advanced`).
 2. Scroll to **API Integrations**.
 3. Find the service's section:
-   - **Claude (designs and copy)**
+   - **Designs and copy**
    - **AssemblyAI (transcription)**
    - **Bunny Stream (Video)**
    - **Shopify (Commerce)**
@@ -70,6 +70,19 @@ Google and YouTube connect by signing in to Google in a round trip from this scr
 - StoryKeep never shows a saved key again. It shows only whether a key is set.
 - The keys are stored as plain text in that file. The file can be read only by the account the server runs as.
 - A saved key applies at once, without a restart.
+
+## What writes designs and copy
+
+Under **Advanced > API Integrations > Designs and copy**, choose one service. The start screen shows the same form on a site with no key.
+
+| Service    | Whose account | Good to know                                                                                                               |
+| ---------- | ------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Claude     | Anthropic     | Our first choice, with the fullest designs. A Claude subscription and its API are billed apart                             |
+| ChatGPT    | OpenAI        | Plainer designs in our tests. A ChatGPT subscription does not include the API                                              |
+| Gemini     | Google        | Plainer designs in our tests. It has a free tier with limits, on which Google may use what is sent to improve its products |
+| AssemblyAI | AssemblyAI    | Uses Claude. The same key makes transcripts                                                                                |
+
+The key is checked before it is saved, and the service is used from then on. With several keys saved, choose another and click **Use**. The form says about what each has cost this month, by list price; the account itself has the exact amount.
 
 ## Switch a feature on
 
@@ -91,7 +104,7 @@ While **Store** is off, Shopify's order messages to your site are accepted and t
 
 - The **Capabilities** panel shows the feature as on.
 - The feature's tab appears in StoryKeep: **Shopify**, **Bookings**, **Transcripts** or **YouTube**.
-- For Claude or AssemblyAI: in the page editor, adding a pane offers the "Design with AI" cards, and **Advanced > API Integrations** says which one writes designs and copy.
+- For designs and copy: in the page editor, adding a pane offers the "Design with AI" cards, and **Advanced > API Integrations** marks the service **In use**.
 
 ## The guides for each feature
 

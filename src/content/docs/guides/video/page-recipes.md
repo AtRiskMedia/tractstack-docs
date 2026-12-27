@@ -4,12 +4,12 @@ description: How do I change how a video becomes a page?
 type: how-to
 reader: site owner
 sources: [C-VIDEO-08, C-VIDEO-09, C-AI-12, C-AI-13]
-needs: Video on; Claude or AssemblyAI key for test runs; admin or editor; all install modes
+needs: Video on; a key for a text service for test runs; admin or editor; all install modes
 checked: 2026-12-13, branch four
 ---
 
 **For:** admins and editors who want video pages with a different shape, design or voice.
-**Needs:** **Video** on. A Claude or AssemblyAI key to test-run a section. See [Connect Bunny Stream and AssemblyAI](/guides/video/connect-bunny-and-assemblyai/).
+**Needs:** **Video** on. A key for Claude, ChatGPT, Gemini or AssemblyAI to test-run a section. See [Connect Bunny Stream and AssemblyAI](/guides/video/connect-bunny-and-assemblyai/).
 
 A page recipe (**Page recipes** tab) is a saved definition of how a video becomes a page. It lists the page's sections in order. Each section is one of three kinds:
 
@@ -60,7 +60,7 @@ Under **Stripes**, choose a **First colour** and a **Second colour**. A page mad
 2. Fill in the **Sample values**, for example a sample transcript or moment text.
 3. Click **Run**. You see the section as it would be written.
 
-Nothing is saved by a test run. It calls the model on your Claude key, or your AssemblyAI key when the site has no Claude key, like a real run.
+Nothing is saved by a test run. It calls the service that writes your designs and copy, like a real run.
 
 ## Save and check the model name
 
@@ -79,7 +79,7 @@ The model, its token limit, temperature and time limit are set in the recipe fil
 :::caution[Limit]
 
 - One video per recipe, and one `moments` section per recipe.
-- The model can only be one that the service writing your site's text offers: Claude's list with a Claude key, the AssemblyAI gateway's list without one.
+- The model can only be one that the service writing your site's text offers: a model of another service is refused.
 - A `temperature` in a recipe is no longer sent to the model. Saving a recipe that has one shows a warning.
 - A section's time limit can only be raised above 90 seconds, not lowered.
 - Selection types are fixed at three: headline, anecdote, quote.

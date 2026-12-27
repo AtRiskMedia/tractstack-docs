@@ -33,7 +33,7 @@ sources:
     fix real-404 as built,
   ]
 needs: none to read; a single-site install and a staff sign-in to use Extend
-checked: 2026-12-13, branch four
+checked: 2026-12-26, branch storyinit (the parts 2.19.0 changed); the rest as before
 ---
 
 This page lists what an outside AI agent can read on a Tract Stack site, what it can write, and what it cannot do. It is for a coding agent and for the person who points one at Tract Stack.
@@ -105,7 +105,7 @@ The read routes need no sign-in. The full list is on [HTTP API](/reference/http-
 | Route (prefix `/api/v1`)                                                                                       | Returns                                                                                                                                                                                                          |
 | -------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `GET /content/full-map`                                                                                        | One map of the whole site: every menu, pane, page (with parent, panes, description, topics, change date, social image), belief, funnel (`epinet`), resource (id, title, slug, category only) and the topic list. |
-| `GET /nodes/storyfragments/slug/:slug`                                                                         | One page (**Story Fragment** in Manage Content; `storyfragment`).                                                                                                                                                |
+| `GET /nodes/storyfragments/slug/:slug`                                                                         | One page (**Story Fragment** in Content; `storyfragment`).                                                                                                                                                       |
 | `GET /nodes/panes/:id`, `GET /nodes/panes/slug/:slug`, `GET /nodes/panes/context`                              | Sections.                                                                                                                                                                                                        |
 | `GET /fragments/panes/:id`                                                                                     | One section's rendered HTML, as a first-time visitor sees it, unless the session and page headers are sent. A hidden section's full HTML is returned too.                                                        |
 | `GET /nodes/resources`, `POST /nodes/resources`, `GET /nodes/resources/:id`, `GET /nodes/resources/slug/:slug` | Records of the site's own content types (`resource`). `POST` takes `resourceIds`, `categories` and `slugs`.                                                                                                      |

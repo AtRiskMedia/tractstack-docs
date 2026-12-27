@@ -22,7 +22,7 @@ sources:
     fix A2,
   ]
 needs: none
-checked: 2026-12-13, branch four
+checked: 2026-12-26, branch storyinit (the parts 2.19.0 changed); the rest as before
 ---
 
 This page lists what each kind of person can do on a site.
@@ -33,16 +33,17 @@ The server enforces these rules. Hiding a tab is not the only guard.
 
 ## StoryKeep areas
 
-| Area                                                                             | Main admin | Admin | Editor                          | Visitor with a profile | Anonymous visitor                                            |
-| -------------------------------------------------------------------------------- | ---------- | ----- | ------------------------------- | ---------------------- | ------------------------------------------------------------ |
-| **Analytics**, **Web Pages**, **Manage Content**, **Branding**                   | Yes        | Yes   | Yes                             | No                     | No                                                           |
-| Page editor (`/<slug>/edit`)                                                     | Yes        | Yes   | Yes                             | No                     | No                                                           |
-| **Extend** (single-site installs only)                                           | Yes        | Yes   | Yes                             | No                     | No                                                           |
-| **Advanced**                                                                     | Yes        | Yes   | No (redirected to `/storykeep`) | No                     | No                                                           |
-| **Shopify**, **Bookings**, **Transcripts**, **YouTube** (when the feature is on) | Yes        | Yes   | Yes                             | No                     | No                                                           |
-| **Account** (own account)                                                        | Yes        | Yes   | Yes                             | No                     | No                                                           |
-| SysOp (`/sysop`)                                                                 | Yes        | Yes   | No                              | No                     | No                                                           |
-| Profile page (`/storykeep/profile`)                                              |            |       |                                 | Yes                    | Yes (to create a profile or set **Remember my preferences**) |
+| Area                                                                             | Main admin | Admin | Editor                          | Visitor with a profile | Anonymous visitor                                                |
+| -------------------------------------------------------------------------------- | ---------- | ----- | ------------------------------- | ---------------------- | ---------------------------------------------------------------- |
+| **Analytics**, **Content**, **Branding**                                         | Yes        | Yes   | Yes                             | No                     | No                                                               |
+| The start screen (`/storykeep/start`)                                            | Yes        | Yes   | Yes, once the site is set up    | No                     | No                                                               |
+| Page editor (`/<slug>/edit`)                                                     | Yes        | Yes   | Yes                             | No                     | No                                                               |
+| **Extend** (single-site installs only)                                           | Yes        | Yes   | Yes                             | No                     | No                                                               |
+| **Advanced**                                                                     | Yes        | Yes   | No (redirected to `/storykeep`) | No                     | No                                                               |
+| **Shopify**, **Bookings**, **Transcripts**, **YouTube** (when the feature is on) | Yes        | Yes   | Yes                             | No                     | No                                                               |
+| **Account** (own account)                                                        | Yes        | Yes   | Yes                             | No                     | No                                                               |
+| SysOp (`/sysop`)                                                                 | Yes        | Yes   | No                              | No                     | No                                                               |
+| Profile page (`/storykeep/profile`)                                              |            |       |                                 | Yes                    | Yes (to create a profile or set **Remember me in this browser**) |
 
 ## Brand settings
 
@@ -51,7 +52,7 @@ Each key in `brand.json` has a lowest role that may change it.
 | Lowest role | Keys                                                                                                                                                                                                                                                            |
 | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Editor      | `THEME`, `BRAND_COLOURS`, `WORDMARK_MODE`, `SLOGAN`, `FOOTER`, `OGTITLE`, `OGAUTHOR`, `OGDESC`, `SOCIALS`, `LOGO`, `WORDMARK`, `FAVICON`, `OG`, `OGLOGO`, `KNOWN_RESOURCES`, `DESIGN_LIBRARY`, `SHOW_SHOPIFY_HELPER`, `SETUP_SKIPPED`, `HOME_SLUG`, `SITE_LANG` |
-| Admin       | `TRACTSTACK_HOME_SLUG`, `GTAG`, `OPEN_DEMO`, `SCHEDULING`                                                                                                                                                                                                       |
+| Admin       | `TRACTSTACK_HOME_SLUG`, `GTAG`, `OPEN_DEMO`, `SCHEDULING`, and the fonts (`BRAND_FONTS`)                                                                                                                                                                        |
 | Main admin  | `SITE_URL`, `ADMIN_EMAIL`, `ADMIN_EMAIL_NAME`                                                                                                                                                                                                                   |
 
 `SITE_LANG` (**Site Language**) is new in Tract Stack 4.

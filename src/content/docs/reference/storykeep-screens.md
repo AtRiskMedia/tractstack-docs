@@ -18,7 +18,7 @@ sources:
     C-COMMERCE-03,
   ]
 needs: none
-checked: 2026-12-13, branch four
+checked: 2026-12-26, branch storyinit (the parts 2.19.0 changed); the rest as before
 ---
 
 This page lists every screen of StoryKeep, the back office of a Tract Stack site.
@@ -27,36 +27,36 @@ This page lists every screen of StoryKeep, the back office of a Tract Stack site
 
 The tab bar is the same on every StoryKeep page. Each tab is a link to its own address.
 
-| Tab                | Address                  | Who sees it                     | Shown when                             |
-| ------------------ | ------------------------ | ------------------------------- | -------------------------------------- |
-| **Analytics**      | `/storykeep`             | Admins and editors              | Always                                 |
-| **Web Pages**      | `/storykeep/pages`       | Admins and editors              | Always                                 |
-| **Manage Content** | `/storykeep/manage`      | Admins and editors              | Always                                 |
-| **Branding**       | `/storykeep/branding`    | Admins and editors              | Always                                 |
-| **Extend**         | `/storykeep/extend`      | Admins and editors              | The install is not a multi-site server |
-| **Advanced**       | `/storykeep/advanced`    | Admins                          | Always                                 |
-| **Shopify**        | `/storykeep/shopify`     | Admins and editors              | Store is on (`FEATURE_STORE`)          |
-| **Bookings**       | `/storykeep/bookings`    | Admins and editors              | Bookings is on (`FEATURE_BOOKINGS`)    |
-| **Transcripts**    | `/storykeep/transcripts` | Admins and editors              | Video is on (`FEATURE_VIDEO`)          |
-| **YouTube**        | `/storykeep/youtube`     | Admins and editors              | YouTube is on (`FEATURE_YOUTUBE`)      |
-| **Account**        | `/storykeep/account`     | Every signed-in admin or editor | Always                                 |
+| Tab             | Address                  | Who sees it                     | Shown when                             |
+| --------------- | ------------------------ | ------------------------------- | -------------------------------------- |
+| **Analytics**   | `/storykeep`             | Admins and editors              | Always                                 |
+| **Content**     | `/storykeep/pages`       | Admins and editors              | Always                                 |
+| **Branding**    | `/storykeep/branding`    | Admins and editors              | Always                                 |
+| **Extend**      | `/storykeep/extend`      | Admins and editors              | The install is not a multi-site server |
+| **Advanced**    | `/storykeep/advanced`    | Admins                          | Always                                 |
+| **Shopify**     | `/storykeep/shopify`     | Admins and editors              | Store is on (`FEATURE_STORE`)          |
+| **Bookings**    | `/storykeep/bookings`    | Admins and editors              | Bookings is on (`FEATURE_BOOKINGS`)    |
+| **Transcripts** | `/storykeep/transcripts` | Admins and editors              | Video is on (`FEATURE_VIDEO`)          |
+| **YouTube**     | `/storykeep/youtube`     | Admins and editors              | YouTube is on (`FEATURE_YOUTUBE`)      |
+| **Account**     | `/storykeep/account`     | Every signed-in admin or editor | Always                                 |
 
-A new site opens on two screens instead (since 2.18.0). The first asks "What kind of story are you keeping?": **Website**, always ticked, and any of **Video**, **Booking**, **YouTube** and **Shop**. Each names the outside services it needs, and any that are optional. **Website** needs nothing, and has no card of its own in Your StoryKeep: its steps are the ones every site has. The second, "Make it yours", asks for the site name, a set of colours, a logo (optional) and the site's address. **Open my StoryKeep** saves both. A site that was set up before 2.18.0 is not asked.
+A new site opens on two screens instead (since 2.18.0). The first asks "What kind of story are you keeping?": **Website**, always ticked, and any of **Video**, **Booking**, **YouTube** and **Shop**. Each names the outside services it needs, and any that are optional. **Website** needs only Tract Stack, and has no card of its own in Your StoryKeep: its steps are the ones every site has. Then comes the start screen (new in 2.19.0), with "Make it yours", which asks for the site name, a set of colours, a logo (optional) and the site's address. With a draft, the form comes once the draft is saved, filled in from what was read. **Later** shows the form alone, and **Open my StoryKeep** saves it. A site that was set up before 2.18.0 is not asked.
 
 ## Other StoryKeep addresses
 
-| Address                | What it is                                                |
-| ---------------------- | --------------------------------------------------------- |
-| `/storykeep/init`      | **Install Tract Stack** form (single-site installs)       |
-| `/storykeep/login`     | Staff sign-in                                             |
-| `/storykeep/logout`    | Sign out                                                  |
-| `/storykeep/forgot`    | Ask for a password reset                                  |
-| `/storykeep/reset`     | Set a new password from a reset link                      |
-| `/storykeep/profile`   | A visitor's profile page, titled "Configure your Session" |
-| `/create/edit`         | New page                                                  |
-| `/context/create/edit` | New context page                                          |
-| `/<slug>/edit`         | Edit a page                                               |
-| `/context/<slug>/edit` | Edit a context page                                       |
+| Address                | What it is                                                               |
+| ---------------------- | ------------------------------------------------------------------------ |
+| `/storykeep/start`     | The start screen: [Start from what you have](/guides/pages/first-draft/) |
+| `/storykeep/init`      | **Install Tract Stack** form (single-site installs)                      |
+| `/storykeep/login`     | Staff sign-in                                                            |
+| `/storykeep/logout`    | Sign out                                                                 |
+| `/storykeep/forgot`    | Ask for a password reset                                                 |
+| `/storykeep/reset`     | Set a new password from a reset link                                     |
+| `/storykeep/profile`   | A visitor's profile page, titled "You and this site"                     |
+| `/create/edit`         | New page                                                                 |
+| `/context/create/edit` | New context page                                                         |
+| `/<slug>/edit`         | Edit a page                                                              |
+| `/context/<slug>/edit` | Edit a context page                                                      |
 
 ## Your StoryKeep
 
@@ -64,17 +64,17 @@ On `/storykeep`, under the tabs, the card **Your StoryKeep** lists what the site
 
 Each step is done when the site shows that it is. Nobody ticks it. **Not for me** sets a step aside, for everyone, and **Bring back** returns it. Steps can be done in any order. A step you may not do says who does it. A step that needs a form from **Branding** or **Advanced** opens that form over the whole screen, and it closes by itself when the step is done.
 
-| Step                         | Button                                                    | Who        |
-| ---------------------------- | --------------------------------------------------------- | ---------- |
-| Add your logo                | **Upload Logo**                                           | Editor     |
-| Write your slogan and footer | **Write Them**                                            | Editor     |
-| Set your site's address      | **Set Address**                                           | Main admin |
-| Turn on drafting help        | **Add a Key**                                             | Main admin |
-| Write your home page         | **Edit Home Page**, then **Open Home Page** to publish it | Editor     |
-| Make a menu                  | **Create a Menu**, then **Add Menu to Home Page**         | Editor     |
-| Describe your home page      | **Describe Home Page**                                    | Editor     |
-| A domain named in your order | **Set up your domain**                                    | Main admin |
-| Speak to different visitors  | **Ask a Question**                                        | Editor     |
+| Step                         | Button                                                            | Who        |
+| ---------------------------- | ----------------------------------------------------------------- | ---------- |
+| Add your logo                | **Upload Logo**                                                   | Editor     |
+| Write your slogan and footer | **Write Them**                                                    | Editor     |
+| Set your site's address      | **Set Address**                                                   | Main admin |
+| Turn on drafting help        | **Add a Key**                                                     | Main admin |
+| Write your home page         | **Start From What I Have**, then **Open Home Page** to publish it | Editor     |
+| Make a menu                  | **Create a Menu**, then **Add Menu to Home Page**                 | Editor     |
+| Describe your home page      | **Describe Home Page**                                            | Editor     |
+| A domain named in your order | **Set up your domain**                                            | Main admin |
+| Speak to different visitors  | **Ask a Question**                                                | Editor     |
 
 **Polish** holds eight more: wordmark, favicon, the title, author, description, picture and logo of shared links, and social accounts.
 
@@ -92,31 +92,28 @@ An admin adds a kind under **Also**, and removes one with **Take ... off this li
 ## Analytics (`/storykeep`)
 
 - Heading "Analytics Dashboard"; cards "Active Visitors", "Traffic Velocity", "Visitors (Last Full Hour)", "System Health", "Past 24 Hours", "Past 7 Days", "Past 28 Days", "Visitors", "Anonymous Visitors", "Known Leads", "Total Leads" (**View**, **Download** for admins).
-- "Time Range:" **24 Hours**, **7 Days**, **28 Days**; "Activity Over Time"; "User Journey Analytics" with **All Traffic**, **Anonymous**, **Known Leads**, "View Individual User Journey", **Show Table View**, **Apply Filters**.
+- The bar of visitors: **Everyone**, then a row each for "Visits", "Leads", "Came from" and every question; "Start the journey chart with" (new in 2.19.0).
+- "Time Range:" **24 Hours**, **7 Days**, **28 Days**; "Activity Over Time".
+- "User Journey Analytics" with **Campaigns**, the steps with **Edit the steps** and **Undo the last change**, "View Individual User Journey", **Show Table View**, **Apply Filters**.
+- "Your sandbox", while the site has one.
 - Card **Site Build**: "Live (dev)", "Last rebuild:".
 - Until the home page has a title, the charts are replaced by "Analytics are shown here once your home page has a title."
 
-## Web Pages (`/storykeep/pages`)
+## Content (`/storykeep/pages`)
 
-- One card for each page and context page, 16 per screen.
-- "Showing visitors from:" **24 Hours**, **7 Days** (default), **28 Days**.
-- "Search pages...", **Sort by Most Active**.
-- On each card: **View**, **Edit**, "Home", "Draft", "(Context Page)", "N visitors".
+Web Pages and Manage Content became one screen in 2.19.0. `/storykeep/manage` leads here.
 
-## Manage Content (`/storykeep/manage`)
+Sub-tabs: **Pages**, **Sections**, **Visitor questions**, **Menus**, **Search & Share**, **Redirects**, one tab for each kind of thing you define, then **Kinds of thing**.
 
-Sub-tabs: **Summary**, **Story Fragments**, **Menus**, **Resources**, **Visitor questions**, **Panes**, **Redirects**, **Search & Share** (new in 2.17.0), then one tab per resource category with its record count.
-
-| Sub-tab                     | Labels                                                                                                                                                                                                                                                                          |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Summary**                 | "Content Overview", "Total Content Items", "Quick Actions" (**+ New Story Fragment**, **+ New Context Page**), "System Health" ("Orphaned Content", "Cache Status")                                                                                                             |
-| **Story Fragments** (pages) | **Create Story Fragment**, "Search story fragments...", **Drafts only**, columns Title, Slug, Status, Usage; 20 rows per screen                                                                                                                                                 |
-| **Menus**                   | Menu Title, Theme, Menu Links, **Add Link**, Link Name, Description, Link Action, Featured link, **Save Menu**, **Discard Changes**, "← Back to Menu List". `/storykeep/manage?create-menu` opens the create form                                                               |
-| **Resources**               | "Resource Categories", **Bulk Import**, **New Category** ("Create Resource Category": Category Name, Fields, Type, Optional, "Reference Category?", Target Category, Min Value, Max Value)                                                                                      |
-| **Visitor questions**       | Title, Slug, Scale Type, Custom Values, "Belief In Use - Limited Editing", "How do visitor questions work?"                                                                                                                                                                     |
-| **Search & Share**          | Every page and context page: Page, Description, Social image, Topics; **Only rows with something missing**; **Edit** on a row; **Write missing descriptions**, then **Accept**, **Discard**, **Save accepted**; the site-wide description and image with **Change in Branding** |
-| **Panes**                   | "Search panes...", **Show Unused Only (N)**, **Select All Unused**, **Delete (N)**; 6 previews per screen                                                                                                                                                                       |
-| A category tab              | **Bulk Import**, **Create <Category>** (Title, Slug, One-liner, then the category's fields)                                                                                                                                                                                     |
+| Sub-tab               | Labels                                                                                                                                                                                                                                                                                                                                |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Pages**             | **New page**, **From your website or channel**, **New side page**; "Find a page", the dates, **Most visited**, **By name**, **Drafts**. On each page: "Home", "Draft", "Side page", its visitors, how many read something and clicked, "Most came from", "Speaks to", **Edit**, **View**, **Publish** or **Share a link**, **Delete** |
+| **Menus**             | Menu Title, Theme, Menu Links, **Add Link**, Link Name, Description, Link Action, Featured link, **Save Menu**, **Discard Changes**, "← Back to Menu List". `/storykeep/pages?create-menu` opens the create form                                                                                                                      |
+| **Kinds of thing**    | "Resource Categories", **Bulk Import**, **New Category** ("Create Resource Category": Category Name, Fields, Type, Optional, "Reference Category?", Target Category, Min Value, Max Value)                                                                                                                                            |
+| **Visitor questions** | Title, Slug, Scale Type, Custom Values, "Belief In Use - Limited Editing", "How do visitor questions work?"                                                                                                                                                                                                                           |
+| **Search & Share**    | Every page and context page: Page, Description, Social image, Topics; **Only rows with something missing**; **Edit** on a row; **Write missing descriptions**, then **Accept**, **Discard**, **Save accepted**; the site-wide description and image with **Change in Branding**                                                       |
+| **Sections**          | "Search panes...", **Show Unused Only (N)**, **Select All Unused**, **Delete (N)**; 6 previews per screen                                                                                                                                                                                                                             |
+| A category tab        | **Bulk Import**, **Create <Category>** (Title, Slug, One-liner, then the category's fields)                                                                                                                                                                                                                                           |
 
 ## Branding (`/storykeep/branding`)
 
@@ -126,6 +123,7 @@ Sub-tabs: **Summary**, **Story Fragments**, **Menus**, **Resources**, **Visitor 
 | -------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | Site Configuration   | Site URL, **Site Language** (new in Tract Stack 4), Site Slogan, Footer Text, Admin Email, Admin Email Name, Google Analytics Tag |
 | Brand Colors & Theme | Theme, Color Preset                                                                                                               |
+| Fonts                | Ten pairs, **Use other fonts**, **Save fonts** (new in 2.19.0)                                                                    |
 | Brand Assets         | Logo, Wordmark, Favicon, Open Graph Logo, Display Mode                                                                            |
 | SEO & Open Graph     | Open Graph Title, Open Graph Author, Open Graph Description, Open Graph Image, "SEO Best Practices"                               |
 | Social links         | One link per network                                                                                                              |
@@ -168,12 +166,6 @@ Sub-tabs "Videos", "Imported", "Playlists", "Settings". Settings: "Auto-import n
 ## Account (`/storykeep/account`)
 
 "My Account" (Display Name, Email), "Change Password", "Delete Account" ("Delete my account"; not for the main admin). Saving asks "Confirm your password". An account that must change its password sees "Password change required" until it does.
-
-## Known faults
-
-| Fault                                                                           | Ledger         |
-| ------------------------------------------------------------------------------- | -------------- |
-| "Cache Status: Healthy" on the Summary is fixed text. Nothing checks the cache. | C-STORYKEEP-07 |
 
 ## Related
 

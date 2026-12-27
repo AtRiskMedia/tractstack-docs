@@ -21,7 +21,7 @@ sources:
     fix real-404 (as built),
   ]
 needs: [shell with sudo]
-checked: 2026-12-20, branch installer
+checked: 2026-12-26, branch storyinit (the parts 2.19.0 changed); the rest as before
 ---
 
 **For:** the person who runs the server.
@@ -114,7 +114,7 @@ Give the widget both settings, or remove it. This is a known fault; see [Widgets
 
 **New in Tract Stack 4.** An address with no page behind it answers with status 404 and the "404 - Page Not Found" page, at the address asked for. It no longer redirects to the home page.
 
-- A renamed page's old address answers 301 to the new one, as long as no other page has taken that address. With a `tractstack-go` older than the matching release, a moved page shows the not-found page. To see or change redirects, open StoryKeep > **Manage Content**, sub-tab **Redirects** (admins and editors). Scripts can also use the [HTTP API](/reference/http-api/#redirects).
+- A renamed page's old address answers 301 to the new one, as long as no other page has taken that address. With a `tractstack-go` older than the matching release, a moved page shows the not-found page. To see or change redirects, open StoryKeep > **Content**, sub-tab **Redirects** (admins and editors). Scripts can also use the [HTTP API](/reference/http-api/#redirects).
 - A missing file under `/media/` or `/custom/` gets nginx's own 404.
 
 ## Sign-in says "Too many attempts"

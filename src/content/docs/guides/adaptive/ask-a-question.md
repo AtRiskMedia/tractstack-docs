@@ -21,13 +21,13 @@ sources:
     C-ADAPT-06,
   ]
 needs: signed in to StoryKeep as admin or editor; all install modes
-checked: 2026-12-13, branch four (tractstack-go 90b4531, astro-tractstack d21497e)
+checked: 2026-12-26, branch storyinit (the parts 2.19.0 changed); the rest as before
 ---
 
 **For:** site owners who want a page to change with what a visitor tells it.
 **Needs:** a StoryKeep sign-in as admin or editor. Works in every install mode. No outside service.
 
-A question a visitor can answer is called a belief in StoryKeep (the **Visitor questions** tab in Manage Content; `belief`). Until 2.18.0 the tab was called **Beliefs**. You make the question once. Then you place a control on a page where the visitor answers it. The answer can then show or hide panes (sections of a page) for that visitor.
+A question a visitor can answer is called a belief in StoryKeep (the **Visitor questions** tab in Content; `belief`). Until 2.18.0 the tab was called **Beliefs**. You make the question once. Then you place a control on a page where the visitor answers it. The answer can then show or hide panes (sections of a page) for that visitor.
 
 ## The quick way
 
@@ -35,11 +35,13 @@ A question a visitor can answer is called a belief in StoryKeep (the **Visitor q
 
 An answer starts with a letter. After that it can hold letters, digits, single spaces, `?` and `!`. "I'm new" is refused; "New here" is fine.
 
+A draft made from your website or channel can write the question and the sections for you: see [Magic paths](/guides/adaptive/magic-paths/).
+
 The rest of this guide makes the same things one at a time, which also gives you the other kinds of question.
 
 ## Create the question
 
-1. In StoryKeep, open **Manage Content**, then the **Visitor questions** tab.
+1. In StoryKeep, open **Content**, then the **Visitor questions** tab.
 2. Click **New Question**.
 3. Fill in **Title**. This is the name you see in StoryKeep.
 4. Fill in **Slug**. Use letters only: no digits, spaces or dashes. The server refuses anything else.
@@ -85,9 +87,9 @@ Save the page with **Save** in the editor. Nothing is stored until you save.
 ## Where the answer is kept
 
 - The answer is kept on the server, per visitor, for all pages of the site. Each question holds one answer. A new answer replaces the old one.
-- Every change is also written as a row in the `heldbeliefs` table of your site's database. This happens for every visitor, whether or not they turned on **Remember my preferences**.
+- Every change is also written as a row in the `heldbeliefs` table of your site's database. This happens for every visitor, whether or not they turned on **Remember me in this browser**.
 - The answer follows the visitor across their open tabs. It survives a server restart: the server rebuilds the visitor from a signed cookie.
-- The two visitor cookies last 24 hours. When the visitor turns on **Remember my preferences**, they last a year. The switch changes how long the cookies last. It does not stop or delete what the server stores.
+- The two visitor cookies last 24 hours. When the visitor turns on **Remember me in this browser**, they last a year. The switch changes how long the cookies last. It does not stop or delete what the server stores.
 - The rows in `heldbeliefs` are never pruned. They are deleted only when you delete the question itself.
 
 ## Edit or delete a question

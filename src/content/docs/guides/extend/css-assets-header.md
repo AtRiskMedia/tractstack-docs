@@ -14,7 +14,7 @@ sources:
     C-EXTEND-27,
   ]
 needs: single-site install; admin or editor
-checked: 2026-12-13, branch four
+checked: 2026-12-26, branch storyinit (the parts 2.19.0 changed); the rest as before
 sidebar:
   badge: Single-site only
 ---
@@ -29,7 +29,7 @@ All three jobs are in StoryKeep under **Extend**. Every save first copies the ol
 The site stylesheet is `custom.css`. Every public page loads it from `/media/css/custom.css`, before the Tailwind styles. Use it for what Tailwind cannot do: keyframes, complex selectors, overrides for a third-party widget.
 
 1. In **Extend**, click **Edit custom.css**.
-2. Make your change. Keep the `:root` brand variables (`--brand-1` to `--brand-8`, `--font-main`, `--font-action`, `--scale`) and the `@font-face` rules. Brand colour saves in StoryKeep rewrite those variables.
+2. Make your change. Keep the `:root` brand variables (`--brand-1` to `--brand-8`, `--font-main`, `--font-action`, `--scale`) and the `@font-face` rules. Fonts chosen in **Branding > Fonts** are in a stylesheet of their own and win over these: to set fonts here, choose **What the site has now** there first. Brand colour saves in StoryKeep rewrite those variables.
 3. Click **Save**.
 
 The change is live at once. No rebuild is needed. The stylesheet's address gets a new version (`STYLES_VER`), so every visitor's browser fetches the new file. Reload any editor tab that was open before the save.

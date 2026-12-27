@@ -16,7 +16,7 @@ sources:
     Fix A3,
   ]
 needs: signed in to StoryKeep as admin or editor; all install modes
-checked: 2026-12-13, branch four (tractstack-go 90b4531, astro-tractstack d21497e)
+checked: 2026-12-26, branch storyinit (the parts 2.19.0 changed); the rest as before
 ---
 
 **For:** site owners who want a button or link to do more than open an address.
@@ -34,7 +34,7 @@ In a standard pane:
 
 In a creative pane, clicking a link opens **Link Destination** (field **Destination**, navigation only). Clicking a button opens **Button Action** (field **Interaction**, every action except navigation). Since 2.17.0 both panels have a **Label** field above it for the words of the link or button, shown when those words are one piece of plain text, and a link or button inside a heading, paragraph or list item has a ✎ handle like one that stands alone. Since 2.17.0 a creative pane serves a phone link: an address that starts with `tel:` and has no spaces, such as `tel:+14165550100`. Before 2.17.0 it was removed and the number was left as plain text.
 
-The same builder is used in three other places: the cards of an **Interactive Disclosure** control, **Link Action** in a menu (Manage Content, **Menus**), and **Actions** in **Impression Settings**.
+The same builder is used in three other places: the cards of an **Interactive Disclosure** control, **Link Action** in a menu (Content, **Menus**), and **Actions** in **Impression Settings**.
 
 ## Choose what it does
 

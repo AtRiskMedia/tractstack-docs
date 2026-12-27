@@ -18,18 +18,18 @@ sources:
   - C-WEBPRESS-03
   - fixes/04-real-404
 needs: A site you can sign in to as an admin or editor. All install modes. No outside service.
-checked: 2026-12-13, branch four, from the code audit (not walked on a running site)
+checked: 2026-12-26, branch storyinit (the parts 2.19.0 changed); the rest as before
 ---
 
 **For:** site owners signed in as admin or editor.
 **Needs:** nothing beyond a site you can sign in to.
 
-A page is called a **Story Fragment** in Manage Content (`storyfragment` in the API). This guide says "page" from here on. A page is an ordered list of panes. A pane is a section of a page.
+A page (`storyfragment` in the API) is an ordered list of panes. A pane is a section of a page.
 
 ## Create a page
 
-1. In StoryKeep, open **Manage Content**.
-2. On the **Summary** tab, under **Quick Actions**, click **+ New Story Fragment**. (The **Story Fragments** tab has the same action, named **Create Story Fragment**.)
+1. In StoryKeep, open **Content**.
+2. Under **Pages**, click **New page**. To begin with a draft made from your website or channel, click **From your website or channel** ([how](/guides/pages/first-draft/)).
 3. The editor opens at `/create/edit` with a **Page Title** dialog. Type a title of at least 5 characters.
 4. Confirm the title. The editor makes an address (the slug) from the title. It checks the slug against every page and pane on the site.
 5. The empty page opens on the **Add a Pane** menu. Add at least one pane. See [Add and arrange panes](/guides/pages/add-and-arrange-panes/).
@@ -51,7 +51,7 @@ Clicking the dark area around the **Page Title** dialog closes the editor and re
 - A page needs at least one section before it can be published.
 - To make a published page a draft again, open it in the editor and click **Unpublish** in the bar above the first pane. If a menu links to the page, you are told which one. The address stops at once. The sitemap, the feed and `/llms.txt` can list the page for up to an hour more.
 - A new site's home page is a draft too. Once it is published it stays published.
-- **Web Pages** and the **Story Fragments** tab mark each draft, and the tab can list **Drafts only**.
+- **Content** marks each draft, has **Publish** on its card, and can list **Drafts** alone.
 - A draft can be edited and published by any admin or editor.
 
 A draft hides a whole page. It is not a private copy of a page that is already live. A context page has no draft: it is public once saved.
@@ -81,7 +81,7 @@ See [Limits](/reference/limits/).
 :::
 
 :::note[New in Tract Stack 4]
-When you change a page's slug and save, the old address answers with a permanent redirect (301) to the new one. Changing it again points every older address at the newest one, so there is always one hop. A redirect is used only when no page has the address, and the query string is not carried over. To list, add or remove redirects, open StoryKeep > **Manage Content**, sub-tab **Redirects** (admins and editors). Type the old slug in **Old path**, choose the page in **Target page** and click **Add Redirect**. The trash button removes one. The old path must not be a live page's slug, and the target must be a live page. Scripts can also use the API. See [Routes](/reference/routes/#redirects-for-moved-pages).
+When you change a page's slug and save, the old address answers with a permanent redirect (301) to the new one. Changing it again points every older address at the newest one, so there is always one hop. A redirect is used only when no page has the address, and the query string is not carried over. To list, add or remove redirects, open StoryKeep > **Content**, sub-tab **Redirects** (admins and editors). Type the old slug in **Old path**, choose the page in **Target page** and click **Add Redirect**. The trash button removes one. The old path must not be a live page's slug, and the target must be a live page. Scripts can also use the API. See [Routes](/reference/routes/#redirects-for-moved-pages).
 :::
 
 ## Make a page the home page
@@ -96,8 +96,8 @@ The home page always answers at `/`. If a visitor asks for it by its own slug, t
 
 ## Delete a page
 
-1. In StoryKeep, open **Manage Content** and the **Story Fragments** tab.
-2. Find the page. The table has 20 rows per screen and a search box (**Search story fragments...**) for title and slug.
+1. In StoryKeep, open **Content**.
+2. Find the page. **Find a page** searches titles and slugs.
 3. Click **Delete** and confirm.
 
 **Delete** is greyed out in three cases. Its tooltip says which one:
@@ -106,7 +106,7 @@ The home page always answers at `/`. If a visitor asks for it by its own slug, t
 - the page is the home page;
 - other content points to the page, for example a menu link.
 
-Deleting a page removes its pane list, topics, description and search entry. The panes themselves stay stored. Panes that are no longer on any page are listed under **Orphaned Content** on the **Summary** tab and as unused on the **Panes** tab.
+Deleting a page removes its pane list, topics, description and search entry. The panes themselves stay stored. Panes that are no longer on any page are listed as unused on the **Sections** tab.
 
 ## What a visitor gets at an address
 
@@ -120,7 +120,7 @@ A page with no panes is not shown to visitors: its address answers 404. Until th
 
 - Publish the page, then open `/<slug>` in a private window. You should see the page.
 - Open the old slug after a rename. You should see the not-found page.
-- In **Manage Content > Story Fragments**, the **Status** column reads **Home**, **Published** or **Draft**.
+- In **Content**, the page's card is marked **Home** or **Draft**, or has no mark when it is published.
 
 :::caution[Not yet]
 

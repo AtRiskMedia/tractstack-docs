@@ -28,7 +28,7 @@ sources:
     "SESSION For the docs",
   ]
 needs: a multi-site install (the installer's --multi mode) for the parts about many sites
-checked: 2026-12-13, branch four
+checked: 2026-12-26, branch storyinit (the parts 2.19.0 changed); the rest as before
 ---
 
 **For:** operators. **Needs:** a multi-site install for the parts about many sites. The parts about each site's folder and database apply to every install.

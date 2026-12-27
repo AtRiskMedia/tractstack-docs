@@ -20,27 +20,29 @@ sources:
   - C-EDITOR-12
   - C-MODEL-16
   - fixes/01-A3
-needs: A Claude or AssemblyAI key on the site. All install modes.
-checked: 2026-12-24, branch llm (built, not released), from the code and its tests (not walked on a running site)
+needs: A key for Claude, ChatGPT, Gemini or AssemblyAI on the site. All install modes.
+checked: 2026-12-26, branch storyinit (the parts 2.19.0 changed); the rest as before
 ---
 
 **For:** site owners signed in as admin or editor.
 
 :::note[Needs]
 
-- **Service:** Claude or AssemblyAI. One key is enough.
-  - With a Claude key, designs and copy are written through your own Claude account.
-  - With no Claude key, they are written through AssemblyAI's language-model gateway.
+- **Service:** Claude, ChatGPT (OpenAI), Gemini (Google) or AssemblyAI. One key is enough.
+  - Calls go through your own account with the service you choose.
+  - AssemblyAI passes them on to Claude.
 - **Who enters it:** the main admin, in StoryKeep under **Advanced > API Integrations**.
-  - **Claude (designs and copy)**, field **API Key**. The key is checked with Claude when you save: a key Claude does not accept is not stored. **Remove key** takes it away again.
+  - **Designs and copy.** Choose a service, paste its key, and click **Save the key**. The key is checked with the service first: one it does not accept is not stored. **Remove key** takes it away again.
   - **AssemblyAI (transcription)**, field **API Key**. This key is needed for video transcription whichever service writes the text.
-- **Which is in use:** the line above the two sections says "Designs and copy are written by: Claude" (or AssemblyAI). A Claude key wins when both are set. A call that fails on Claude is not tried again on AssemblyAI.
+- **Which is in use:** the one marked **In use**. With keys for several, choose another and click **Use**. A call that fails is not tried again on another service.
 - There is no switch for AI writing under **Capabilities**; a key alone turns it on.
 - **Without either key:** the three **Design with AI** cards and the **Re-Color** and **Re-Style** buttons are hidden, and a notice shows in place of the cards.
 - **What leaves the site:** your brief, design notes, colours and any text you paste go to the service in use when you generate. For a re-style, the pane's current HTML and CSS go too. When you save a page, the text of panes that still have a system name goes there to be named (see below).
   :::
 
 Each call to the model is one request and one reply. Some steps make two or three calls in a fixed order. There is no chat assistant, and the model cannot act on the site. The reply becomes a pane you edit like any other. A pane is a section of a page.
+
+To begin with whole pages made from your website or channel, see [Start from what you have](/guides/pages/first-draft/). In a section drafted that way the purple button is **Change this section**, and **Creative Design** has a switch **In this page's look**.
 
 ## Write a standard pane from a brief
 
@@ -75,7 +77,7 @@ Nothing checks that the words came back unchanged. Read the result.
 
 In a creative pane you can type into headings, paragraphs and list items. A link, button or image inside one keeps everything it has while you type around it. If you delete all the words of a link or button, or select and delete an image, it is removed, and a note on the pane says so; **Undo** brings it back. Text pasted from another page or a document is stored without anything the live page would remove. **Fixed in 2.17.0:** editing the words of a heading or list item that held a link used to leave that link dead for visitors (it was stored with the editor's own click guard). A link already stored that way is repaired the next time its pane is edited or saved. The layout itself changes only with **Re-Style** or a new pane.
 
-To paste HTML of your own, click **Insert Pane here**, then **Paste HTML**. It needs no Claude or AssemblyAI key. The same check runs. If it finds something you see the list, with **Create anyway** and **Keep editing**. If an AI agent writes the HTML for you, give it the **Creative pane HTML** block from **Extend** first.
+To paste HTML of your own, click **Insert Pane here**, then **Paste HTML**. It needs no key for Claude, ChatGPT, Gemini or AssemblyAI. The same check runs. If it finds something you see the list, with **Create anyway** and **Keep editing**. If an AI agent writes the HTML for you, give it the **Creative pane HTML** block from **Extend** first.
 
 :::caution[Not yet]
 Creative panes have no style panels, no **Magic Paths**, no **Impression** and no design library save or restyle.
@@ -103,7 +105,7 @@ These boxes hold the role and the request. The rules that keep a pane storable a
 
 ## Pane names on save
 
-When a page is saved and the site has a Claude or AssemblyAI key, every pane that still has a system name (a name ending in a hyphen and four characters) and holds text is sent for a new title and slug. If anything goes wrong, the system names stay and the save goes on.
+When a page is saved and the site has a key for Claude, ChatGPT, Gemini or AssemblyAI, every pane that still has a system name (a name ending in a hyphen and four characters) and holds text is sent for a new title and slug. If anything goes wrong, the system names stay and the save goes on.
 
 A name you chose yourself can be renamed too, if both its title and its slug end in a hyphen and four characters, such as "Meet-our-team" with slug `our-team`. Creative panes are never renamed this way.
 
@@ -126,11 +128,11 @@ If a reply cannot be read as a design, the step stops with "The design came back
 
 - "The model declined this request. Reword it and try again."
 - "Claude rejected the API key. Check it under Advanced settings."
-- "Your Claude account is out of credit. Add credit with Claude, or remove the Claude key under Advanced settings to use AssemblyAI." The second half shows only when an AssemblyAI key is set.
+- "Your Claude account is out of credit. Add credit there, or choose another service under Advanced settings."
 - "Claude is busy. Wait a minute and try again."
 - "No reply came back in time. Try again."
 
-Where the site writes through AssemblyAI, the messages name AssemblyAI.
+The messages name the service in use.
 
 **New in Tract Stack 4.** A creative pane keeps its accessibility markup when it is shown to visitors:
 

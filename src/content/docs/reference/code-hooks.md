@@ -29,7 +29,7 @@ sources:
     astro-tractstack CHANGELOG 2.8.0,
   ]
 needs: none; some hooks need a feature switched on
-checked: 2026-12-13, branch four
+checked: 2026-12-26, branch storyinit (the parts 2.19.0 changed); the rest as before
 ---
 
 This page lists the built-in code hooks, the options each takes, and how a code hook is placed in a page.
@@ -52,6 +52,11 @@ A code hook is a ready-made block (**Ready-made Block**; `codeHookTarget`): a pa
 | `youtube-live`         | The current live broadcast. Nothing when there is none.                                                                                       | YouTube on                                                                    |
 | `youtube-playlist`     | A YouTube playlist.                                                                                                                           | YouTube on                                                                    |
 | `contact-form`         | A contact form: Name, Email, Message and a "Send message" button. Each message is emailed to the site's **From Email**. New in Tract Stack 4. | Resend connected                                                              |
+| `mailing-list`         | A form for a first name and an email. Everyone who joins is a lead. New in 2.19.0.                                                            | Resend connected, on a site with Store on. Nothing otherwise                  |
+| `people-list`          | Your people, with portraits or as names. New in 2.19.0.                                                                                       | A `people` category, which the block offers to make                           |
+| `news-list`            | Your notices, and pages with the topic `news`, newest first. New in 2.19.0.                                                                   | A `news` category, or a page with the topic `news`                            |
+| `events-list`          | Your events, soonest first. New in 2.19.0.                                                                                                    | An `events` category, which the block offers to make                          |
+| `questions-list`       | Questions and answers that open and close. New in 2.19.0.                                                                                     | A `questions` category, which the block offers to make                        |
 | `custom-hero`          | An example hook.                                                                                                                              | Installed with the examples option only (`npx create-tractstack --examples`). |
 
 The **Ready-made Block** picker leaves out hooks whose feature is off. A hook already placed renders nothing while its feature is off.
@@ -93,7 +98,7 @@ Takes no options documented here. It opens the same search as the **Search conte
 
 ### `epinet`
 
-Takes no options. It shows the promoted funnel (the one with the lowest id if several are promoted, otherwise the one with the lowest id) for the last 7 days. While the data is loading it checks again after 2, 5 and 10 seconds.
+Takes no options. It shows your site's journey: the promoted funnel (the one with the lowest id if several are promoted, otherwise the one with the lowest id) for the last 7 days. While the data is loading it checks again after 2, 5 and 10 seconds.
 
 Visitors see data only when the server setting `EXPOSE_ANALYTICS` is `true`. That setting makes every analytics route public, including the dashboard totals and the lead count. Otherwise only signed-in staff see the chart.
 
@@ -126,7 +131,17 @@ Services are sorted by title. Each shows its length in minutes, an **In Cart** b
 - `youtube-single`, `youtube-latest` and `youtube-playlist` record a `WATCHED` event when the visitor clicks to play. See [Events](/reference/events/).
 - New imports appear on pages after the resource cache time.
 
-### `contact-form`
+### `mailing-list` and `contact-form`
+
+Both have a setup screen (since 2.19.0) with the same keys:
+
+| Key      | Label                   | Value                 |
+| -------- | ----------------------- | --------------------- |
+| `title`  | **Heading**             | Up to 120 characters. |
+| `text`   | **A line under it**     | Up to 300 characters. |
+| `button` | **Words on the button** | Up to 40 characters.  |
+
+See [Put the mailing list on a page](/guides/adaptive/visitor-profiles-and-leads/#put-the-mailing-list-on-a-page). The rest of this section is about `contact-form`.
 
 New in Tract Stack 4. Takes no options documented here.
 
@@ -135,6 +150,36 @@ New in Tract Stack 4. Takes no options documented here.
 - Each message is emailed to the **From Email** (`ADMIN_EMAIL`) with the email template **Contact Message** (`system/contact-message`), subject "New message from your contact form". The visitor's email address is in the message body. There is no Reply-To header.
 - Limits: 5 requests per hour per visitor address, counted in memory and reset when the server restarts. Name up to 100 characters, email up to 254, message up to 5,000.
 - Messages are not stored on the site. A message whose email still fails after the outbox's retries is lost.
+
+### `people-list`, `news-list`, `events-list` and `questions-list`
+
+New in 2.19.0. Each shows the records of one category, in the site's own colours and typefaces, with no script in the visitor's browser. See [Show your people, news, events and questions](/guides/pages/people-news-events-questions/).
+
+All four have one setup screen and take these keys, each optional:
+
+| Key        | Label                 | Value                                                                                                                                                                           |
+| ---------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `title`    | **Heading**           | Up to 120 characters.                                                                                                                                                           |
+| `layout`   | **Layout**            | People: `portraits`, `names`. News: `cards`, `lines`. Events: `next`, `list`. Questions: `folded`, `open`. The first is the default.                                            |
+| `band`     | **Colours**           | `light` (brand colour 2 behind colour 1), `soft` (8 behind 1), `dark` (1 behind 2) or `deep` (5 behind 2). **Branding** checks the contrast of these pairs. Lines use colour 3. |
+| `limit`    | **How many**          | A number up to 200. All of them when it is left out.                                                                                                                            |
+| `group`    | **Group**             | Only the records with this `group`.                                                                                                                                             |
+| `when`     | **Which events**      | Events only: `upcoming` (default), `past` or `all`.                                                                                                                             |
+| `slugs`    | **Only some of them** | Slugs with commas between, shown in that order.                                                                                                                                 |
+| `category` |                       | Another category to read. The default is `people`, `news`, `events` or `questions`.                                                                                             |
+| `tz`       |                       | The time zone event times are shown in. The setup screen writes yours; without it, UTC.                                                                                         |
+
+The fields they read. A category may have others, which are not shown, and any but the title may be missing:
+
+| Category    | Fields                                                                                                                        |
+| ----------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `people`    | `role`, `group`, `photo` (image), `text`, `link`, `weight` (number, lowest first)                                             |
+| `news`      | `date` (date), `when`, `photo` (image), `text`, `link`                                                                        |
+| `events`    | `date` and `end` (date), `when` (words, for one that repeats), `place`, `photo` (image), `text`, `link`, `cancelled` (switch) |
+| `questions` | the title is the question; `answer`, `group`, `weight` (number)                                                               |
+
+- An event is over at its `end`. Without one: at the end of its day, or six hours after it began when it has a time.
+- An article is dated by the day its page was made.
 
 ## How a code hook is rendered
 

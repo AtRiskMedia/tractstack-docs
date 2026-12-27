@@ -19,7 +19,7 @@ sources:
   - C-EDITOR-23
   - Fix A1 (built, not smoke-tested)
 needs: A Tract Stack site you can sign in to as the main admin. No outside service. All install modes.
-checked: 2026-12-13, branch four, not yet walked on a running site
+checked: 2026-12-26, branch storyinit (the parts 2.19.0 changed); the rest as before
 draft: true
 sidebar:
   order: 1
@@ -50,6 +50,8 @@ You should see "What kind of story are you keeping?"
 
 **Website** is already ticked, and stays so. Click **Continue**. You can add another kind at any time.
 
+You should see "Start from what you already have". This tutorial builds a page by hand, so click **Later**. (To begin from your own website instead, see [Start from what you have](/guides/pages/first-draft/).)
+
 You should see "Make it yours".
 
 Type a name in **Site name** and choose a set of colours. Leave the rest. Click **Open my StoryKeep**.
@@ -58,7 +60,7 @@ You should see StoryKeep, the back office of your site, with a card called **You
 
 ### 3. Open your home page in the editor
 
-At **Write your home page**, click **Edit Home Page**.
+At **Write your home page**, click **Start From What I Have**, then **Start with an empty page**. (If your site has no key for drafting, that link is at the foot of the page.)
 
 You should see the page editor with a **Page Title** dialog in front of it.
 
@@ -156,11 +158,11 @@ You should see the **Save** button disappear again.
 
 Click **Visit Page** (the globe icon) in the editor's header.
 
-You should see your home page at the site's address. On a wide window the header shows the **Home** link. Your three panes follow. The footer lists the **Home** link too.
+You should see your home page at the site's address. The header shows your site's name. On a wide window it shows the **Home** link too. Your three panes follow. The footer lists the **Home** link too.
 
 ## What you made
 
-- A page (**Story Fragment** in Manage Content) that is the site's home page.
+- A page that is the site's home page.
 - Three panes on that page. Two came from the design library as they were. One holds your own heading and paragraph.
 - A page title and a **Page Description**.
 - A menu, which is its own item in StoryKeep. You attached it to the page.

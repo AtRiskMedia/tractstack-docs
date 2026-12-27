@@ -16,16 +16,17 @@ sources:
   - TENANCY For the docs (field owners, themes, presets)
   - STORYKEEP For the docs (size limits, UI labels)
 needs: none; all install modes
-checked: 2026-12-13, branch four
+checked: 2026-12-26, branch storyinit (the parts 2.19.0 changed); the rest as before
 ---
 
 **For:** site owners signed in to StoryKeep as an admin or an editor.
 **Needs:** nothing outside Tract Stack. Works on every install mode.
 
-All brand settings are on one screen: StoryKeep > **Branding** (`/storykeep/branding`). The screen is titled **Brand Configuration** and has five parts:
+All brand settings are on one screen: StoryKeep > **Branding** (`/storykeep/branding`). The screen is titled **Brand Configuration** and has six parts:
 
 - **Site Configuration**
 - **Brand Colors & Theme**
+- **Fonts**
 - **Brand Assets**
 - **SEO & Open Graph**
 - **Social Links**
@@ -39,7 +40,7 @@ Each field belongs to a role. The server checks every changed field against the 
 | Fields                                                                                                                                                                                                 | Who may change them       |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------- |
 | **Theme**, colours, **Display Mode**, **Site Slogan**, **Footer Text**, **Site Language**, **Logo**, **Wordmark**, **Favicon**, **Open Graph Logo**, the **SEO & Open Graph** fields, **Social Links** | editor, admin, main admin |
-| **Google Analytics Tag**                                                                                                                                                                               | admin, main admin         |
+| **Google Analytics Tag**, **Fonts**                                                                                                                                                                    | admin, main admin         |
 | **Site URL**, **Admin Email**, **Admin Email Name**                                                                                                                                                    | main admin only           |
 
 See [Roles and permissions](/reference/roles/) for the full list.
@@ -75,12 +76,25 @@ A pair below its minimum shows "Insufficient contrast between Color X and Color 
 
 The check is a warning. It does not stop you saving. It does not check text inside a pane against that pane's own background.
 
+## Choose fonts
+
+**New in 2.19.0.** Under **Fonts**, choose one typeface for headings and one for reading. Admins can change them.
+
+1. Choose one of ten pairs. Each is shown with your site's name.
+2. To use others, open **Use other fonts**: choose a family for **Headings** and one for **Reading**, find an open font by name under **Find a font by name**, or upload a `woff2` file of 2 MB at most that you have the right to use.
+3. Click **Save fonts**. Every page has them at once.
+
+- **What the site has now** goes back to the fonts in your site's own `custom.css`, which is not changed by any of this.
+- Every font is served from your own site. The search asks Fontsource, and the font you add is copied to your server.
+- **Use other fonts** is not offered on a multi-site server.
+- 30 added fonts at most. One that is in use cannot be removed.
+
 ## Add a logo, wordmark and favicon
 
 1. In **Brand Assets**, upload a **Logo** and a **Wordmark**. Each takes SVG, PNG or JPG, up to 1 MB.
 2. Upload a **Favicon**: ICO or SVG, up to 100 KB.
 3. Upload an **Open Graph Logo**, up to 1 MB. Tract Stack resizes it to 512x512.
-4. Pick a **Display Mode**: **Show Logo and Wordmark**, **Wordmark Only** or **Logo Only**.
+4. Pick a **Display Mode**: **Show Logo and Wordmark**, **Wordmark Only**, **Logo Only** or **Logo and Site Name, in Your Heading Font** (new in 2.19.0). A new site starts with the last: your site's name stands at the top until you have a wordmark. On its home page the name and the menu share one line.
 5. Click **Save Brand Config**.
 
 **Social card (new in 2.17.0).** Under **SEO & Open Graph**, **Social card** sets how the title card of a page with no share image is drawn: a **Background** colour, a **Text** colour, and **Draw the Open Graph logo on it**. The sample under the fields is the card as it will be drawn, logo and font included, and it changes as you change the fields, before you save. Every card of the site uses this design, whether it is made in a page's own **Page SEO** panel or by **Make missing cards** in **Content > Search & Share**. Changing the design does not redraw cards that are already stored.
@@ -116,7 +130,6 @@ The social links also feed the site's structured data, as described on [Set the 
 
 :::caution[Not yet]
 
-- Fonts are not chosen in **Branding**. The site uses the Inter font, served from the site itself. On a single-site install, an admin or an editor can change the font rules in the site stylesheet with **Extend** > **Edit custom.css**.
 - There is no light and dark switch for visitors. The theme is one value for the whole site.
   :::
 

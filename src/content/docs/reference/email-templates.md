@@ -5,7 +5,7 @@ type: reference
 reader: site owner, developer
 sources: [C-COMMERCE-20, C-COMMERCE-21, C-COMMERCE-22, C-COMMERCE-23]
 needs: Resend connected (Advanced > API Integrations > Resend (Transactional Email)); the Store or Bookings feature to reach the editor
-checked: 2026-12-13, branch four
+checked: 2026-12-26, branch storyinit (the parts 2.19.0 changed); the rest as before
 ---
 
 This page lists the emails a site sends, the variables each template uses, and how a template is stored.
@@ -25,6 +25,7 @@ Where to edit: the **Emails** tab of `/storykeep/bookings` or `/storykeep/shopif
 | `system`   | `admin-password-reset`     | Admin Password Reset     | A staff member                                                                                                                                         |
 | `system`   | `lead-codeword-reset`      | Lead Codeword Reset      | A visitor with a profile                                                                                                                               |
 | `system`   | `contact-message`          | Contact Message          | The site admin (**From Email**), when a visitor sends the `contact-form` code hook. New in Tract Stack 4. Subject "New message from your contact form" |
+| `system`   | `list-welcome`             | Mailing List Welcome     | A new subscriber. New in 2.19.0                                                                                                                        |
 
 ## Variables used by each shipped template
 
@@ -40,6 +41,7 @@ Write a variable as `{{.Name}}`.
 | `webhook-failed`           | `Topic`, `WebhookID`, `LastError`                                                                                                                                               |
 | `admin-password-reset`     | `DisplayName`, `ResetURL`, `ExpiresMinutes`                                                                                                                                     |
 | `lead-codeword-reset`      | `FirstName`, `ResetURL`, `ExpiresMinutes`                                                                                                                                       |
+| `list-welcome`             | `SiteName`, `LeaveURL`                                                                                                                                                          |
 
 ## Block types
 

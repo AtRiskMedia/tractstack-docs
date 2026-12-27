@@ -24,12 +24,12 @@ sources:
     STORYKEEP FTD "Belief form",
   ]
 needs: none
-checked: 2026-12-13, branch four
+checked: 2026-12-26, branch storyinit (the parts 2.19.0 changed); the rest as before
 ---
 
 This page lists the answer scales a question can use, and the exact rules that decide whether a pane (a section of a page) is shown to a visitor.
 
-A question a visitor can answer is a belief (**Visitor questions** tab in **Manage Content**; `belief`). The rules on a pane are set in the **Who sees this** panel, with **Show Content When** and **Hide Content When** (`heldBeliefs`, `withheldBeliefs`).
+A question a visitor can answer is a belief (**Visitor questions** tab in **Content**; `belief`). The rules on a pane are set in the **Who sees this** panel, with **Show Content When** and **Hide Content When** (`heldBeliefs`, `withheldBeliefs`).
 
 ## A belief
 

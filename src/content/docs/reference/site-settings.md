@@ -23,7 +23,7 @@ sources:
     fix A1 as built,
   ]
 needs: none
-checked: 2026-12-13, branch four
+checked: 2026-12-26, branch storyinit (the parts 2.19.0 changed); the rest as before
 ---
 
 This page lists the settings each site stores, the screen that sets each one, and the role that may change it.
@@ -59,7 +59,8 @@ An admin may change everything an editor may change. The main admin may change e
 | `SITE_LANG`            | **Site Language**                                  | Editor                | **New in 4.** Default `en`. See [Site language](#site-language).                                                                                                                                               |
 | `THEME`                | **Theme**                                          | Editor                | One of the six themes below.                                                                                                                                                                                   |
 | `BRAND_COLOURS`        | **Color Preset**                                   | Editor                | The brand colours.                                                                                                                                                                                             |
-| `WORDMARK_MODE`        | **Display Mode**                                   | Editor                | `default`, `wordmark` or `logo`.                                                                                                                                                                               |
+| `WORDMARK_MODE`        | **Display Mode**                                   | Editor                | `default`, `wordmark`, `logo` or `name` (new in 2.19.0: the logo, if there is one, and `OGTITLE` in the heading font).                                                                                         |
+| `BRAND_FONTS`          | **Fonts**                                          | Admin                 | New in 2.19.0. The chosen typefaces. Written only by the fonts screen and `PUT /api/v1/config/fonts`. Absent: the fonts of `custom.css`.                                                                       |
 | `SLOGAN`               | **Site Slogan**                                    | Editor                | Up to 142 characters. Also used in the email footer. Optional since 2.18.0, and an empty value clears it.                                                                                                      |
 | `FOOTER`               | **Footer Text**                                    | Editor                | Up to 142 characters.                                                                                                                                                                                          |
 | `OGTITLE`              | **Open Graph Title**                               | Editor                |                                                                                                                                                                                                                |
@@ -78,7 +79,7 @@ An admin may change everything an editor may change. The main admin may change e
 | `SHOW_SHOPIFY_HELPER`  | none                                               | Editor                |                                                                                                                                                                                                                |
 | `STORYKEEPER_KINDS`    | The question on a new site, and **Your StoryKeep** | Admin                 | New in 2.18.0. The kinds of story chosen: `website`, `video`, `bookings`, `youtube`, `store`. Absent: never asked. `[]`: none chosen. It switches nothing on. Not in the public settings.                      |
 | `SETUP_SKIPPED`        | **Not for me** in **Your StoryKeep**               | Editor                | New in 2.18.0. The setup steps set aside. Not in the public settings.                                                                                                                                          |
-| `KNOWN_RESOURCES`      | **Manage Content** > **Resources**                 | Editor                | Your content types. Saved to `knownResources.json`.                                                                                                                                                            |
+| `KNOWN_RESOURCES`      | **Content** > **Kinds of thing**                   | Editor                | Your content types. Saved to `knownResources.json`.                                                                                                                                                            |
 | `DESIGN_LIBRARY`       | **Save Pane to Design Library** (page editor)      | Editor                | Saved designs. Saved to `designLibrary.json`.                                                                                                                                                                  |
 | `SITE_INIT`            | none                                               | written by the system | Whether the site has been set up.                                                                                                                                                                              |
 | `STYLES_VER`           | none                                               | written by the system | Version of the site stylesheet.                                                                                                                                                                                |
@@ -151,23 +152,27 @@ The database choice cannot be changed from StoryKeep after setup.
 
 ### Set in Advanced > API Integrations
 
-| Key                          | Service                                                                                                               | Who may change it |
-| ---------------------------- | --------------------------------------------------------------------------------------------------------------------- | ----------------- |
-| `AAI_API_KEY`                | AssemblyAI                                                                                                            | Main admin        |
-| `CLAUDE_API_KEY`             | Claude. Checked with Claude before it is stored; removed with **Remove key** (`REMOVE_CLAUDE_API_KEY` in the request) | Main admin        |
-| `BUNNY_API_KEY`              | Bunny Stream                                                                                                          | Main admin        |
-| `BUNNY_LIBRARY_ID`           | Bunny Stream                                                                                                          | Main admin        |
-| `SHOPIFY_STOREFRONT_TOKEN`   | Shopify                                                                                                               | Main admin        |
-| `SHOPIFY_API_SECRET`         | Shopify                                                                                                               | Main admin        |
-| `SHOPIFY_STORE_DOMAIN`       | Shopify. Must end in `.myshopify.com`.                                                                                | Main admin        |
-| `RESEND_API_KEY`             | Resend                                                                                                                | Main admin        |
-| `GOOGLE_OAUTH_CLIENT_ID`     | Google                                                                                                                | Main admin        |
-| `GOOGLE_OAUTH_CLIENT_SECRET` | Google                                                                                                                | Main admin        |
-| `SHOPIFY_API_VERSION`        | Shopify. Format `YYYY-MM`.                                                                                            | Admin             |
-| `SHOPIFY_ADMIN_SLUG`         | Shopify                                                                                                               | Admin             |
-| `USER_SETUP_WEBHOOKS`        | Shopify                                                                                                               | Admin             |
-| `GOOGLE_CALENDAR_ID`         | Google Calendar                                                                                                       | Admin             |
-| `YOUTUBE_PRIVACY_ACCEPTED`   | YouTube                                                                                                               | Admin             |
+| Key                          | Service                                                                                                                                                                            | Who may change it |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
+| `AAI_API_KEY`                | AssemblyAI                                                                                                                                                                         | Main admin        |
+| `CLAUDE_API_KEY`             | Claude. Checked with Claude before it is stored; removed with **Remove key** (`REMOVE_CLAUDE_API_KEY` in the request)                                                              | Main admin        |
+| `OPENAI_API_KEY`             | OpenAI. Checked before it is stored; removed with **Remove key** (`REMOVE_OPENAI_API_KEY`)                                                                                         | Main admin        |
+| `GEMINI_API_KEY`             | Google Gemini. Checked before it is stored; removed with **Remove key** (`REMOVE_GEMINI_API_KEY`)                                                                                  | Main admin        |
+| `TEXT_SERVICE`               | Which one writes designs and copy: `claude`, `openai`, `gemini` or `aai`. It needs a key                                                                                           | Main admin        |
+| `YOUTUBE_API_KEY`            | YouTube Data API, for reading any public channel in a first draft. Checked with YouTube before it is stored; removed with **Remove key** (`REMOVE_YOUTUBE_API_KEY` in the request) | Main admin        |
+| `BUNNY_API_KEY`              | Bunny Stream                                                                                                                                                                       | Main admin        |
+| `BUNNY_LIBRARY_ID`           | Bunny Stream                                                                                                                                                                       | Main admin        |
+| `SHOPIFY_STOREFRONT_TOKEN`   | Shopify                                                                                                                                                                            | Main admin        |
+| `SHOPIFY_API_SECRET`         | Shopify                                                                                                                                                                            | Main admin        |
+| `SHOPIFY_STORE_DOMAIN`       | Shopify. Must end in `.myshopify.com`.                                                                                                                                             | Main admin        |
+| `RESEND_API_KEY`             | Resend                                                                                                                                                                             | Main admin        |
+| `GOOGLE_OAUTH_CLIENT_ID`     | Google                                                                                                                                                                             | Main admin        |
+| `GOOGLE_OAUTH_CLIENT_SECRET` | Google                                                                                                                                                                             | Main admin        |
+| `SHOPIFY_API_VERSION`        | Shopify. Format `YYYY-MM`.                                                                                                                                                         | Admin             |
+| `SHOPIFY_ADMIN_SLUG`         | Shopify                                                                                                                                                                            | Admin             |
+| `USER_SETUP_WEBHOOKS`        | Shopify                                                                                                                                                                            | Admin             |
+| `GOOGLE_CALENDAR_ID`         | Google Calendar                                                                                                                                                                    | Admin             |
+| `YOUTUBE_PRIVACY_ACCEPTED`   | YouTube                                                                                                                                                                            | Admin             |
 
 Editors cannot open **Advanced**.
 
@@ -211,7 +216,7 @@ A feature is on only while its switch is on and every service it needs is connec
 | Video    | Bunny Stream                                     |
 | YouTube  | YouTube                                          |
 
-Services counted as "connected" (modules): `shopify`, `calendar`, `resend`, `bunny`, `aai`, `claude`, `youtube`. AI writing needs Claude (`claude`) or AssemblyAI (`aai`), not a switch; when both are connected Claude writes.
+Services counted as "connected" (modules): `shopify`, `calendar`, `resend`, `bunny`, `aai`, `claude`, `youtube`, `openai`, `gemini`. AI writing needs one of `claude`, `openai`, `gemini` and `aai`, not a switch; `TEXT_SERVICE` says which.
 
 A switch stays stored when a service is disconnected later. The feature then counts as off until the service is connected again. While a feature is off, its API routes and webhooks are refused.
 

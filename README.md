@@ -4,6 +4,8 @@ The agentic web press.
 
 Docs: https://tractstack.org · Hosted: https://tractstack.com
 
+Try it: https://tractstack.com/sandbox
+
 ## Install
 
 ```bash

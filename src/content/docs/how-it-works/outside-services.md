@@ -38,7 +38,7 @@ sources:
     "01 Contradiction 3",
   ]
 needs: nothing to read this page; each feature needs its own service
-checked: 2026-12-13, branch four
+checked: 2026-12-26, branch storyinit (the parts 2.19.0 changed); the rest as before
 ---
 
 **For:** site owners and operators. **Needs:** nothing to read this page.
@@ -49,15 +49,17 @@ Tract Stack works with six outside services. Each one powers a named part of the
 
 ## The six services
 
-| Service                    | What it is for                                                                                              | Turns on                                                                  |
-| -------------------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| AssemblyAI                 | Video transcription, and every AI call (through AssemblyAI's model gateway) when the site has no Claude key | Transcription, and the AI cards in the editor when there is no Claude key |
-| Claude                     | Every AI call that writes a design or copy, when the site has a Claude key                                  | The AI cards in the editor, unless an AssemblyAI key is set               |
-| Bunny Stream               | Video hosting and the video player                                                                          | **Video**                                                                 |
-| Shopify                    | Products, and payment on Shopify's checkout page                                                            | **Store**                                                                 |
-| Google (Calendar and Meet) | Open times checked against your calendar; booked events; Meet links                                         | **Bookings**, with Resend                                                 |
-| Resend                     | Every email the site sends                                                                                  | **Bookings**, with Google; also password and codeword resets              |
-| YouTube                    | Your channel's videos, playlists and live broadcasts, read-only                                             | **YouTube**                                                               |
+| Service                       | What it is for                                                                                                                                    | Turns on                                                                  |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| AssemblyAI                    | Video transcription, and every AI call (through AssemblyAI's model gateway) when the site has no Claude key                                       | Transcription, and the AI cards in the editor when there is no Claude key |
+| Claude, OpenAI, Google Gemini | Every AI call that writes a design or copy, when it is the service the owner chose                                                                | The AI cards in the editor, unless another text service has a key         |
+| Bunny Stream                  | Video hosting and the video player                                                                                                                | **Video**                                                                 |
+| Shopify                       | Products, and payment on Shopify's checkout page                                                                                                  | **Store**                                                                 |
+| Google (Calendar and Meet)    | Open times checked against your calendar; booked events; Meet links                                                                               | **Bookings**, with Resend                                                 |
+| Resend                        | Every email the site sends                                                                                                                        | **Bookings**, with Google; also password and codeword resets              |
+| YouTube                       | Your channel's videos, playlists and live broadcasts, read-only. A separate API key lets the start screen and the sandbox read any public channel | **YouTube**                                                               |
+
+Two others are asked only when an admin does something: **Fontsource**, when a font is searched for or added in Branding, and **a website you name**, when a first draft is made from it.
 
 The keys are stored per site and never shown back. Only the main admin can change them. They are stored in plain text in the site's config file, which only the server's user can read. Each service has a **Set up ...** guide inside **Advanced** > **API Integrations** with the numbered steps for that service.
 

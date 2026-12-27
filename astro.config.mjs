@@ -97,6 +97,8 @@ export default defineConfig({
         {
           label: "Build pages",
           items: [
+            { slug: "guides/pages/first-draft" },
+            { slug: "guides/pages/bring-a-draft" },
             { slug: "guides/pages/create-a-page" },
             { slug: "guides/pages/add-and-arrange-panes" },
             { slug: "guides/pages/write-and-style" },
@@ -107,6 +109,7 @@ export default defineConfig({
             { slug: "guides/pages/menus" },
             { slug: "guides/pages/context-pages" },
             { slug: "guides/pages/lists-search-and-featured" },
+            { slug: "guides/pages/people-news-events-questions" },
             { slug: "guides/extend/content-types" },
           ],
         },
@@ -134,11 +137,14 @@ export default defineConfig({
         {
           label: "Questions and answers",
           items: [
+            { slug: "guides/adaptive/magic-paths" },
             { slug: "guides/adaptive/ask-a-question" },
             { slug: "guides/adaptive/show-or-hide-a-pane" },
             { slug: "guides/adaptive/buttons-and-actions" },
             { slug: "guides/adaptive/impressions" },
             { slug: "guides/adaptive/read-analytics" },
+            { slug: "guides/adaptive/edit-your-epinet" },
+            { slug: "guides/adaptive/campaigns" },
             { slug: "guides/adaptive/visitor-profiles-and-leads" },
           ],
         },
@@ -187,6 +193,7 @@ export default defineConfig({
           items: [
             { slug: "how-it-works/panes" },
             { slug: "how-it-works/visitor-answers" },
+            { slug: "how-it-works/identities" },
             { slug: "how-it-works/what-the-server-remembers" },
             { slug: "how-it-works/caches" },
             { slug: "how-it-works/styles" },
@@ -220,6 +227,7 @@ export default defineConfig({
             { slug: "reference/email-templates" },
             { slug: "reference/cookies-and-storage" },
             { slug: "reference/database-tables" },
+            { slug: "reference/suitcase" },
             { slug: "reference/roles" },
             { slug: "reference/storykeep-screens" },
             { slug: "reference/limits" },

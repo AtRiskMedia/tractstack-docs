@@ -12,7 +12,7 @@ sources:
   - C-WEBPRESS-11
   - C-STORYKEEP-18
 needs: A site you can sign in to as an admin or editor. All install modes. No outside service.
-checked: 2026-12-13, branch four, from the code audit (not walked on a running site)
+checked: 2026-12-26, branch storyinit (the parts 2.19.0 changed); the rest as before
 ---
 
 **For:** site owners signed in as admin or editor.
@@ -65,8 +65,16 @@ The label "Featured Article" is fixed English text.
 New in Tract Stack 4. The `contact-form` hook shows a form with Name, Email and Message and a "Send message" button. Each message is emailed to the site's **From Email**.
 
 - **What it needs:** Resend connected (see [Send and edit email](/guides/commerce/email/)). Until then the picker does not offer the hook, and a contact-form pane already placed shows nothing. After connecting Resend, rebuild the site before you add the hook.
-- **How to place it:** add a code hook as above and choose `contact-form`. It has no setup screen.
+- **How to place it:** add a code hook as above and choose `contact-form`. Its setup screen takes a heading, a line under it and the words on the button (since 2.19.0).
 - **Limits:** 5 messages per hour from one visitor address (reset when the server restarts). Name up to 100 characters, email up to 254, message up to 5,000. Messages are not stored on the site: one whose email fails after the retries is lost. To reply, use the visitor's address written in the message; there is no Reply-To.
+
+## A mailing list form
+
+New in 2.19.0. The **Mailing list** block asks for a first name and an email. See [Visitor profiles, leads and your mailing list](/guides/adaptive/visitor-profiles-and-leads/).
+
+## People, news, events and questions
+
+New in 2.19.0. Four blocks for lists you keep adding to. See [Show your people, news, events and questions](/guides/pages/people-news-events-questions/).
 
 ## The search button in the header
 

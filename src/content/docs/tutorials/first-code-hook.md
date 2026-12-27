@@ -16,7 +16,7 @@ sources:
   - C-AI-16
   - EXTEND For the docs (labels, id rules)
 needs: A single-site production install made by the Tract Stack installer. An admin or editor sign-in. A coding agent of your choice.
-checked: 2026-12-13, branch four, not yet walked on a running site
+checked: 2026-12-26, branch storyinit (the parts 2.19.0 changed); the rest as before
 draft: true
 sidebar:
   order: 5
@@ -45,13 +45,13 @@ A section on your home page (a **Pane** on screen; this page says "pane") that l
 
 ### 1. Define a record type
 
-In StoryKeep, open **Manage Content**, then the **Resources** tab. Click **New Category**.
+In StoryKeep, open **Content**, then the **Kinds of thing** tab. Click **New Category**.
 
 You should see **Create Resource Category**.
 
 Type `team` in **Category Name**. The name cannot be changed later. Type `role` in the box that says "Field name (e.g., description, price)" and click **Add Field**. Leave **Type** on **Text**. Click **Save Category**.
 
-You should see a new tab called **Team** next to the other Manage Content tabs.
+You should see a new tab called **Team** next to the other Content tabs.
 
 ### 2. Add two records
 
@@ -113,7 +113,7 @@ If the build fails, the window shows the last lines of the build log. Your runni
 
 ### 8. Put the hook on your home page
 
-Open the **Web Pages** tab. On the card marked **Home**, click **Edit**. Under the last pane, click **Insert Pane here**. Click **Ready-made Block**. Type `team-list` in "Search the blocks..." and choose it.
+Open the **Content** tab. On the card marked **Home**, click **Edit**. Under the last pane, click **Insert Pane here**. Click **Ready-made Block**. Type `team-list` in "Search the blocks..." and choose it.
 
 You should see a new pane at the end of the page. In the editor it shows a box with the hook's name, `team-list`, not the hook's output.
 

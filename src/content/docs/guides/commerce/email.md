@@ -16,7 +16,7 @@ sources:
     "COMMERCE Docs claims checked",
   ]
 needs: [Resend, Store or Bookings switched on to edit, all install modes]
-checked: 2026-12-13, branch four
+checked: 2026-12-26, branch storyinit (the parts 2.19.0 changed); the rest as before
 ---
 
 **For:** site owners who want password resets, booking emails and payment alerts to be sent, and who want to change their wording.
@@ -62,9 +62,10 @@ Tract Stack sends transactional email only: one email in answer to one event.
 | **Admin Password Reset**     | a staff member             | They used **Forgot password?** on the StoryKeep sign-in page. The link lasts 60 minutes.                                                                                                                                                                                                                                                                                      |
 | **Lead Codeword Reset**      | a visitor                  | They used **Forgot your codeword?**. The link lasts 60 minutes.                                                                                                                                                                                                                                                                                                               |
 | **Contact Message**          | the admin (**From Email**) | A visitor sent the contact form (`contact-form` code hook, new in Tract Stack 4). The visitor's address is in the body; there is no Reply-To. The message is not stored on the site, and one whose email fails after the retries is lost. Limit: 5 messages per hour from one visitor address. See [A contact form](/guides/pages/lists-search-and-featured/#a-contact-form). |
+| **Mailing List Welcome**     | a new subscriber           | They joined by the `mailing-list` block. It says they are on the list, and has a button to leave it. At most one a day to an address. New in 2.19.0.                                                                                                                                                                                                                          |
 
 :::caution[Not yet]
-Tract Stack sends no newsletters, no welcome email, no reminders and no email sequences. A welcome email template exists in the code, but nothing sends it.
+Tract Stack sends no newsletters, no reminders and no email sequences. Download your list and use a service made for them.
 :::
 
 ## How sending works

@@ -20,7 +20,7 @@ sources:
   - C-SESSION-03
   - C-ANALYTICS-19
 needs: A Tract Stack site you can sign in to as an admin or editor. No outside service. All install modes.
-checked: 2026-12-13, branch four, not yet walked on a running site
+checked: 2026-12-26, branch storyinit (the parts 2.19.0 changed); the rest as before
 draft: true
 sidebar:
   order: 2
@@ -44,7 +44,7 @@ This tutorial makes each part by hand, so you see how they fit. When you know th
 
 ### 1. Create a question
 
-In StoryKeep, open **Manage Content**, then the **Visitor questions** tab. Click **New Question**.
+In StoryKeep, open **Content**, then the **Visitor questions** tab. Click **New Question**.
 
 You should see the **New Visitor Question** form.
 
@@ -56,7 +56,7 @@ You should see "Reader type" in the list of questions.
 
 ### 2. Open the home page in the editor
 
-Open the **Web Pages** tab. On the card marked **Home**, click **Edit**.
+Open the **Content** tab. On the card marked **Home**, click **Edit**.
 
 You should see your home page with its three panes in the editor.
 
@@ -134,7 +134,7 @@ The funnel that every site starts with has steps for entering the site, viewing 
 
 ## What you made
 
-- A question for visitors: a belief (**Visitor questions** tab in Manage Content; `belief`) with two custom values.
+- A question for visitors: a belief (**Visitor questions** tab in Content; `belief`) with two custom values.
 - A row of persona buttons: the **Identify As Widget**.
 - Two visibility rules (the **Who sees this** panel; `heldBeliefs`). Each pane shows only when the visitor's answer matches.
 - A **Go Back** button, which Tract Stack adds by itself to a pane that a rule revealed.
@@ -143,7 +143,7 @@ When the visitor clicked a button, the server worked out which panes depend on t
 
 A pane hidden by a rule is still in the page's HTML source. Do not use rules to hide secrets.
 
-The site records visits, reading time, clicks and answers for every visitor, sets two first-party cookies on the first page view, and keeps those records until you remove them from the database. The "Remember my preferences" switch changes how long the cookies last. It does not stop or delete what the server stores.
+The site records visits, reading time, clicks and answers for every visitor, sets two first-party cookies on the first page view, and keeps the records of what they do until you remove them from the database. The "Remember me in this browser" switch changes how long the cookies last. It does not stop or delete what the server stores.
 
 To see what happens on the server when a visitor answers, read [What happens when a visitor answers](/how-it-works/visitor-answers/).
 

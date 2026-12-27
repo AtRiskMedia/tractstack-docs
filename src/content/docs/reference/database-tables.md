@@ -15,7 +15,7 @@ sources:
     fix A4,
   ]
 needs: none
-checked: 2026-12-13, branch four
+checked: 2026-12-26, branch storyinit (the parts 2.19.0 changed); the rest as before
 ---
 
 This page lists the tables in each site's database, by area. Every site has its own database: a SQLite file, or a Turso database.
@@ -32,34 +32,34 @@ A site marked Turso with a missing URL or token fails to start. It does not fall
 ## How tables are made
 
 - At every start, for each active or reserved site, the server sends every `CREATE TABLE IF NOT EXISTS` and `CREATE INDEX IF NOT EXISTS` as one batch.
-- That covers 46 tables (3 of them FTS5 search tables) and 52 indexes.
+- That covers 54 tables (3 of them FTS5 search tables) and 56 indexes.
 - A new table or index reaches an existing database at its next start.
 - There is no `ALTER TABLE`, no version table and no migration runner. A new column on an existing table does not reach an existing database.
 - At start the server also repairs broken content references and makes sure the main admin row exists.
 
 ## Content
 
-| Table                     | Holds                                                                                                                                                            |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `tractstacks`             | Groups of pages. Internal; there is no screen for them                                                                                                           |
-| `storyfragments`          | Pages. Slug is unique. Also `social_image_path`, `tailwind_background_colour`, `menu_id`, `tractstack_id`, `is_published` (new in 2.18.0; 0 is a draft)          |
-| `panes`                   | Panes (sections of a page). Slug is unique. Also `options_payload`, `is_context_pane`, `pane_type`                                                               |
-| `storyfragment_panes`     | Which panes are on which page; `weight` is the order                                                                                                             |
-| `markdowns`               | The text of panes                                                                                                                                                |
-| `menus`                   | Menus                                                                                                                                                            |
-| `beliefs`                 | Questions a visitor can answer                                                                                                                                   |
-| `epinets`                 | Funnels                                                                                                                                                          |
-| `files`                   | Uploaded images                                                                                                                                                  |
-| `file_panes`              | Which files a pane uses                                                                                                                                          |
-| `resources`               | Records of your own content types: `id`, `title`, `slug` (unique), `category_slug`, `oneliner`, `options_payload`, `action_lisp`                                 |
-| `file_resources`          | Which files a resource uses                                                                                                                                      |
-| `storyfragment_topics`    | Topics                                                                                                                                                           |
-| `storyfragment_has_topic` | Which topics a page has                                                                                                                                          |
-| `storyfragment_details`   | Page descriptions                                                                                                                                                |
-| `storyfragment_meta`      | Page values by key. Keys in use: `striping` (public), `story` (admins and editors only)                                                                          |
-| `pane_meta`               | Pane values by key, kept beside the pane and never in its options. Key in use: `made`, the record of what made the pane (admins and editors only). New in 2.17.0 |
-| `pane_details`            | A context page's description and share image path, one row per pane. New in 2.17.0                                                                               |
-| `redirects`               | `New in 4`. Old page slugs and where they now lead: `from_slug` (unique), `to_slug`, `created_at`                                                                |
+| Table                     | Holds                                                                                                                                                                                                                                         |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tractstacks`             | Groups of pages. Internal; there is no screen for them                                                                                                                                                                                        |
+| `storyfragments`          | Pages. Slug is unique. Also `social_image_path`, `tailwind_background_colour`, `menu_id`, `tractstack_id`, `is_published` (new in 2.18.0; 0 is a draft)                                                                                       |
+| `panes`                   | Panes (sections of a page). Slug is unique. Also `options_payload`, `is_context_pane`, `pane_type`                                                                                                                                            |
+| `storyfragment_panes`     | Which panes are on which page; `weight` is the order                                                                                                                                                                                          |
+| `markdowns`               | The text of panes                                                                                                                                                                                                                             |
+| `menus`                   | Menus                                                                                                                                                                                                                                         |
+| `beliefs`                 | Questions a visitor can answer                                                                                                                                                                                                                |
+| `epinets`                 | Funnels                                                                                                                                                                                                                                       |
+| `files`                   | Uploaded images                                                                                                                                                                                                                               |
+| `file_panes`              | Which files a pane uses                                                                                                                                                                                                                       |
+| `resources`               | Records of your own content types: `id`, `title`, `slug` (unique), `category_slug`, `oneliner`, `options_payload`, `action_lisp`                                                                                                              |
+| `file_resources`          | Which files a resource uses                                                                                                                                                                                                                   |
+| `storyfragment_topics`    | Topics                                                                                                                                                                                                                                        |
+| `storyfragment_has_topic` | Which topics a page has                                                                                                                                                                                                                       |
+| `storyfragment_details`   | Page descriptions                                                                                                                                                                                                                             |
+| `storyfragment_meta`      | Page values by key. Keys in use: `striping` (public), `story` and `look` (admins and editors only). `look` is the look a page was drafted in, new in 2.19.0                                                                                   |
+| `pane_meta`               | Pane values by key, kept beside the pane and never in its options. Keys in use: `made`, the record of what made the pane, and `brief`, what a drafted section was made from and what was asked since (new in 2.19.0). Admins and editors only |
+| `pane_details`            | A context page's description and share image path, one row per pane. New in 2.17.0                                                                                                                                                            |
+| `redirects`               | `New in 4`. Old page slugs and where they now lead: `from_slug` (unique), `to_slug`, `created_at`                                                                                                                                             |
 
 ## Search
 
@@ -75,16 +75,31 @@ Rebuild all three with `tractstack-go --rebuild-fts`.
 
 ## Visitors and analytics
 
-| Table          | Holds                                                                                                 |
-| -------------- | ----------------------------------------------------------------------------------------------------- |
-| `fingerprints` | One row per visitor id                                                                                |
-| `visits`       | One row per visit                                                                                     |
-| `leads`        | Visitor profiles                                                                                      |
-| `actions`      | Page views, reading time and clicks                                                                   |
-| `heldbeliefs`  | Visitors' answers: `id`, `belief_id`, `fingerprint_id`, `verb`, `object`, `updated_at`                |
-| `campaigns`    | Campaign details a visit can point at: `name`, `source`, `medium`, `term`, `content`, `http_referrer` |
+| Table            | Holds                                                                                                          |
+| ---------------- | -------------------------------------------------------------------------------------------------------------- |
+| `fingerprints`   | One row per visitor id                                                                                         |
+| `visits`         | One row per visit                                                                                              |
+| `leads`          | Visitor profiles                                                                                               |
+| `actions`        | Page views, reading time and clicks                                                                            |
+| `heldbeliefs`    | Visitors' answers: `id`, `belief_id`, `fingerprint_id`, `verb`, `object`, `updated_at`                         |
+| `campaigns`      | Where a visit can come from: a link you made, or a site that linked here (`http_referrer` holds its host name) |
+| `campaign_links` | The ending, page, question and answer of each link you made. New in 2.19.0                                     |
+| `lead_consents`  | Each change to a lead's preference: what, where and when. Rows are only added. New in 2.19.0                   |
 
-Rows in `actions`, `heldbeliefs`, `visits` and `fingerprints` are never deleted by any job. The only delete removes `heldbeliefs` rows when their belief is deleted.
+Rows in `actions`, `heldbeliefs`, `visits` and `fingerprints` are never deleted by any job. Since 2.19.0 the rows of a visitor and a visit are written with their first event, so a crawler that runs no script leaves none. The only delete removes `heldbeliefs` rows when their belief is deleted.
+
+## First drafts
+
+New in 2.19.0.
+
+| Table              | Holds                                                                                                                    |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| `page_builds`      | One row per draft: whose it is, its state and its source. For a sandbox visitor the owner and network address are hashes |
+| `page_build_steps` | Each step of a draft with its result and cost, so that no step is paid for twice                                         |
+| `sandbox_days`     | How many times each step was reached in the sandbox, for each day. Nothing about who                                     |
+| `llm_spend`        | What the text services cost each day, by service and model: calls, tokens, and millionths of a US dollar at list price   |
+
+A draft is deleted after 30 days; a sandbox visitor's after 7.
 
 ## Staff
 

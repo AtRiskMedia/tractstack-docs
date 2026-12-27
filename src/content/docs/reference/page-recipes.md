@@ -4,13 +4,13 @@ description: What a page recipe file holds, which placeholders it can use, and i
 type: reference
 reader: developer, advanced site owner
 sources: [C-VIDEO-08, C-AI-09, C-AI-12]
-needs: Video feature (Bunny Stream connected and switched on); a Claude or AssemblyAI key to preview or run
+needs: Video feature (Bunny Stream connected and switched on); a key for Claude, ChatGPT, Gemini or AssemblyAI to preview or run
 checked: 2026-12-13, branch four
 ---
 
 This page lists the parts of a page recipe (the **Page recipes** tab), the JSON file that says how a video's transcript and moments become a page.
 
-Where to find it: StoryKeep > **Transcripts** (`/storykeep/transcripts`) > **Page recipes**. Admins and editors. The tab needs the Video feature. Previewing or running a recipe needs a Claude or AssemblyAI key; without either the server answers 400 "A Claude or AssemblyAI key is required".
+Where to find it: StoryKeep > **Transcripts** (`/storykeep/transcripts`) > **Page recipes**. Admins and editors. The tab needs the Video feature. Previewing or running a recipe needs a key for Claude, ChatGPT, Gemini or AssemblyAI; without either the server answers 400 "A key for Claude, ChatGPT, Gemini or AssemblyAI is required".
 
 ## Files
 

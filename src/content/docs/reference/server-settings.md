@@ -26,7 +26,7 @@ sources:
     SESSION FTD,
   ]
 needs: a shell on the host
-checked: 2026-12-20, branch installer
+checked: 2026-12-26, branch storyinit (the parts 2.19.0 changed); the rest as before
 ---
 
 This page lists the environment keys that the Go backend (`tractstack-go`) and the Astro site read. Per-site settings such as brand and service keys are on [Site settings](/reference/site-settings/).
@@ -109,7 +109,7 @@ A production install sets `SSL_ENABLED=true`, the two paths in the site's own fo
 | ------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `EXPOSE_ANALYTICS`  | `false` | When `true`, every `/api/v1/analytics/*` route answers without sign-in. This lets the `epinet` code hook show data to visitors. It also makes the dashboard totals and the lead count public. |
 | `COLLECTION_ROUTES` | empty   | Resource category slugs, comma-separated. Resources in these categories appear in site search. Applies to every site the process serves.                                                      |
-| `SANDBOX_SECRET`    | empty   | Secret that lets the Astro site's `/sandbox` editor call the backend. Must match `PRIVATE_SANDBOX_SECRET`. Accepted only when `ENABLE_MULTI_TENANT` is `false`.                               |
+| `SANDBOX_SECRET`    | empty   | Secret that lets the Astro site's `/sandbox` call the backend for its visitors. Must match `PRIVATE_SANDBOX_SECRET`. Accepted only when `ENABLE_MULTI_TENANT` is `false`.                     |
 
 ### Extend history
 
@@ -184,14 +184,15 @@ A production install sets `SSL_ENABLED=true`, the two paths in the site's own fo
 
 ## Astro site `.env`
 
-| Key                              | Default         | Effect                                                                                                                                                                                                                           |
-| -------------------------------- | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `PUBLIC_GO_BACKEND`              | none (required) | Address of the Go backend, for example `http://localhost:8080`. Must be `http` or `https` and must not end in `/`. If it is unset or invalid, `astro dev` and `astro build` stop. Visitors' browsers call this address directly. |
-| `PUBLIC_TENANTID`                | `default`       | Site id this front end serves.                                                                                                                                                                                                   |
-| `PUBLIC_ENABLE_MULTI_TENANT`     | `false`         | `true` on a multi-site server. The site is then worked out from the request's hostname.                                                                                                                                          |
-| `PRIVATE_GO_BACKEND_PATH`        | none            | Path to the Go data folder. Used to serve `/media/` and `/custom/` files under `astro dev`.                                                                                                                                      |
-| `PRIVATE_SANDBOX_SECRET`         | not set         | Turns on the `/sandbox` editor on a single-site install. Must match the backend's `SANDBOX_SECRET`. The values `true` and `false` do not count.                                                                                  |
-| `PRIVATE_SANDBOX_DAILY_AI_CALLS` | `300`           | AI calls the sandbox may make in 24 hours. `0` means no limit. The count lives in the memory of one Astro process and resets when it restarts.                                                                                   |
+| Key                              | Default         | Effect                                                                                                                                                                                                                                                 |
+| -------------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `PUBLIC_GO_BACKEND`              | none (required) | Address of the Go backend, for example `http://localhost:8080`. Must be `http` or `https` and must not end in `/`. If it is unset or invalid, `astro dev` and `astro build` stop. Visitors' browsers call this address directly.                       |
+| `PUBLIC_TENANTID`                | `default`       | Site id this front end serves.                                                                                                                                                                                                                         |
+| `PUBLIC_ENABLE_MULTI_TENANT`     | `false`         | `true` on a multi-site server. The site is then worked out from the request's hostname.                                                                                                                                                                |
+| `PRIVATE_GO_BACKEND_PATH`        | none            | Path to the Go data folder. Used to serve `/media/` and `/custom/` files under `astro dev`.                                                                                                                                                            |
+| `PRIVATE_SANDBOX_SECRET`         | not set         | Turns on `/sandbox` on a single-site install. Must match the backend's `SANDBOX_SECRET`. The values `true` and `false` do not count.                                                                                                                   |
+| `PRIVATE_SANDBOX_DAILY_AI_CALLS` | `300`           | Calls the sandbox editor's other tools may make in 24 hours. Drafts and their changes have [limits of their own](/guides/operate/sandbox/#limits). `0` means no limit. The count lives in the memory of one Astro process and resets when it restarts. |
+| `PRIVATE_SANDBOX_ADDRESS_HEADER` | `x-real-ip`     | The request header that holds a visitor's network address, for the sandbox's limit by address. Set it behind a CDN. New in 2.19.0.                                                                                                                     |
 
 `npx create-tractstack` writes the first four keys. The developer copy sets `PUBLIC_GO_BACKEND=http://localhost:8080`, `PUBLIC_TENANTID=default`, `PUBLIC_ENABLE_MULTI_TENANT=false` and `PRIVATE_GO_BACKEND_PATH=~/t8k/t8k-go-server/`.
 

@@ -29,7 +29,7 @@ sources:
     "ANALYTICS For the docs",
   ]
 needs: nothing; applies to every install mode
-checked: 2026-12-13, branch four
+checked: 2026-12-26, branch storyinit (the parts 2.19.0 changed); the rest as before
 ---
 
 **For:** site owners and developers. **Needs:** nothing. Measurement is on for every site, with no tag to install.
@@ -73,7 +73,7 @@ A funnel (`epinet` in the code) is an ordered list of steps. A step matches:
 - pane events, such as `READ`, `GLOSSED`, `CLICKED` or `WATCHED`, on chosen panes;
 - an answer to a question, or a persona a visitor chose.
 
-Every new site starts with one funnel, "My Tract Stack", with three steps:
+Every new site starts with one funnel, "My Tract Stack", with three steps. You can [change them](/guides/adaptive/edit-your-epinet/) (new in 2.19.0). When drafts with [magic paths](/guides/adaptive/magic-paths/) are saved, a step for who people are is put in front if there is none.
 
 1. **Entered Site:** a page `ENTERED` event.
 2. **Experienced Site:** a page `PAGEVIEWED` event.
@@ -87,8 +87,10 @@ An event that matches no funnel step does not appear in any chart. It is still s
 - **Active Visitors.** Visitors whose page holds a live connection to the server right now. Two tabs of one browser count once.
 - **Visitors (Last Full Hour).** Distinct visitors in the last whole hour.
 - **Activity Over Time.** One line per event type, per hour.
-- **User Journey Analytics.** A flow chart of the funnel. A visitor counts at a step if they matched it anywhere in the time range. You can filter by **All Traffic**, **Anonymous** or **Known Leads**, by one visitor (**View Individual User Journey**), and by the answer given at a question step.
-- **Web Pages.** Visitors per page, with **Sort by Most Active**.
+- **User Journey Analytics.** A flow chart of the funnel. A visitor counts at a step if they matched it anywhere in the time range. You can look at one visitor with **View Individual User Journey**.
+- **Content.** For each page: visitors, how many read something, how many clicked, and where most came from.
+
+The bar at the top of the Dashboard chooses which visitors all of these are about: new or returning, leads or not, where they came from, and any answer. See [One site, many identities](/how-it-works/identities/).
 
 The journey chart can also be placed on a page as a code hook. The public sees its data only if the server runs with `EXPOSE_ANALYTICS=true`, which makes every analytics route public.
 
@@ -112,15 +114,14 @@ A Google Analytics tag can be added in **Branding**. It loads Google's standard 
 - The 7-second and 42-second thresholds are fixed. They cannot be changed.
 - Measurement needs JavaScript and a live session. An event without a session is dropped.
 - A failed write of an event is logged and not retried.
-- Funnels have no screen in StoryKeep. They can be changed only through the API, signed in. In practice a site has the starting funnel.
 - The dashboard shows one funnel. There is no funnel picker.
 - The journey chart shows no time order and no drop-off rates.
 - Raw events are kept without limit. Charts show only the last 674 hours.
 - Impression clicks are stored and appear in no chart.
-- **Web Pages** counts come only from funnels with a page `PAGEVIEWED` step. Context pages always show 0.
+- Context pages send no page views, so they have no counts.
 - **Visitors (Last Full Hour)** shows "-" until another analytics request has loaded that hour.
 - Plays of Bunny videos, and of the YouTube video widget placed inside a pane, are not measured. Only the YouTube code hooks report plays.
-- **Known Leads** shows few or none of your real leads, because the link between a lead and its visitor record is usually not written.
+- Leads made before 2.19.0 were usually not linked to their visits, so **Known Leads** can be too low for them.
 - After a restart, the 7-day and 28-day cards can show too few visitors until a wider time range is asked for.
 - Reading time is recorded, and it never changes what a visitor sees.
 
@@ -131,7 +132,8 @@ Full list: [Limits](/reference/limits/).
 - Browser script: `client/view.js` (thresholds 7000 ms and 42000 ms; visibility 10%; local storage flag `tractstack_entered_tracked`).
 - Event intake: `POST /api/v1/state`. Tables: `actions` (events), `heldbeliefs` (answers), `epinets` (funnels).
 - Funnel step fields: `gateType` (`commitmentAction`, `conversionAction`, `belief`, `identifyAs`), `values`, `objectType`, `objectIds`, `beliefSlug`. Funnel routes: `/api/v1/nodes/epinets`.
-- Chart routes: `GET /api/v1/analytics/dashboard`, `/content-summary`, `/epinet/:id`, `/all`, with `startHour`, `endHour`, `visitorType`, `userId`, `appliedFilters`.
+- Chart routes: `GET /api/v1/analytics/dashboard`, `/content-summary`, `/pages`, `/epinet/:id`, `/all`, with `startHour`, `endHour`, `visitorType`, `userId`, `appliedFilters`, `arrival`, `campaign`, `split`.
+- Rules for a funnel's steps: `services/epinet_rules.go`. Slices: `services/traffic_slices.go`.
 - Hour keys are UTC, `YYYY-MM-DD-HH`. Code hook id: `epinet`.
   :::
 

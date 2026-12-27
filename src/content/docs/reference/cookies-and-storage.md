@@ -18,21 +18,21 @@ sources:
     C-AI-14,
   ]
 needs: none
-checked: 2026-12-13, branch four
+checked: 2026-12-26, branch storyinit (the parts 2.19.0 changed); the rest as before
 ---
 
 This page lists every cookie, `localStorage` key and `sessionStorage` key a site sets, and the requests a page makes to other hosts. It states what is stored and for how long. Whether your site needs a notice is your decision.
 
-The site records visits, reading time, clicks and answers for every visitor, sets two first-party cookies on the first page view, and keeps those records until you remove them from the database. The **Remember my preferences** switch changes how long the cookies last. It does not stop or delete what the server stores.
+The site records visits, reading time, clicks and answers for every visitor, sets two first-party cookies on the first page view, and keeps the records of what they do until you remove them from the database. The **Remember me in this browser** switch changes how long the cookies last. It does not stop or delete what the server stores.
 
 ## Visitor cookies
 
-| Name                     | Purpose                                                 | Lifetime                                               | Flags                                                                 | Set when                         |
-| ------------------------ | ------------------------------------------------------- | ------------------------------------------------------ | --------------------------------------------------------------------- | -------------------------------- |
-| `tractstack_session_id`  | The visitor's session id                                | 24 hours; 365 days with **Remember my preferences** on | SameSite Lax; readable by script (not HttpOnly); Secure in production | The first public page view       |
-| `tractstack_fingerprint` | The visitor id (a random id, not device fingerprinting) | 24 hours; 365 days with **Remember my preferences** on | SameSite Lax; readable by script (not HttpOnly); Secure in production | The first public page view       |
-| `tractstack_profile`     | A flag that the visitor has a profile                   | 24 hours                                               |                                                                       | A profile is created or unlocked |
-| `sandbox_sid`            | The sandbox session                                     |                                                        |                                                                       | A visit to `/sandbox`            |
+| Name                     | Purpose                                                 | Lifetime                                                   | Flags                                                                 | Set when                         |
+| ------------------------ | ------------------------------------------------------- | ---------------------------------------------------------- | --------------------------------------------------------------------- | -------------------------------- |
+| `tractstack_session_id`  | The visitor's session id                                | 24 hours; 365 days with **Remember me in this browser** on | SameSite Lax; readable by script (not HttpOnly); Secure in production | The first public page view       |
+| `tractstack_fingerprint` | The visitor id (a random id, not device fingerprinting) | 24 hours; 365 days with **Remember me in this browser** on | SameSite Lax; readable by script (not HttpOnly); Secure in production | The first public page view       |
+| `tractstack_profile`     | A flag that the visitor has a profile                   | 24 hours                                                   |                                                                       | A profile is created or unlocked |
+| `sandbox_sid`            | Finds a visitor's draft in the sandbox again            | 7 days from the last visit to `/sandbox`                   | SameSite Lax; HttpOnly; Secure on https                               | A visit to `/sandbox`            |
 
 ## Staff cookies
 
@@ -45,12 +45,13 @@ The staff cookie is marked Secure only when the Go server itself serves TLS.
 
 ## localStorage: session and answers
 
-| Key                           | Holds                                                                     |
-| ----------------------------- | ------------------------------------------------------------------------- |
-| `tractstack_session_id`       | The session id. Written for every visitor, whatever the switch says       |
-| `tractstack_consent`          | `1` when **Remember my preferences** is on. Removed when it is turned off |
-| `tractstack_sections_changed` | Sections changed by the visitor's answers                                 |
-| `tractstack_entered_tracked`  | That the "entered" event was already sent                                 |
+| Key                           | Holds                                                                         |
+| ----------------------------- | ----------------------------------------------------------------------------- |
+| `tractstack_session_id`       | The session id. Written for every visitor, whatever the switch says           |
+| `tractstack_consent`          | `1` when **Remember me in this browser** is on. Removed when it is turned off |
+| `tractstack_remember_asked`   | That the bar asked once whether to remember them. New in 2.19.0               |
+| `tractstack_sections_changed` | Sections changed by the visitor's answers                                     |
+| `tractstack_entered_tracked`  | That the "entered" event was already sent                                     |
 
 ## localStorage: profile
 
@@ -85,13 +86,15 @@ Set only when Store or Bookings is on and the visitor uses the cart.
 
 ## sessionStorage
 
-| Key                     | Holds                                          |
-| ----------------------- | ---------------------------------------------- |
-| `tractstack:inSiteFrom` | The page the visitor came from inside the site |
+| Key                        | Holds                                                     |
+| -------------------------- | --------------------------------------------------------- |
+| `tractstack:inSiteFrom`    | The page the visitor came from inside the site            |
+| `tractstack_remember_open` | That the bar's question is still unanswered in this visit |
+| `sandbox-hinted`           | That the sandbox editor showed its hint                   |
 
-## What turning off "Remember my preferences" clears
+## What turning off "Remember me in this browser" clears
 
-The switch is at `/storykeep/profile` (the lightning-bolt link in the header, "Configure your Session"). Turning it off removes, in this browser only:
+The switch is at `/storykeep/profile` (the lightning-bolt link in the header, "You and this site"). Turning it off removes, in this browser only:
 
 - every `tractstack_*` profile key, `tractstack_consent` included;
 - the session and visitor id keys and cookies;
@@ -110,7 +113,7 @@ Creating a profile or signing in to one turns the switch on.
 | Bunny Stream               | A page with a Bunny Video pane, when the page loads                                             | The Bunny player frame (`loading="lazy"`)     |
 | `youtube-nocookie.com`     | Only when the visitor clicks a YouTube thumbnail                                                | The YouTube player                            |
 
-Fonts for the site (Inter) are served from the site itself.
+The site's fonts, Inter or those you choose, are served from the site itself.
 
 ## What the server keeps
 

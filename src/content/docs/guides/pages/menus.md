@@ -10,7 +10,7 @@ sources:
   - C-MODEL-13
   - C-ADAPT-11
 needs: A site you can sign in to as an admin or editor. All install modes. No outside service.
-checked: 2026-12-13, branch four, from the code audit (not walked on a running site)
+checked: 2026-12-26, branch storyinit (the parts 2.19.0 changed); the rest as before
 ---
 
 **For:** site owners signed in as admin or editor.
@@ -20,7 +20,7 @@ A menu is its own item in StoryKeep: a titled list of links. You make it once an
 
 ## Create a menu
 
-1. In StoryKeep, open **Manage Content** and the **Menus** tab. (The step **Make a menu** in **Your StoryKeep** opens the same form.)
+1. In StoryKeep, open **Content** and the **Menus** tab. (The step **Make a menu** in **Your StoryKeep** opens the same form.)
 2. Click **Create Menu**.
 3. Fill **Menu Title**. **Theme** has one choice, **Default**.
 4. Under **Menu Links**, click **Add Link** for each link and fill:

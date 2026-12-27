@@ -27,12 +27,12 @@ sources:
     RENDER FTD "SSE events",
   ]
 needs: none
-checked: 2026-12-13, branch four
+checked: 2026-12-26, branch storyinit (the parts 2.19.0 changed); the rest as before
 ---
 
 This page lists every event a site records, what triggers it, and the live-update messages the server sends to a visitor's browser.
 
-The site records visits, reading time, clicks and answers for every visitor, sets two first-party cookies on the first page view, and keeps those records with no time limit: no job deletes them, there is no retention setting, and there is no way to erase one visitor's analytics rows. Analytics show only the last 674 hours. The "Remember my preferences" switch changes how long the cookies last. It does not stop or delete what the server stores.
+The site records visits, reading time, clicks and answers for every visitor, sets two first-party cookies on the first page view, and keeps the records of what they do with no time limit: no job deletes them, there is no retention setting, and there is no way to erase one visitor's analytics rows. Analytics show only the last 674 hours. The "Remember me in this browser" switch changes how long the cookies last. It does not stop or delete what the server stores.
 
 ## Action events
 
@@ -83,7 +83,7 @@ When a visitor answers a question, the browser posts to `POST /api/v1/state` wit
 
 Any Belief post with a non-empty `beliefObject` is stored as `IDENTIFY_AS`. The server does not check an answer against the belief's scale. See [Beliefs and rules](/reference/beliefs-and-rules/).
 
-Answers are stored for every visitor, whatever the **Remember my preferences** switch says. The stored history is never compacted.
+Answers are stored for every visitor, whatever the **Remember me in this browser** switch says. The stored history is never compacted.
 
 ## `POST /api/v1/state` fields
 
@@ -144,7 +144,7 @@ Stream limits:
 
 ## Funnels (`epinet`)
 
-A funnel (`epinet`) has a `title`, a `promoted` flag and ordered steps. The journey chart under **User Journey Analytics** is built from it. No StoryKeep screen edits a funnel. Changes go through the API while signed in.
+A funnel (`epinet`) has a `title`, a `promoted` flag and ordered steps. The journey chart under **User Journey Analytics** is built from it. Since 2.19.0 its steps are edited above the chart: [Edit the steps of your journey](/guides/adaptive/edit-your-epinet/). A save, there or through the API, is refused when it breaks one of the rules listed there.
 
 | Step field   | Value                                                             |
 | ------------ | ----------------------------------------------------------------- |

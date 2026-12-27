@@ -17,7 +17,7 @@ sources:
     C-EXTEND-23,
   ]
 needs: none
-checked: 2026-12-20, branch installer
+checked: 2026-12-26, branch storyinit (the parts 2.19.0 changed); the rest as before
 ---
 
 Answer the first question that fits you. Each answer ends in one link.
@@ -26,16 +26,15 @@ Answer the first question that fits you. Each answer ends in one link.
 
 You are signed in to StoryKeep, the back office, as an admin or an editor.
 
-Go to [Your first page](/tutorials/first-page/).
+To begin from what you have already published, go to [Start from what you have](/guides/pages/first-draft/). To build a page by hand, go to [Your first page](/tutorials/first-page/).
 
 ## I do not have a site yet
 
-There are two ways to get one today:
+There are three ways to get one today:
 
+- **A draft first.** At [tractstack.com/sandbox](https://tractstack.com/sandbox), give your website or YouTube channel and get a draft of your pages, with no account. Then [bring it to your own copy](/guides/pages/bring-a-draft/).
 - **A hosted plan.** Hosted plans are on the product site, [tractstack.com](https://tractstack.com). Then go to [Your first page](/tutorials/first-page/).
 - **A copy on your own machine.** The developer copy installs in one command, with no sudo. Go to [Install a development copy](/tutorials/install-dev-copy/).
-
-The try-it editor at `/sandbox` does not save, so it cannot give you a site.
 
 ## I run a server
 

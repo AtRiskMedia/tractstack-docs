@@ -17,7 +17,7 @@ sources:
     C-RENDER-05,
   ]
 needs: signed in to StoryKeep as admin or editor; all install modes
-checked: 2026-12-13, branch four (tractstack-go 90b4531, astro-tractstack d21497e)
+checked: 2026-12-26, branch storyinit (the parts 2.19.0 changed); the rest as before
 ---
 
 **For:** site owners who want a pane (a section of a page) to appear only for visitors who gave a certain answer.

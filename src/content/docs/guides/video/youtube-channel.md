@@ -19,7 +19,7 @@ sources:
     C-EDITOR-12,
   ]
 needs: YouTube channel; Google OAuth client; admin to connect; admin or editor to import; all install modes (notifications production only)
-checked: 2026-12-13, branch four
+checked: 2026-12-26, branch storyinit (the parts 2.19.0 changed); the rest as before
 ---
 
 **For:** site owners who publish on YouTube and want their videos, playlists and live streams on their own site.
@@ -32,6 +32,8 @@ checked: 2026-12-13, branch four
 - **What is stored.** The channel's id, title and avatar, and YouTube's details of each video and playlist you import. The access token is stored on the server and never sent to the browser.
 - **Who.** An admin connects or disconnects in **Advanced**. Admins and editors can import and place videos.
   :::
+
+To have pages drafted from your channel, see [Start from what you have](/guides/pages/first-draft/).
 
 ## Connect the channel
 

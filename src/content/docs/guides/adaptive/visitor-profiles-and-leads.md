@@ -1,103 +1,91 @@
 ---
-title: Visitor profiles and leads
-description: How do visitors sign up, and how do I get the list?
+title: Visitor profiles, leads and your mailing list
+description: How do people join my list, and how do I get it?
 type: how-to
 reader: site owner
-sources:
-  [
-    C-SESSION-01,
-    C-SESSION-03,
-    C-SESSION-04,
-    C-SESSION-06,
-    C-SESSION-07,
-    C-SESSION-08,
-    C-SESSION-09,
-    C-SESSION-14,
-    C-ANALYTICS-08,
-    C-ANALYTICS-16,
-    C-ADAPT-06,
-    C-ADAPT-11,
-  ]
-needs: admin role to view and download leads; Resend for codeword reset; all install modes
-checked: 2026-12-13, branch four (tractstack-go 90b4531, astro-tractstack d21497e)
+sources: [astro-tractstack 2.19.0, tractstack-go for 2.19.0]
+needs: admin role to view, change and download leads; Resend for emails; all install modes
+checked: 2026-12-26, branch storyinit, from the code
 ---
 
 **For:** site owners who want visitors to leave a name and email, and who want that list.
-**Needs:** to view or download the list, a StoryKeep sign-in as admin. Editors see the count only. For codeword reset, Resend must be connected in **Advanced > API Integrations** ([Turn features on and connect services](/guides/site/features-and-services/)). Works in every install mode.
+**Needs:** to view or download the list, a StoryKeep sign-in as admin. Editors see the count only. For any email to be sent, Resend must be connected in **Advanced > API Integrations** ([Turn features on and connect services](/guides/site/features-and-services/)).
 
-A visitor who makes a profile becomes a lead. The lead is stored in your site's database.
+Everyone who leaves an email is a lead, stored in your site's database. There is one list, whichever way they came to it.
 
-## What the visitor does
+## The ways to become a lead
 
-### Open the profile page
+| Way                                                        | What they give                                         | Preference stored      |
+| ---------------------------------------------------------- | ------------------------------------------------------ | ---------------------- |
+| The mailing list form                                      | First name and email                                   | **Major Updates Only** |
+| A profile                                                  | First name, email, codeword, a preference, a short bio | The one they choose    |
+| Checkout, when booking ([how](/guides/commerce/bookings/)) | Their details, to book                                 | **None**               |
+| **Want a hand?** in a [sandbox](/guides/operate/sandbox/)  | First name and email                                   | **DMs open**           |
 
-The site header has a lightning-bolt link with the title **Configure your Session**. It opens `/storykeep/profile`, the visitor's profile page.
+## Put the mailing list on a page
 
-### Turn on Remember my preferences
+**New in 2.19.0.**
 
-The page has a switch, **Remember my preferences**.
+1. In the editor, click **Insert Pane here**, then **Ready-made Block**, and choose **Mailing list**.
+2. Write a **Heading**, **A line under it** and the **Words on the button**.
+3. Save the page.
 
-- On: the two visitor cookies last a year instead of 24 hours.
-- Off: the browser forgets the session and the profile copy it holds, and the page reloads.
+- Someone who joins and is already a lead keeps the preference they chose, unless it was **None**.
+- With Resend connected, a new subscriber gets one email that says they are on the list, with a **Leave the list** button. You can edit it: **Mailing List Welcome** in [Email templates](/reference/email-templates/).
+- The block is not offered to a shop without Resend. A shop's checkout asks a known email for its codeword, and a subscriber could only get one by email.
 
-The switch changes how long the cookies last. It does not stop or delete what the server stores. The site records visits, reading time, clicks and answers for every visitor, with the switch on or off.
+Tract Stack does not send your newsletter. Download the list and use a service made for it.
 
-### Make a profile
+## Leaving the list
 
-With the switch on, the profile form appears. The visitor fills in:
+The link in the welcome email opens a page that asks "Leave the mailing list?". **Leave the list** sets the preference to **None**. Opening the link alone changes nothing, because mail scanners open links.
 
-- **First name**;
-- **Email address**;
-- a contact preference under **Choose your level of consent:**: **Major Updates Only**, **All Updates**, **DMs open** or **None**;
-- an optional short introduction;
-- a codeword, which works as a password.
+## Being remembered, and introducing yourself
 
-**Create Profile** saves the lead. A visitor can also make a profile at checkout when booking ([Take bookings](/guides/commerce/bookings/)).
+**Changed in 2.19.0.** These are two separate things.
 
-### Sign back in
+The first time a visitor answers one of your questions, a bar at the foot of the page says "**Welcome.** May we remember you for your next visit?", with **Yes** and **No thanks**. It is shown once. **Yes** makes their two cookies last a year instead of a day, so their answers are there when they come back. It asks for no name.
 
-On another visit or another device, the visitor clicks **Unlock your profile** and enters their email and codeword.
+The lightning-bolt link in the site header opens the visitor's page, `/storykeep/profile`, titled "You and this site". There they can:
 
-### Reset a forgotten codeword
+- turn **Remember me in this browser** on or off;
+- press **Forget me**, which clears this browser;
+- introduce themselves with a profile, once remembering is on;
+- sign in on another device with **Unlock your profile**, or reset a **codeword** by email when Resend is connected;
+- change their name, bio and preference with **Update Profile**.
 
-With Resend connected, the unlock form shows **Forgot your codeword?**. The visitor enters their email. The site sends a link. The link works once, for 60 minutes. The visitor sets a new codeword with **Save codeword** and is signed in.
+Making a profile, or signing in to one, turns remembering on. None of this deletes what your server has stored: see [What the server remembers](/how-it-works/what-the-server-remembers/).
 
-The reset email is sent through Resend, so the visitor's email address goes to Resend. Without Resend, the link is not shown. If your site address is not set, no email is sent.
+## See and download your leads
 
-## View and download your leads
+1. As an admin, open **Analytics** and find the **Total Leads** card.
+2. Click **View**. Filter by **Can be emailed**, **News** or **Asked for a hand**. Each row shows the preference and where the person joined.
+3. To take someone off the list, click **Remove from list**. Their preference becomes **None**. If they later join by the form they are not put back, and their row says "(asked to rejoin)". They can still change it themselves when signed in.
+4. Click **Download** for `leads.csv`: `ID`, `First Name`, `Email`, `Created At`, `Preference`, `Joined From`, newest first.
 
-1. As an admin, open StoryKeep. The **Analytics** tab opens.
-2. Find the **Total Leads** card. It counts every profile.
-3. Click **View** for a list with first name, email and date.
-4. Click **Download** for `leads.csv`.
+Before you write to anyone, leave out the rows whose `Preference` is `none`. A cell that starts with `=`, `+`, `-`, `@`, a tab or a carriage return gets a leading `'`, so a spreadsheet does not run it as a formula.
 
-The file has the columns `ID`, `First Name`, `Email` and `Created At`, newest first. A cell that starts with `=`, `+`, `-`, `@`, a tab or a carriage return gets a leading `'`, so a spreadsheet does not run it as a formula.
+Each change to a preference is kept with its date and where it was made, in the table `lead_consents`.
 
 ## Check it worked
 
-1. Open your site in a private browser window.
-2. Click the lightning-bolt link in the header. Turn on **Remember my preferences** and make a profile.
-3. In StoryKeep, the **Total Leads** count has gone up by one, and **View** lists the new lead.
+1. Open the page with the form in a private window, and join with an address of yours. You should see "You're on the list."
+2. In StoryKeep, **Total Leads** has gone up by one, and **View** lists you.
 
 :::caution[Not yet]
 
-- **The profile edit form does not save.** A visitor who changes their details and clicks save is only signed in again. Nothing changes on the server.
-- No email check: an address is stored as typed, with no confirmation email and no welcome email.
+- No email confirms that an address belongs to the person who typed it.
+- There is no search in the list of leads, and no way to delete a lead or edit one for them.
 - A codeword has no minimum length.
-- You cannot edit, delete or search leads in StoryKeep. There is no way to remove one person's data.
-- The contact preference is stored, but nothing uses it, and the CSV leaves it out. The CSV has no answers either.
-- Making a profile or signing in turns **Remember my preferences** on, even if the visitor did not touch the switch.
 - Signing in on a second device does not bring the answers given on the first.
-- The **Known Leads** figures in analytics show few or none of your leads. Use **Total Leads**.
-- Ten wrong codewords for one email within 15 minutes lock that email for everyone who tries it, until 15 minutes after the first wrong codeword. The count is kept in server memory and clears on a restart.
-- There is no sign-up form to place on a page. A button with the **Concierge** `profile` target leads to a page that does not exist. Point visitors to the header link instead.
+- Ten wrong codewords for one email within 15 minutes lock that email for 15 minutes. The count clears when the server restarts.
+- From one network address, five people can join in an hour; 100 for the whole site.
 - See [Limits](/reference/limits/).
   :::
 
 ## Related
 
-- [Cookies and browser storage](/reference/cookies-and-storage/) (reference)
-- [Roles and permissions](/reference/roles/) (reference)
-- [Email templates](/reference/email-templates/) (reference)
-- [What the server remembers about a visitor](/how-it-works/what-the-server-remembers/) (explanation)
+- [What the server remembers about a visitor](/how-it-works/what-the-server-remembers/)
+- [Cookies and browser storage](/reference/cookies-and-storage/)
+- [Email templates](/reference/email-templates/)
 - [Read your analytics](/guides/adaptive/read-analytics/)

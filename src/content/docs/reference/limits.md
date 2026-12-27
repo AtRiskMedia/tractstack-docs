@@ -23,7 +23,7 @@ sources:
     C-MODEL-18,
   ]
 needs: none
-checked: 2026-12-20, branch installer
+checked: 2026-12-26, branch storyinit (the parts 2.19.0 changed); the rest as before
 ---
 
 This page lists every fixed number in Tract Stack, by area. Where a server setting changes a number, the setting is named. "Fixed" means no setting changes it.
@@ -84,19 +84,38 @@ This page lists every fixed number in Tract Stack, by area. Where a server setti
 
 ## AI
 
-| Limit                         | Number                                                                                            | At the limit                                                                                                                                                                 | Setting                                         |
-| ----------------------------- | ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
-| Model when none is set        | `claude-sonnet-5-5`, through Claude or through the AssemblyAI gateway                             |                                                                                                                                                                              | Per recipe (`llm.model`)                        |
-| Reply length when none is set | 4,000 tokens                                                                                      | A cut-off reply is not used: "The reply was too long for this step, so nothing was used. Ask for less in one pane, or split it into two."                                    | Per call                                        |
-| Editor design call            | 5,000 tokens. No temperature is sent                                                              |                                                                                                                                                                              | Fixed                                           |
-| Second try                    | At most one per generation                                                                        | The better of the two replies is kept                                                                                                                                        | Fixed                                           |
-| Page description              | 155 characters; up to 5 tags; 600 tokens; the first 12,000 characters of the page's text are sent | A longer description is cut at the last whole word                                                                                                                           | Fixed                                           |
-| Creative design               | 20,000 tokens; refine 20,000 (8,000 before 2.17.0); design library 2,000                          |                                                                                                                                                                              | Fixed                                           |
-| Call timeout                  | 90 s                                                                                              | A reply longer than about 19,000 tokens does not arrive in that time (measured on Claude at 203 to 219 tokens a second) and ends as "No reply came back in time. Try again." | Recipes: `timeoutSeconds` can only raise it     |
-| Model list cache              | 1 hour                                                                                            |                                                                                                                                                                              | Fixed                                           |
-| Sandbox AI calls              | 300 a day per Astro process                                                                       | "The sandbox has used up its AI generations for today. Please try again tomorrow."                                                                                           | `PRIVATE_SANDBOX_DAILY_AI_CALLS` (0 = no limit) |
-| Sandbox request               | 20,000 tokens; 256 KB input                                                                       |                                                                                                                                                                              | Fixed                                           |
-| Sandbox token                 | 2 hours                                                                                           |                                                                                                                                                                              | Fixed                                           |
+| Limit                             | Number                                                                                                     | At the limit                                                                                                                                                                 | Setting                                         |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| Model when none is set            | `claude-sonnet-5-5` with Claude and AssemblyAI, `gpt-6.2-sol` with OpenAI, `gemini-4-hydrogen` with Google |                                                                                                                                                                              | Per recipe (`llm.model`)                        |
+| Reply length when none is set     | 4,000 tokens                                                                                               | A cut-off reply is not used: "The reply was too long for this step, so nothing was used. Ask for less in one pane, or split it into two."                                    | Per call                                        |
+| Editor design call                | 5,000 tokens. No temperature is sent                                                                       |                                                                                                                                                                              | Fixed                                           |
+| Second try                        | At most one per generation                                                                                 | The better of the two replies is kept                                                                                                                                        | Fixed                                           |
+| Page description                  | 155 characters; up to 5 tags; 600 tokens; the first 12,000 characters of the page's text are sent          | A longer description is cut at the last whole word                                                                                                                           | Fixed                                           |
+| Creative design                   | 20,000 tokens; refine 20,000 (8,000 before 2.17.0); design library 2,000                                   |                                                                                                                                                                              | Fixed                                           |
+| Call timeout                      | 90 s                                                                                                       | A reply longer than about 19,000 tokens does not arrive in that time (measured on Claude at 203 to 219 tokens a second) and ends as "No reply came back in time. Try again." | Recipes: `timeoutSeconds` can only raise it     |
+| Model list cache                  | 1 hour                                                                                                     |                                                                                                                                                                              | Fixed                                           |
+| Sandbox, the editor's other tools | 300 calls a day per Astro process                                                                          | "The sandbox has used up its AI generations for today. Please try again tomorrow."                                                                                           | `PRIVATE_SANDBOX_DAILY_AI_CALLS` (0 = no limit) |
+| Sandbox request                   | 20,000 tokens; 256 KB input                                                                                |                                                                                                                                                                              | Fixed                                           |
+| Sandbox token                     | 2 hours; an open page renews it                                                                            |                                                                                                                                                                              | Fixed                                           |
+
+## First drafts
+
+New in 2.19.0. See [Start from what you have](/guides/pages/first-draft/).
+
+| Limit                         | Number                                                   | At the limit                                            | Setting |
+| ----------------------------- | -------------------------------------------------------- | ------------------------------------------------------- | ------- |
+| Drafts under way              | 1 per account, or per sandbox visitor                    | "You have a draft under way already."                   | Fixed   |
+| Pages in a draft              | 3                                                        |                                                         | Fixed   |
+| Pages read from a website     | 15, 5 MB each, 60 seconds in all                         | The rest are left out                                   | Fixed   |
+| Videos read from a channel    | The newest 50                                            |                                                         | Fixed   |
+| Pictures copied               | 30                                                       | The rest are left out                                   | Fixed   |
+| Pasted words                  | 20 words to 100,000 characters                           | Refused                                                 | Fixed   |
+| Kinds of visitor              | 3                                                        | Refused                                                 | Fixed   |
+| Drafting calls at once        | 6; 2 for two minutes after the service says to slow down | They wait, and the screen says "Going a little slower." | Fixed   |
+| Draft kept                    | 30 days; 7 in the sandbox                                | Deleted                                                 | Fixed   |
+| Suitcase file                 | 8 MB made, 10 MB brought                                 | Refused                                                 | Fixed   |
+| Sandbox: drafts a day         | 50 in all, 2 per browser, 3 per network address          | The page says when it starts again                      | Fixed   |
+| Sandbox: changes to one draft | 10 to sections, 2 to who comes                           | Editing by hand goes on                                 | Fixed   |
 
 ## Video and YouTube
 
@@ -150,32 +169,47 @@ This page lists every fixed number in Tract Stack, by area. Where a server setti
 
 ## Sessions and sign-in
 
-| Limit                   | Number                                              | At the limit                               | Setting                          |
-| ----------------------- | --------------------------------------------------- | ------------------------------------------ | -------------------------------- |
-| Visitor cookies         | 24 hours; 365 days with **Remember my preferences** |                                            | Fixed                            |
-| Visit grouping          | A visit within 2 hours of the last reuses it        |                                            | Fixed                            |
-| Visitor state in memory | 168 hours                                           |                                            | `USER_STATE_TTL_HOURS`           |
-| Live streams per site   | 1,000                                               |                                            | `MAX_SESSIONS_PER_TENANT`        |
-| Stream timeout          | 30 minutes                                          |                                            | `SSE_CONNECTION_TIMEOUT_MINUTES` |
-| Stream heartbeat        | 30 s                                                |                                            | `SSE_HEARTBEAT_INTERVAL_SECONDS` |
-| Staff sign-in           | 24 hours                                            | Sign in again                              | Fixed                            |
-| Profile token           | 30 days at create; 7 days at sign-in                |                                            | Fixed                            |
-| Reset links             | 60 minutes                                          |                                            | Fixed                            |
-| Wrong passwords         | 10 in 15 minutes                                    | 429 "Too many attempts" with `Retry-After` | Fixed                            |
-| Staff password          | At least 8 characters                               |                                            | Fixed                            |
-| Session id              | 1 to 64 characters, `A-Za-z0-9_-`                   | 400 "invalid session ID"                   | Fixed                            |
-| Default request body    | 1 MiB                                               |                                            | Fixed (raised per route)         |
+| Limit                   | Number                                                  | At the limit                               | Setting                          |
+| ----------------------- | ------------------------------------------------------- | ------------------------------------------ | -------------------------------- |
+| Visitor cookies         | 24 hours; 365 days with **Remember me in this browser** |                                            | Fixed                            |
+| Visit grouping          | A visit within 2 hours of the last reuses it            |                                            | Fixed                            |
+| Visitor state in memory | 168 hours                                               |                                            | `USER_STATE_TTL_HOURS`           |
+| Live streams per site   | 1,000                                                   |                                            | `MAX_SESSIONS_PER_TENANT`        |
+| Stream timeout          | 30 minutes                                              |                                            | `SSE_CONNECTION_TIMEOUT_MINUTES` |
+| Stream heartbeat        | 30 s                                                    |                                            | `SSE_HEARTBEAT_INTERVAL_SECONDS` |
+| Staff sign-in           | 24 hours                                                | Sign in again                              | Fixed                            |
+| Profile token           | 30 days at create; 7 days at sign-in                    |                                            | Fixed                            |
+| Reset links             | 60 minutes                                              |                                            | Fixed                            |
+| Wrong passwords         | 10 in 15 minutes                                        | 429 "Too many attempts" with `Retry-After` | Fixed                            |
+| Staff password          | At least 8 characters                                   |                                            | Fixed                            |
+| Session id              | 1 to 64 characters, `A-Za-z0-9_-`                       | 400 "invalid session ID"                   | Fixed                            |
+| Default request body    | 1 MiB                                                   |                                            | Fixed (raised per route)         |
 
 ## Analytics
 
-| Limit                            | Number              | At the limit                                      | Setting                    |
-| -------------------------------- | ------------------- | ------------------------------------------------- | -------------------------- |
-| History shown                    | 674 hours           | Older data stays in the database and is not shown | Fixed                      |
-| Raw events kept                  | No limit            | Never deleted                                     | No setting                 |
-| Hourly data cache                | 28 days             |                                                   | `ANALYTICS_BIN_TTL_DAYS`   |
-| Current hour refresh             | 5 minutes           |                                                   | `CURRENT_HOUR_TTL_MINUTES` |
-| Per-visitor counts in one answer | 1,000               | `userCountsTruncated` is set                      | Fixed                      |
-| Pages screen                     | 16 cards per screen |                                                   | Fixed                      |
+| Limit                                         | Number                                   | At the limit                                      | Setting                    |
+| --------------------------------------------- | ---------------------------------------- | ------------------------------------------------- | -------------------------- |
+| History shown                                 | 674 hours                                | Older data stays in the database and is not shown | Fixed                      |
+| Raw events kept                               | No limit                                 | Never deleted                                     | No setting                 |
+| Hourly data cache                             | 28 days                                  |                                                   | `ANALYTICS_BIN_TTL_DAYS`   |
+| Current hour refresh                          | 5 minutes                                |                                                   | `CURRENT_HOUR_TTL_MINUTES` |
+| Per-visitor counts in one answer              | 1,000                                    | `userCountsTruncated` is set                      | Fixed                      |
+| Answers, leads and campaigns in the Dashboard | Up to 5 minutes old                      |                                                   | `CURRENT_HOUR_TTL_MINUTES` |
+| Steps in a journey                            | 1 to 8, names of 60 characters, one goal | Refused, with the reason                          | Fixed                      |
+| Pages on the Content screen                   | 24, then the rest on request             |                                                   | Fixed                      |
+| Campaign name; link ending                    | 80 characters; 40                        | Refused                                           | Fixed                      |
+| Referring sites recorded                      | 200                                      | New ones are not added                            | Fixed                      |
+
+## Mailing list and fonts
+
+New in 2.19.0.
+
+| Limit            | Number                                               | At the limit   | Setting |
+| ---------------- | ---------------------------------------------------- | -------------- | ------- |
+| Joining the list | 5 an hour from one address, 100 an hour for the site | 429            | Fixed   |
+| Welcome email    | 1 a day to one address                               | Not sent again | Fixed   |
+| Font file        | 2 MB, `woff2`                                        | Refused        | Fixed   |
+| Added fonts      | 30                                                   | Refused        | Fixed   |
 
 ## Extend
 

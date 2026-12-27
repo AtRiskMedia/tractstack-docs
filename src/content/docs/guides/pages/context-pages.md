@@ -16,7 +16,7 @@ sources:
   - fixes/02-A1
   - fixes/04-real-404
 needs: A site you can sign in to as an admin or editor. All install modes. No outside service.
-checked: 2026-12-13, branch four, from the code audit (not walked on a running site)
+checked: 2026-12-26, branch storyinit (the parts 2.19.0 changed); the rest as before
 ---
 
 **For:** site owners signed in as admin or editor.
@@ -26,7 +26,7 @@ A context page (**Context Page** in StoryKeep) is a single pane with its own add
 
 ## Create a context page
 
-1. In StoryKeep, open **Manage Content**. On the **Summary** tab, under **Quick Actions**, click **+ New Context Page**.
+1. In StoryKeep, open **Content**. Under **Pages**, click **New side page**. (StoryKeep calls a context page a side page.)
 2. The editor opens at `/context/create/edit` with the **Page Title** dialog. Type a title of at least 5 characters. The slug is made from it.
 3. Build the one pane from the menu the page opens on. A context page has no **Visual Break** and no **Re-use Pane**.
 4. Click **Save**.
@@ -51,7 +51,7 @@ A context page is listed in `/sitemap.xml` and is found by site search.
 - Click a link to it from one of your pages, then **Close**. You are back on that page.
 
 :::danger[Known problem]
-On **Manage Content > Panes**, context pages are listed as unused, because no page holds them. **Select All Unused** selects them. Check the list before you click **Delete (N)**, or you delete your context pages.
+On **Content > Sections**, context pages are listed as unused, because no page holds them. **Select All Unused** selects them. Check the list before you click **Delete (N)**, or you delete your context pages.
 :::
 
 :::caution[Not yet]
