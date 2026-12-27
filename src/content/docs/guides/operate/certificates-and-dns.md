@@ -156,7 +156,7 @@ The record is read with `dig`, from the Debian package `bind9-dnsutils`, which a
 
 The installer sets up nginx and the certificate for `<domain>` and `*.<domain>`, and every site of a multi-site server begins at `<site>.<domain>`. A site there can move to a domain of its own afterwards: it is added as a redirect domain and then promoted, by the site's own main admin in StoryKeep or with `t8k-domains.sh site <site-id> tenant <tenant>`. The nginx file and the certificate for it are made for you. See [A tenant's own names](#a-tenants-own-names).
 
-Two platform host patterns are fixed in the frontend: `<id>.freewebpress.com` and `<id>.tractstack.com`. Any other hostname is looked up in the site registry, which a promote changes.
+One host pattern is fixed in the frontend: `<id>.agenticwebpress.org`. Any other hostname is looked up in the site registry, which a promote changes.
 
 ## On Tract Stack as a service
 

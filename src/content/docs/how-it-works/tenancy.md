@@ -50,7 +50,7 @@ A list of every site on the server is kept in `config/t8k/tenants.json`.
 
 1. A visitor's browser asks for `https://studio.example.com/workshop`.
 2. The site server reads the host name. It ignores any site id the browser itself sent.
-3. It first tries a fixed pattern: `<site id>.freewebpress.com`, `<site id>.tractstack.com`, or a sandbox address on those platforms.
+3. It first tries a fixed pattern: `<site id>.agenticwebpress.org`.
 4. Otherwise it asks the backend which site owns that domain. The answer is remembered for 5 minutes, and a miss for 30 seconds.
 5. An unknown host falls back to the site `default`.
 6. The backend accepts the site id only if it is in the list of sites.
@@ -101,10 +101,10 @@ Each site picks its database once, at setup: a SQLite file on the server, or a T
 
 - A site's database type cannot be changed after setup. There is no move between SQLite and Turso.
 - Foreign-key checks in the database are switched on for local SQLite only. On Turso, only the checks in the code and the start-up repair apply.
-- The fixed host patterns know only `freewebpress.com` and `tractstack.com`. Any other domain must have been registered for the site when it was created.
+- The fixed host pattern knows only `agenticwebpress.org`. Any other domain must have been registered for the site when it was created.
 - On a multi-site server, nginx serves media and custom files from the folder named by the first part of the host name. That assumes the subdomain equals the site id.
 - **Extend** is switched off on multi-site installs. Every Extend route answers 403.
-- No API removes a site.
+- No API removes a site. `t8k-uninstall.sh tenant <id>` does, as root, and restarts the Go server for it ([Remove a site](/guides/operate/uninstall/)).
 - On a multi-site server, new sites are created through a secret-protected setup call. The hub service that makes that call is outside the two Tract Stack repositories. The call checks its inputs (site id, domain, existing folders, password hash) before it writes, and undoes its work if a later step fails.
 - The site-capacity route (`GET /api/v1/tenant/capacity`) needs no sign-in and shows how many sites the server holds.
 - The list of unavailable sites lives in memory. It is logged, and not shown in StoryKeep.

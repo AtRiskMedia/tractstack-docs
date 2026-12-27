@@ -50,7 +50,7 @@ You should see "What kind of story are you keeping?"
 
 **Website** is already ticked, and stays so. Click **Continue**. You can add another kind at any time.
 
-You should see "Start from what you already have". This tutorial builds a page by hand, so click **Later**. (To begin from your own website instead, see [Start from what you have](/guides/pages/first-draft/).)
+You should see "Start from what you already have". This tutorial builds a page by hand, so click **Skip this wizard**. (To begin from your own website instead, see [Start from what you have](/guides/pages/first-draft/).)
 
 You should see "Make it yours".
 

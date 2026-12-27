@@ -115,7 +115,7 @@ New in 2.19.0. See [Start from what you have](/guides/pages/first-draft/).
 | Draft kept                    | 30 days; 7 in the sandbox                                | Deleted                                                 | Fixed   |
 | Suitcase file                 | 8 MB made, 10 MB brought                                 | Refused                                                 | Fixed   |
 | Sandbox: drafts a day         | 50 in all, 2 per browser, 3 per network address          | The page says when it starts again                      | Fixed   |
-| Sandbox: changes to one draft | 10 to sections, 2 to who comes                           | Editing by hand goes on                                 | Fixed   |
+| Sandbox: changes to one draft | 10 to sections, 2 searches for paths                     | Editing by hand goes on                                 | Fixed   |
 
 ## Video and YouTube
 

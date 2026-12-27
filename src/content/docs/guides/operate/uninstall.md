@@ -22,11 +22,13 @@ The uninstaller does not delete a site. It stops the site and moves its files in
    ```bash
    sudo /usr/local/lib/t8k/t8k-uninstall.sh site <site-id>
    sudo /usr/local/lib/t8k/t8k-uninstall.sh main
+   sudo /usr/local/lib/t8k/t8k-uninstall.sh tenant <id> [<id> ...]
    sudo /usr/local/lib/t8k/t8k-uninstall.sh all
    ```
 
    - `site <site-id>`: the site with this id, for example a dedicated site.
    - `main`: the site `default` (a single-site or multi-site install).
+   - `tenant <id> [<id> ...]`: sites of a multi-site install, and not the install itself. New in 2.20.0. The Go server is stopped while they are taken out, so every site of that install is away for some seconds, once for all the ids you give.
    - `all`: every site on the server. Refused while a `tractstack-saas.service` exists on the server.
 
    With no choice, it shows a menu, "Choose what to uninstall:". Pick a site from the list, or `*` for all. Add `--non-interactive` to skip the questions.

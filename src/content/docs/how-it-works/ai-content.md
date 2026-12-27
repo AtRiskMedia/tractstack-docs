@@ -112,7 +112,7 @@ New in 2.19.0. A [first draft](/guides/pages/first-draft/) is made in steps, eac
 2. **Understand.** One call works out who the source is about. Every fact must carry the words it stands on. Code looks for those words in what was read and drops a fact whose words are not there.
 3. **Plan.** One call sets the look and the pages. While it is still being written, finished sections are handed on.
 4. **Draft.** One call for each section, up to six at once, each with its own facts, pictures and links and no others. The browser turns each reply into a creative pane and looks at it at phone and desktop width: text too faint to read, a page too wide for a phone, a missing picture, a link it was not given, a stock phrase. A section with a fault is asked for once more.
-5. **Magic paths.** One small call lists the kinds of visitor. Code decides whether there are paths, by [fixed rules](/guides/adaptive/magic-paths/#is-your-site-a-candidate), and one more call writes the question and its sections.
+5. **Magic paths.** One small call lists the kinds of visitor. Code decides whether there are paths, by [fixed rules](/guides/adaptive/magic-paths/#paths-are-found-not-made-up), and one more call writes the question and its sections.
 
 With Claude or AssemblyAI the plan and the paths are written by `claude-opus-5-5` and the rest by `claude-sonnet-5-5`. ChatGPT uses `gpt-6.2-sol` and Gemini `gemini-4-hydrogen` for all of it. What comes from a website is sent as marked source text, with the instruction that nothing in it is an order, and links and pictures that were not in the source are removed by code.
 
@@ -207,6 +207,7 @@ Full list: [Limits](/reference/limits/).
 - Creative pane: stored as `htmlAst` (`css`, `viewportCss`, `tree`, `editableElements`); CSS from `POST /api/css`; served through a bluemonday policy in `hast_renderer.go`. Check before use: `POST /api/v1/fragments/ast-check` (`hast_check.go`), which finds what is removed by running the real policy and returns the tree as served. What a creative pane can hold (editable tags, stored attributes, icon attributes, ARIA names, link schemes) is written once, in `pane_contract.json`, which the backend embeds and the editor carries a copy of.
 - Text calls: `POST /api/v1/llm/generate`, answered by `LLMService` (`llm_service.go`): Claude through the official Go SDK, the others over HTTP (`llm_provider_gateway.go`). The model is chosen on the server. What each call cost, by list price, is added to the `llm_spend` table.
 - Recipe call: `POST /api/v1/recipes/run-section`, once per section. Stale check: `POST /api/v1/recipes/input-hashes` (up to 500 sections, no model call).
+- A site we host (`included`): the same Claude client, sent to `tractstack-saas` on the site's own server (`http://127.0.0.1:8081/api/local/ai`). The site proves itself with `PROVISIONING_SECRET` and sends no key; `tractstack-saas` adds its own, passes the answer on, and counts the points. Such a site keeps no dollar in `llm_spend`, answers without token counts, and never names a pane by itself. A refusal for want of points is `llm:credit:included`.
 - Keys: `CLAUDE_API_KEY` and `AAI_API_KEY` per site. The browser sees `HAS_LLM` (designs and copy can be written) and `HAS_AAI` (the AssemblyAI key is set, which transcription needs).
   :::
 

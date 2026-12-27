@@ -13,27 +13,28 @@ checked: 2026-12-26, branch storyinit, from the code
 
 A page with magic paths asks its visitors one question. Each answer shows a section written for the people who give it. Everyone else keeps the page as it is.
 
-## Is your site a candidate?
+## Paths are found, not made up
 
-**New in 2.19.0.** While a first draft is made, the start screen works out whether your visitors come for clearly different reasons. It reads your site as a visitor would: who is really opening it today, what they need to know before they act, and what they do next. A site is a candidate when:
+A path is content that is on your site already and answers one kind of visitor. While a first draft is made, your site is read, and the paths in it are taken from it word for word.
 
-- it already serves at least two kinds of visitor who need different answers and do a different thing next;
-- your own pages answer something each of them came with;
-- the draft is in English.
+- There has to be enough for that visitor. One sentence, or "write to us", is not a path.
+- Each path stands on content of its own. No two show the same passage.
+- Your people are never divided up between visitors. Who is behind the site can be one path, about all of them.
+- There are four at most, and none is a possible answer. A question needs two answers, so with fewer than two paths your pages are the same for everyone.
+- Paths are written in English only.
 
-A candidate gets a **Magic paths** card, with a question, two to four answers and a section for each. A section is written from the pages that answer that visitor: hours, prices, places and conditions. A number that is not on your site is not used. Many small sites speak to one kind of visitor, and then nothing is said about magic paths. The sandbox is the exception: it answers either way.
+## Check them
 
-## Who comes to you
+**Changed in 2.20.0.** A draft stops and shows you the paths it found, before the cards and before anything is written. **What it is made of** opens the passages each one stands on, and the page they are from.
 
-You know your visitors better than a rule does, so your word decides. The card **Here's who we think you are** has a part called **Who comes to you**:
+- **Uncheck** a path to leave it out.
+- **Refine with feedback** reads your site again in the direction you give, such as "focus on the breadth of the team, not just the founder". What you ask about changes, and the other paths stay. These words never go on a page.
+- **Look for another path** reads what you type as part of your site. If there is a path in it, it is added to the others. What you write here can go on a page.
+- **Continue** goes on with the paths that are checked.
 
-- **Rename** a kind of visitor by typing over its name. What was found for it stays with it.
-- **Remove** takes one away.
-- **Add someone** asks who they are and what you would tell them, in one line. The section for them is written from that line. Click **Add them**.
+If a search finds nothing, it says so, and your paths are as they were.
 
-Four kinds at most. When you save a change, the question and its sections are written again, and the rest of the page stays as it is. With fewer than two kinds left, the question and its sections go.
-
-Each kind needs a line from you, or an answer found on your site. After you save the drafts, use the editor to change the sections.
+Each section is then written from its own passages and nothing else. A number that is not in them is not used. After the build, **Your paths** opens the same list. When you save a change, the question and its sections are written again, and the rest of the page stays as it is.
 
 ## See your page as each visitor
 

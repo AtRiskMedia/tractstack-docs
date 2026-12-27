@@ -45,7 +45,7 @@ Every site, in both modes, has its own config folder and its own database. See [
 
 On a multi-site install the Astro server works out the site from the `Host` header:
 
-1. It tries fixed patterns: `<id>.freewebpress.com`, `<id>.tractstack.com` and `<id>.sandbox.<platform>.com`.
+1. It tries one fixed pattern: `<id>.agenticwebpress.org`. (Until 2.20.0 there were others, for `freewebpress.com` and `tractstack.com`.)
 2. Otherwise it asks the Go server (`GET /api/v1/resolve-domain?host=`). Answers are cached: found hosts for 5 minutes, unknown hosts for 30 seconds.
 3. An unknown host gets the site `default`.
 
@@ -93,6 +93,7 @@ Without the code the server answers 403. The code works once; it is also `SETUP_
    | `tursoDatabaseURL`, `tursoAuthToken`   | Optional. Put the site's database on Turso instead of a local SQLite file.                                                                                                                                                                                                                                                         |
    | `aaiApiKey`                            | Optional. The site's AssemblyAI key.                                                                                                                                                                                                                                                                                               |
    | `claudeApiKey`                         | Optional. The site's Claude key. New in 2.19.0.                                                                                                                                                                                                                                                                                    |
+   | `hostedPlan`                           | Optional. `free`, `starter`, `pro` or `business`: the site writes on the points that the `tractstack-saas` on the same server counts. Refused without a provisioning secret. New in 2.20.0.                                                                                                                                        |
    | `hydrationToken`                       | Optional. A lowercase UUID that names a suitcase (below).                                                                                                                                                                                                                                                                          |
    | `wantedDomain`                         | Optional. A domain the site's owner named when they ordered. The site is not set up under it and nothing is registered for it: it is kept as a note, and the site offers it to its main admin in Your StoryKeep ([If you named a domain when you ordered](/guides/site/redirect-domains/#if-you-named-a-domain-when-you-ordered)). |
 

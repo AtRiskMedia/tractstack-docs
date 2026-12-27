@@ -57,7 +57,7 @@ When a site cannot be read, the screen says why and offers the other ways to sta
 
 ## Your cards
 
-First you see what is being found: your pages, your pictures, and what they say. Then your site is dealt back to you as a row of cards. **Nothing is written yet.** Each card says what it makes and why you were dealt it.
+First you see what is being found: your pages, your pictures, and what they say, with each step and how long it has taken. Then the draft stops and shows you the [magic paths](/guides/adaptive/magic-paths/) it found, for you to check. After **Continue**, your site is dealt back to you as a row of cards. **Nothing is written yet.** Each card says what it makes and why you were dealt it.
 
 | Card                                                             | Makes                                                                                                                                                 |
 | ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -79,7 +79,7 @@ After the build, **Your cards** opens the same row. A page you add is written; t
 
 **Here's who we think you are** opens when you click it, and shows the name, one line and the language that were read. Change what is wrong. After a change to these, **Write the pages again from this** makes a new plan; until you click it, the pages stay as they are.
 
-**Who comes to you** lists the kinds of visitor found, four at most. See [Magic paths](/guides/adaptive/magic-paths/).
+**Your paths** opens the magic paths again, to take one off or look for another. See [Magic paths](/guides/adaptive/magic-paths/).
 
 **Your visitors may also ask** lists questions your material does not answer.
 

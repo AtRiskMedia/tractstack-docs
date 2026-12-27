@@ -101,7 +101,7 @@ Until someone fills in this form, anyone who can reach the site can claim it. Th
 
 ### 5. Set the site up
 
-Tick any kinds of story that fit, or none, and click **Continue**. You should see "Start from what you already have". To bring a draft you made in a sandbox, follow [Bring a draft](/guides/pages/bring-a-draft/#3-open-your-draft). To go on without one, click **Later**, type a name in **Site name** and click **Open my StoryKeep**.
+Tick any kinds of story that fit, or none, and click **Continue**. You should see "Start from what you already have". To bring a draft you made in a sandbox, follow [Bring a draft](/guides/pages/bring-a-draft/#3-open-your-draft). To go on without one, click **Skip this wizard**, type a name in **Site name** and click **Open my StoryKeep**.
 
 You should see StoryKeep, with the card **Your StoryKeep** under the tabs.
 

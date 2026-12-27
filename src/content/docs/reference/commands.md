@@ -153,15 +153,17 @@ The script runs no `pnpm` and changes nothing in a site's frontend folder. The b
 ```sh
 sudo /usr/local/lib/t8k/t8k-uninstall.sh site <id> [--non-interactive]
 sudo /usr/local/lib/t8k/t8k-uninstall.sh main [--non-interactive]
+sudo /usr/local/lib/t8k/t8k-uninstall.sh tenant <id> [<id> ...] [--non-interactive]
 sudo /usr/local/lib/t8k/t8k-uninstall.sh all [--non-interactive]
 ```
 
-| Argument    | Removes                                                                                                                                                                                         |
-| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `site <id>` | The site `<id>`. Also a site whose install stopped part-way.                                                                                                                                    |
-| `main`      | The site `default`.                                                                                                                                                                             |
-| `all`       | Every site, then the build watcher units and the three service templates. Then asks whether to remove the `t8k` sudo rights and root's acme.sh. Refused while `tractstack-saas.service` exists. |
-| none        | Shows a menu.                                                                                                                                                                                   |
+| Argument          | Removes                                                                                                                                                                                                                                                                      |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `site <id>`       | The site `<id>`. Also a site whose install stopped part-way.                                                                                                                                                                                                                 |
+| `main`            | The site `default`.                                                                                                                                                                                                                                                          |
+| `tenant <id> ...` | Sites of the multi-site install: their own names and certificates, their entry in the registry, and their folders, which go to `/home/t8k/removed/tenant-<id>-<time>/`. The Go server is stopped once for all of them (`tractstack-go --remove-tenant <id>`). New in 2.20.0. |
+| `all`             | Every site, then the build watcher units and the three service templates. Then asks whether to remove the `t8k` sudo rights and root's acme.sh. Refused while `tractstack-saas.service` exists.                                                                              |
+| none              | Shows a menu.                                                                                                                                                                                                                                                                |
 
 The uninstaller moves files aside. It does not delete them. A site's folder and its nginx files go to `/home/t8k/removed/<site>-<time>/`. It takes the site's domain off acme.sh's renewal list and moves root's copy of the certificate aside too.
 

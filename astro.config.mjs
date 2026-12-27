@@ -154,6 +154,7 @@ export default defineConfig({
             { slug: "guides/site/brand-and-theme" },
             { slug: "guides/site/site-url-language-and-structured-data" },
             { slug: "guides/site/features-and-services" },
+            { slug: "guides/site/plans-and-points" },
             { slug: "guides/site/staff-accounts" },
             { slug: "guides/site/redirect-domains" },
             { slug: "guides/site/google-analytics" },

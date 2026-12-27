@@ -104,6 +104,7 @@ While **Store** is off, Shopify's order messages to your site are accepted and t
 
 - The **Capabilities** panel shows the feature as on.
 - The feature's tab appears in StoryKeep: **Shopify**, **Bookings**, **Transcripts** or **YouTube**.
+- On a site we host, designs and copy are written with [points](/guides/site/plans-and-points/), and none of these accounts is needed. **Included with your site** is the first choice in the form.
 - For designs and copy: in the page editor, adding a pane offers the "Design with AI" cards, and **Advanced > API Integrations** marks the service **In use**.
 
 ## The guides for each feature

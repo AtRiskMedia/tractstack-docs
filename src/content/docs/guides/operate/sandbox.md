@@ -15,7 +15,7 @@ A sandbox is a page at `/sandbox`, open to anyone, with no account. A visitor gi
 ## If you are trying one
 
 1. Give your website or `@handle`, or choose **Answer three questions** or **Paste your words**. Tick the box and click **Go**.
-2. You are told whether your site has [magic paths](/guides/adaptive/magic-paths/). If it has not and you think it should, click **Tell us who comes**.
+2. You are shown the [magic paths](/guides/adaptive/magic-paths/) found in your site. Uncheck one, **Refine with feedback**, or **Look for another path**. Then click **Continue**.
 3. On a computer, click **Change anything** to open the editor. Each change is kept as you make it. **Change this section** has a section written another way.
 4. Click **Keep this**, then **Download my draft**. No name or email is asked for. The file is yours: [Bring a draft to your own site](/guides/pages/bring-a-draft/).
 
@@ -75,7 +75,7 @@ This key is not the YouTube connection in **Advanced**, which signs in to your o
 | Drafts a day, one browser         | 2     |
 | Drafts a day, one network address | 3     |
 | Section changes, one draft        | 10    |
-| Changes to who comes, one draft   | 2     |
+| Searches for paths, one draft     | 2     |
 
 These are fixed. They are counted from the database, so a restart does not reset them, and starting again does not give a draft back. A day ends at midnight in the time zone set in **Bookings > Schedule**, or the server's own when none is set. Visitors are told when it starts again, in their own time.
 
