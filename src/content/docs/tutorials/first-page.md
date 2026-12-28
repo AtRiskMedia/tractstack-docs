@@ -54,9 +54,9 @@ You should see "Start from what you already have". This tutorial builds a page b
 
 You should see "Make it yours".
 
-Type a name in **Site name** and choose a set of colours. Leave the rest. Click **Open my StoryKeep**.
+Type a name in **Site name** and choose a set of colours. Leave the rest. Under **Ready to launch?** your site stays in staging: search engines are asked not to list it until you say so. Click **Open my StoryKeep**.
 
-You should see StoryKeep, the back office of your site, with a card called **Your StoryKeep** under the tabs. It lists what the site still needs.
+You should see a yellow banner that says staging mode is on, and under it StoryKeep, the back office of your site, with a card called **Your StoryKeep** under the tabs. It lists what the site still needs.
 
 ### 3. Open your home page in the editor
 

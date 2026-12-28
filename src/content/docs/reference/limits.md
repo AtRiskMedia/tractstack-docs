@@ -246,7 +246,7 @@ New in 2.19.0.
 | Site start wait                    | 15 s, then back-off from 30 s to 10 minutes                                                       |              | Fixed                                                                |
 | Shutdown                           | 30 s plus 10 s                                                                                    |              | Fixed                                                                |
 | Site id                            | 3 to 12 characters, `a-z 0-9`, with `-` only between the first and the last; not `t8k` or `sysop` | Refused      | Fixed                                                                |
-| `sitemap.xml` and `llms.txt` cache | 1 hour                                                                                            |              | Fixed                                                                |
+| `sitemap.xml` and `llms.txt` cache | 1 hour. In staging mode `sitemap.xml` is not cached                                               |              | Fixed                                                                |
 | `/media/` browser cache            | 30 days                                                                                           |              | Installer nginx config                                               |
 | Outage page retries                | Every 30 s, 240 times                                                                             |              | Fixed                                                                |
 

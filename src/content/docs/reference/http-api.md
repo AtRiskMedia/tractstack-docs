@@ -164,17 +164,17 @@ All signed in.
 
 ## Site settings
 
-| Method | Path                        | Access                                                                                                                                                                            |
-| ------ | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| GET    | `/api/v1/config/brand`      | Public. A subset of `brand.json`, plus the `HAS_*` and `FEATURE_*` flags.                                                                                                         |
-| GET    | `/api/v1/config/brand/full` | Signed in                                                                                                                                                                         |
-| PUT    | `/api/v1/config/brand`      | Signed in. Each key has its own role; see [Site settings](/reference/site-settings/).                                                                                             |
-| GET    | `/api/v1/config/advanced`   | Signed in. Returns only whether each key is set. On a site we host also `hostedPlan` and `points`: `status`, `plan`, `left`, `pointsAWeek`, `newOn`, `endsOn`, `offline`, `paid`. |
-| PUT    | `/api/v1/config/advanced`   | Admin. Key fields need the main admin.                                                                                                                                            |
-| POST   | `/api/v1/config/buy`        | Main admin, on a site we host. Body `what`: `starter`, `points` or `card`. Answers `{"url"}`, where to pay or to see the card and the invoices.                                   |
-| GET    | `/api/v1/config/features`   | Signed in                                                                                                                                                                         |
-| PUT    | `/api/v1/config/features`   | Admin                                                                                                                                                                             |
-| GET    | `/api/v1/config/export`     | Admin; editors get 403. **New in 4.** A zip file `content-export.zip` of the site's content as JSON.                                                                              |
+| Method | Path                        | Access                                                                                                                                                                                               |
+| ------ | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GET    | `/api/v1/config/brand`      | Public. A subset of `brand.json`, plus the `HAS_*` and `FEATURE_*` flags, and `STAGING_MODE` while it is on.                                                                                         |
+| GET    | `/api/v1/config/brand/full` | Signed in                                                                                                                                                                                            |
+| PUT    | `/api/v1/config/brand`      | Signed in. Each key has its own role; see [Site settings](/reference/site-settings/).                                                                                                                |
+| GET    | `/api/v1/config/advanced`   | Signed in. Returns only whether each key is set, and `stagingMode`. On a site we host also `hostedPlan` and `points`: `status`, `plan`, `left`, `pointsAWeek`, `newOn`, `endsOn`, `offline`, `paid`. |
+| PUT    | `/api/v1/config/advanced`   | Admin. Key fields need the main admin. `STAGING_MODE` (`true` or `false`) does not. The site's pages follow at the next one served.                                                                  |
+| POST   | `/api/v1/config/buy`        | Main admin, on a site we host. Body `what`: `starter`, `points` or `card`. Answers `{"url"}`, where to pay or to see the card and the invoices.                                                      |
+| GET    | `/api/v1/config/features`   | Signed in                                                                                                                                                                                            |
+| PUT    | `/api/v1/config/features`   | Admin                                                                                                                                                                                                |
+| GET    | `/api/v1/config/export`     | Admin; editors get 403. **New in 4.** A zip file `content-export.zip` of the site's content as JSON.                                                                                                 |
 
 ## Domains
 

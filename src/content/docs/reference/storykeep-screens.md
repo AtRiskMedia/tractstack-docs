@@ -40,7 +40,9 @@ The tab bar is the same on every StoryKeep page. Each tab is a link to its own a
 | **YouTube**     | `/storykeep/youtube`     | Admins and editors              | YouTube is on (`FEATURE_YOUTUBE`)      |
 | **Account**     | `/storykeep/account`     | Every signed-in admin or editor | Always                                 |
 
-A new site opens on two screens instead (since 2.18.0). The first asks "What kind of story are you keeping?": **Website**, always ticked, and any of **Video**, **Booking**, **YouTube** and **Shop**. Each names the outside services it needs, and any that are optional. **Website** needs only Tract Stack, and has no card of its own in Your StoryKeep: its steps are the ones every site has. Then comes the start screen (new in 2.19.0), with "Make it yours", which asks for the site name, a slogan and the line at the foot of every page (both optional), a set of colours, a logo (optional) and the site's address. With a draft, the form comes once the draft is saved, filled in from what was read. **Skip this wizard** shows the form alone, and **Open my StoryKeep** saves it. A site that was set up before 2.18.0 is not asked.
+A new site opens on two screens instead (since 2.18.0). The first asks "What kind of story are you keeping?": **Website**, always ticked, and any of **Video**, **Booking**, **YouTube** and **Shop**. Each names the outside services it needs, and any that are optional. **Website** needs only Tract Stack, and has no card of its own in Your StoryKeep: its steps are the ones every site has. Then comes the start screen (new in 2.19.0), with "Make it yours", which asks for the site name, a slogan and the line at the foot of every page (both optional), a set of colours, a logo (optional) and the site's address. It ends with **Ready to launch?** (new in 2.21.0): **Keep it in staging while I build it**, chosen beforehand, or **Launch my site**. With a draft, the form comes once the draft is saved, filled in from what was read. **Skip this wizard** shows the form alone, and **Open my StoryKeep** saves it. A site that was set up before 2.18.0 is not asked.
+
+While staging mode is on, a banner is at the top of every page for everyone signed in, on the site as well as in StoryKeep: "Staging mode is on. Search engines are asked not to list this site." Admins have a button there, **Turn off staging mode**. See [Keep a staging site out of search engines](/guides/site/site-url-language-and-structured-data/#5-keep-a-staging-site-out-of-search-engines).
 
 ## Other StoryKeep addresses
 
@@ -132,7 +134,7 @@ Sub-tabs: **Pages**, **Sections**, **Visitor questions**, **Menus**, **Search & 
 
 ## Advanced (`/storykeep/advanced`)
 
-Admins only. Saving reloads the page.
+Admins only. Saving reloads the page. The **Staging mode** switch saves at once, by itself, and does not.
 
 | Section                         | What it holds                                                                                                                                                                                                                                                                                           |
 | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -140,6 +142,7 @@ Admins only. Saving reloads the page.
 | Authentication Configuration    | Points to the **Account** tab                                                                                                                                                                                                                                                                           |
 | Site User Management            | Account list, **Add Account** (Username, Email, Display Name, role, Password, **Require password change at first sign in**, **Create account**)                                                                                                                                                         |
 | API Integrations > Capabilities | **Store**, **Bookings**, **Video**, **YouTube**, each with an **Enable** switch and the services it needs                                                                                                                                                                                               |
+| Staging mode                    | A switch, for any admin. Search engines are asked not to list any page, and the sitemap is empty. New in 2.21.0                                                                                                                                                                                         |
 | Content Export                  | New in Tract Stack 4. **Download** gives `content-export.zip`: the site's content as JSON, without media, keys, accounts or visitor data. No import                                                                                                                                                     |
 | API Integrations > services     | "Claude (designs and copy)", "AssemblyAI (transcription)", "Bunny Stream (Video)", "Shopify (Commerce)", "Resend (Transactional Email)", "Google (OAuth client)", "Google Calendar + Meet (Bookings)", "YouTube (Channel)". Each has a "Set up ..." switch with numbered steps for the vendor's console |
 

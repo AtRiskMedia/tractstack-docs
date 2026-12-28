@@ -27,7 +27,8 @@ Tract Stack has its own analytics (see [Read your analytics](/guides/adaptive/re
 ## What it sends, and when
 
 - Every page that uses the site layout loads Google's script from `googletagmanager.com/gtag/js?id=<your tag>`. That includes StoryKeep, the page editors and `/sandbox`, so staff visits are reported too.
-- `/privacy`, `/terms`, the maintenance page and the not-found page do not load it.
+- The maintenance page does not load it. Nor does the page that sets a new password, whose address holds a secret.
+- Since 2.21.0 `/privacy`, `/terms`, the not-found page, and the sign-in and forgotten-password pages do load it.
 - Tract Stack calls `gtag('config', <your tag>)` when the page loads, which records a page view.
 - It calls it again after each move to a new page inside the site.
 - No Tract Stack event is sent to Google.

@@ -177,6 +177,14 @@ The database choice cannot be changed from StoryKeep after setup.
 
 Editors cannot open **Advanced**.
 
+### Set in Advanced > Staging mode
+
+| Key            | What it does                                                                                                                                                                                                                                                                                             | Who may change it |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
+| `STAGING_MODE` | `true` asks search engines not to list the site: see [Keep a staging site out of search engines](/guides/site/site-url-language-and-structured-data/#5-keep-a-staging-site-out-of-search-engines). Not set, or `false`, is off. New in 2.21.0. Also set in "Make it yours", and turned off in the banner | Admin             |
+
+The backend reads `env.json` when it starts. After a change by hand, restart it.
+
 ### Written by the system
 
 | Key                                                                                                                                                                                                        | Written when                                    |

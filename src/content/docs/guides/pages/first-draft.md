@@ -85,7 +85,7 @@ After the build, **Your cards** opens the same row. A page you add is written; t
 
 The pages appear section by section. A section that could not be written says so, with **Try again**.
 
-On a new site **Make it yours** comes after **Save these drafts**, with the name, slogan, description, footer, logo, colours and fonts filled in. Change what you like. **Continue** sets the site up and shows your pages.
+On a new site **Make it yours** comes after **Save these drafts**, with the name, slogan, description, footer, logo, colours and fonts filled in. Change what you like. Under **Ready to launch?**, keep the site in staging while you build it, or launch it. **Continue** sets the site up and shows your pages.
 
 ## Save the drafts
 

@@ -115,7 +115,7 @@ Every public page states the site's one language in `<html lang>`. Pages in the 
 
 - `og:image:width` and `og:image:height` always say 1200 × 630, whatever the image is.
 - Since 2.17.0 a context page can have a description and a share image of its own, both set in **Content > Search & Share** (the image as a card from **Make missing cards**). Without them it uses the site's.
-- There is no way to keep a page out of the sitemap or out of search engines.
+- There is no way to keep one published page out of the sitemap or out of search engines. A draft is kept out of both, and [staging mode](/guides/site/site-url-language-and-structured-data/#5-keep-a-staging-site-out-of-search-engines) keeps the whole site out.
 - Every sitemap entry gets the change frequency `yearly`.
 - The structured data was not checked in Google's Rich Results Test or a schema.org validator on a live site.
   :::

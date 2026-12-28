@@ -105,16 +105,34 @@ A field you leave empty is left out. No default text is filled in. The `Organiza
 - Only `WebSite`, `WebPage` and `Organization` are written. There is no `Article`, `BreadcrumbList`, `Product` or `VideoObject`, no search action, and no dates or language in the block.
 - Since 2.17.0 a context page that has a description of its own carries it in its `WebPage` item. One without has a name and an address only.
 - A `mailto:` social link is not listed among your profiles.
-- `/privacy`, `/terms`, the maintenance page, the not-found page, StoryKeep, the editors and `/sandbox` carry no structured data.
+- StoryKeep, the sign-in pages, the editors, `/sandbox` and the maintenance page carry no structured data. Since 2.21.0 `/privacy`, `/terms` and the not-found page do.
   :::
 
 ## 4. Check the sitemap and robots file
 
 Open these addresses on your site:
 
-- `/sitemap.xml` lists your pages and context pages, with `lastmod` and a `priority` (home 1.0, pages 0.8, context pages 0.4). It is cached for one hour.
+- `/sitemap.xml` lists your pages and context pages, with `lastmod` and a `priority` (home 1.0, pages 0.8, context pages 0.4). It is cached for one hour. In staging mode it is empty.
 - `/robots.txt` allows everything except `/storykeep/` and points to the sitemap.
 - `/llms.txt` lists the site's title, description and the full address of every public page.
+
+## 5. Keep a staging site out of search engines
+
+**New in 2.21.0.** For a site you are still building, or a copy of one that is live, turn on staging mode. While it is on:
+
+- every page asks search engines not to list it (`<meta name="robots" content="noindex">`);
+- `/sitemap.xml` is empty, and is not cached;
+- everyone signed in sees a banner at the top of every page. Visitors see no difference.
+
+| To                  | Do this                                                                                                                          | Who       |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| Turn it on          | StoryKeep > **Advanced** > **Staging mode**                                                                                      | Any admin |
+| Turn it off         | **Turn off staging mode** in the banner, or the switch in **Advanced**                                                           | Any admin |
+| Choose at the start | **Ready to launch?** in "Make it yours", when a new site is set up. **Keep it in staging while I build it** is chosen beforehand | Any admin |
+
+It takes effect at once. Nothing is restarted or built.
+
+Staging mode does not close the site: anyone with the address can open it. `/robots.txt`, `/llms.txt`, the RSS feed, canonical addresses, Google Analytics, emails, bookings and orders are as they were. A page that a search engine lists already is dropped when it next reads that page. A copy of the sitemap from before can be served for up to an hour.
 
 ## Check it worked
 
@@ -126,7 +144,7 @@ Open these addresses on your site:
 
 :::caution[Not yet]
 
-- Every published page is listed in the sitemap. A draft is not (since 2.18.0). There is no way to publish a page and keep it out of the sitemap.
+- Every published page is listed in the sitemap. A draft is not (since 2.18.0). There is no way to publish one page and keep it out of the sitemap. [Staging mode](#5-keep-a-staging-site-out-of-search-engines) keeps the whole site out.
 - Every sitemap entry says `changefreq` `yearly`, whatever the page's age.
 - A page with no saved change date is left out of the sitemap.
 - Tract Stack does not send or announce the sitemap to search engines.
