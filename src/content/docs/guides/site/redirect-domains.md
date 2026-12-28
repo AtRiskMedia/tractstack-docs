@@ -21,7 +21,7 @@ Your site answers at one domain. A redirect domain is another name that does not
 You manage them in StoryKeep, under **Advanced**, in the section **Domains**. Only the site's main admin sees it. Whoever runs the server can do the same from the command line with [`t8k-domains.sh`](/reference/commands/#domains-of-a-site).
 
 :::note[On a site we host]
-A domain of your own comes with [Starter, Pro and Business](/guides/site/plans-and-points/). On Free the section says so, and offers one thing: the way back to your first address, on a site that has another.
+A domain of your own comes with every plan, Free too. Since 2.22.0.
 :::
 
 ## What the section shows

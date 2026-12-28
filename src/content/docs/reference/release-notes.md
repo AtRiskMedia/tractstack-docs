@@ -208,6 +208,26 @@ If your own code imports `saasModalOpenStore`, it still builds in this release, 
 - `/privacy`, `/terms` and the not-found page have the site's header, footer and fonts, and so do the sign-in and password pages.
 - Those pages load Google Analytics when a tag is set. The page that sets a new password never does.
 
+## 2.22.0
+
+`astro-tractstack` 2.22.0 with the matching `tractstack-go`. For sites that a host sets up. A site on a server of your own is as it was. No table of a site changes.
+
+### New
+
+- **The top of StoryKeep on a hosted site** shows the plan, the points that are left, the day new ones come, a line when there is something to know, and what can be bought. It is the host's own answer, asked for when the page opens. See [Plans and points](/guides/site/plans-and-points/).
+- **A site's host is one setting,** `TRACTSTACK_SAAS_ENDPOINT` in the site's own `env.json`, given in the provisioning call as `saasEndpoint`. Tract Stack has no plan, price or address of any host in it. See [A site's host](/guides/operate/multi-site-and-provisioning/#a-sites-host).
+
+### Changed
+
+- **A domain of your own comes with every plan,** Free too.
+- The points, and the buttons that buy, moved from **Advanced** and from where a draft begins to the top of StoryKeep.
+- How many points a draft needs to begin is the host's to say.
+- `hostedPlan` in the provisioning call is `saasEndpoint`. `HOSTED_PLAN`, `HOSTED_ENDS_ON` and `HOSTED_OFFLINE` are no longer kept: a site asks its host each time.
+
+### Removed
+
+- "This site is temporarily unavailable.": a site no longer goes dark for visitors by itself.
+
 ## Names
 
 | Item            | Name                                            |
