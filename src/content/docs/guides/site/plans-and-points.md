@@ -22,7 +22,7 @@ New in 2.20.0. Since 2.22.0 your plan and your points are at the top of StoryKee
 
 |                            | Free             | Starter          | Pro              | Business                                |
 | -------------------------- | ---------------- | ---------------- | ---------------- | --------------------------------------- |
-| Price, in US dollars       | $0 for 60 days   | $10 a month      | $75 a month      | $500 a month                            |
+| Price, in US dollars       | $0 for 60 days   | $10 a month      | $150 a month     | $500 a month                            |
 | Points every week          | 1,250            | 1,250            | 5,000            | 25,000                                  |
 | Your own domain            | Yes              | Yes              | Yes              | Yes                                     |
 | An install of your own     | No               | No               | Yes              | Yes                                     |
